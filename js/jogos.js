@@ -196,6 +196,11 @@ AdminUI.registrar('jogos', () => {
           <div class="field"><label>Prorrogação</label>
             <select name="prorrogacao"><option value="">Não (90 min)</option><option value="1" ${existente.prorrogacao ? 'selected' : ''}>Sim (120 min)</option></select></div>` : ''}
         </div>
+        <div class="field">
+          <label for="f-video">${UI.icone('play')} Melhores momentos (link do YouTube)</label>
+          <input type="url" name="video" id="f-video" value="${esc(existente?.video || '')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url">
+          <small class="field-hint">Opcional. Aparece na página do jogo. Em cada gol, preencha <b>No vídeo</b> (ex.: 1:42) para quem assiste pular direto para o lance.</small>
+        </div>
 
         <div class="lances-box">
           <div class="lances-head">
@@ -348,7 +353,8 @@ AdminUI.registrar('jogos', () => {
         <select data-campo="tipo">${Object.entries(TIPOS_GOL).map(([v, l]) => `<option value="${v}" ${g.tipo === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
         <select data-campo="jogadorId" title="Autor">${opcoesJogo(timeAutor, g.jogadorId, 'Autor do gol…')}</select>
         <select data-campo="assistenciaId" title="Assistência" ${g.tipo === 'contra' ? 'disabled' : ''}>${opcoesJogo(g.timeId, g.assistenciaId, 'Sem assistência')}</select>
-        <input data-campo="minuto" value="${esc(g.minuto || '')}" placeholder="Minuto" title="Minuto do lance (ex.: 67 ou 90+2)" title="Minuto (ex.: 45+2)">
+        <input data-campo="minuto" value="${esc(g.minuto || '')}" placeholder="Minuto" title="Minuto do lance (ex.: 67 ou 90+2)">
+        <input data-campo="video" value="${esc(g.video || '')}" placeholder="No vídeo" title="Quando o gol aparece nos melhores momentos (ex.: 1:42). Opcional.">
         <button type="button" class="btn btn-icon btn-sm" data-remover title="Remover" aria-label="Remover">${UI.icone('fechar')}</button>
       </div>`;
     }
@@ -1025,6 +1031,9 @@ AdminUI.registrar('jogos', () => {
       const { m, v } = contarGols();
       if (m > Number(gm || 0) || v > Number(gv || 0)) return 'Há mais gols lançados do que o placar informa.';
       if (estado.gols.some(g => !g.jogadorId)) return 'Escolha o autor de cada gol (ou remova a linha).';
+      const video = (dados.get('video') || '').trim();
+      if (video && !DB.Util.youtubeId(video)) return 'O link dos melhores momentos precisa ser um vídeo do YouTube (youtube.com/watch?v=… ou youtu.be/…).';
+      if (estado.gols.some(g => Number.isNaN(DB.Util.tempoVideo(g.video)))) return 'O tempo "No vídeo" dos gols deve ser como 1:42 (minutos:segundos).';
       if (estado.cartoes.some(c => !c.jogadorId)) return 'Escolha o jogador de cada cartão (ou remova a linha).';
       for (const timeId of [estado.mandanteId, estado.visitanteId]) {
         const { erros } = problemasEscalacao(timeId);
@@ -1048,6 +1057,7 @@ AdminUI.registrar('jogos', () => {
         data: dados.get('data'),
         local: dados.get('local').trim(),
         status: dados.get('status'),
+        video: (dados.get('video') || '').trim() || null,
         golsMandante: numero(dados.get('golsMandante')),
         golsVisitante: numero(dados.get('golsVisitante')),
         gols: estado.gols.map(g => ({ ...g, assistenciaId: g.tipo === 'contra' ? null : g.assistenciaId })),

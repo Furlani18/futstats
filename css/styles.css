@@ -2979,3 +2979,194 @@ button.mt-vaga.vazio .lu-foto { color: rgba(255, 255, 255, .9); font-size: 22px;
 }
 .sedes-mapa .mapa-terra { fill: url(#mapa-relevo); }
 .mapa-parada line { stroke: var(--comp-cor); stroke-width: 1.5; }
+
+/* ---------- Melhores momentos (vídeo do jogo) ---------- */
+.painel-video { overflow: hidden; }
+.video-player {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+.video-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+.video-capa {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: #000;
+  cursor: pointer;
+  color: #fff;
+  text-align: left;
+  font: inherit;
+}
+.video-capa img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease, filter .3s ease; }
+.video-capa:hover img, .video-capa:focus-visible img { transform: scale(1.03); filter: brightness(1.08); }
+.video-capa:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+
+/* Faixa com as cores dos dois times + escurecido para o texto ficar legível. */
+.video-sombra {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--video-cor-1, #000) 0 50%, var(--video-cor-2, #000) 50% 100%) bottom / 100% 5px no-repeat,
+    linear-gradient(180deg, rgba(0, 0, 0, .05) 35%, rgba(0, 0, 0, .82) 100%);
+}
+
+.video-info {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.video-selo {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--danger);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+}
+.video-selo .ico { width: 11px; height: 11px; }
+.video-titulo {
+  font-family: 'Barlow Condensed', 'Inter', sans-serif;
+  font-size: clamp(22px, 4vw, 34px);
+  font-weight: 800;
+  line-height: 1.05;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .5);
+}
+.video-titulo b { color: var(--gold); padding: 0 4px; white-space: nowrap; }
+.video-sub { font-size: 13px; font-weight: 600; color: rgba(255, 255, 255, .78); }
+
+.video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 76px;
+  height: 76px;
+  margin: -38px 0 0 -38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .18);
+  border: 2px solid rgba(255, 255, 255, .85);
+  backdrop-filter: blur(6px);
+  transition: transform .2s ease, background .2s ease;
+}
+.video-play .ico { width: 30px; height: 30px; margin-left: 4px; }
+.video-capa:hover .video-play, .video-capa:focus-visible .video-play { transform: scale(1.1); background: var(--danger); border-color: var(--danger); }
+.video-play::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .6);
+  animation: video-pulso 2s ease-out infinite;
+}
+@keyframes video-pulso { from { transform: scale(1); opacity: .9; } to { transform: scale(1.6); opacity: 0; } }
+
+/* Atalhos para os gols */
+.video-gols { padding: 14px 18px 4px; border-top: 1px solid var(--border); }
+.video-gols-titulo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin-bottom: 10px;
+}
+.video-gols-titulo .ico { width: 14px; height: 14px; }
+.video-gols-lista { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; scroll-snap-type: x proximity; }
+.video-chip {
+  flex-shrink: 0;
+  scroll-snap-align: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px 7px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--chip-cor, var(--border));
+  background: var(--panel-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, transform .15s ease;
+}
+.video-chip:hover { border-color: var(--gold); transform: translateY(-1px); }
+.video-chip.ativo { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, var(--panel-2)); }
+.video-chip-min {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--text-dim);
+  background: var(--bg-alt);
+  border-radius: 999px;
+  padding: 2px 7px;
+  font-variant-numeric: tabular-nums;
+}
+.video-chip-nome { white-space: nowrap; }
+.video-chip-play { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--danger); color: #fff; }
+.video-chip-play .ico { width: 10px; height: 10px; margin-left: 1px; }
+
+.video-rodape {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-faint);
+  font-weight: 600;
+}
+.video-rodape a { color: var(--text-dim); font-weight: 700; }
+.video-rodape a:hover { color: var(--gold); }
+
+/* "ver o gol" na linha do tempo */
+.tl-video {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--danger) 45%, transparent);
+  background: transparent;
+  color: var(--danger);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  vertical-align: 1px;
+}
+.tl-video .ico { width: 9px; height: 9px; }
+.tl-video:hover { background: var(--danger); color: #fff; }
+
+/* Selo nas listas de jogos */
+.match-tag .tag-video { display: inline-flex; align-items: center; gap: 4px; color: var(--danger); font-weight: 800; }
+.match-tag .tag-video .ico { width: 10px; height: 10px; }
+.mini-match.com-video .placar::after { content: ' ▶'; color: var(--danger); font-size: .7em; vertical-align: 1px; }
+@media (max-width: 640px) {
+  .match-row.com-video .match-time::after { content: '▶'; display: block; color: var(--danger); font-size: 10px; margin-top: 2px; }
+  .video-info { left: 14px; right: 14px; bottom: 14px; }
+  .video-play { width: 60px; height: 60px; margin: -30px 0 0 -30px; }
+  .video-play .ico { width: 24px; height: 24px; }
+  .video-sub { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .video-play::after { animation: none; }
+  .video-capa img, .video-chip { transition: none; }
+}

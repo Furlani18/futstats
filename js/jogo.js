@@ -16,6 +16,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const visitante = DB.Times.get(jogo.visitanteId);
   const nome = t => (t ? t.nome : 'A definir');
   const rotuloFase = UI.rotuloJogo(jogo);
+  const idVideo = DB.Util.youtubeId(jogo.video);
+  // Segundo do vídeo em que o gol aparece (null se não informado ou sem vídeo).
+  const tempoDoGol = g => {
+    const t = idVideo ? DB.Util.tempoVideo(g.video) : null;
+    return Number.isFinite(t) ? t : null;
+  };
   const linkFase = jogo.fase === 'grupos' ? `grupos.html#grupo-${jogo.grupo}` : jogo.fase === 'liga' ? 'grupos.html' : 'chaveamento.html';
   const rotuloMigalha = jogo.fase === 'grupos' ? `Grupo ${jogo.grupo}` : jogo.fase === 'liga' ? 'Classificação' : DB.Util.faseLabel(jogo.fase);
 
@@ -76,6 +82,8 @@ document.addEventListener('DOMContentLoaded', () => {
       detalhe = e.tipo === 'contra' ? 'Gol contra'
         : e.tipo === 'penalti' ? 'Gol de pênalti'
         : assist ? `Assistência: ${linkJogador(assist)}` : 'Gol';
+      const t = tempoDoGol(e);
+      if (t != null) detalhe += ` <button type="button" class="tl-video" data-video-t="${t}" title="Ver o gol nos melhores momentos">${UI.icone('play')} ver o gol</button>`;
     } else {
       icone = ICONE_CARTAO[e.tipo] || ICONE_CARTAO.amarelo;
       titulo = linkJogador(jogador);
@@ -373,10 +381,101 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // ---------- Melhores momentos (YouTube) ----------
+  // Começa só com a capa e um botão de play: o player do YouTube (pesado) carrega no clique.
+  if (idVideo) {
+    const painel = document.getElementById('painel-video');
+    const cores = [mandante, visitante].map(t => DB.Util.coresTime(t).primaria);
+    painel.style.setProperty('--video-cor-1', cores[0]);
+    painel.style.setProperty('--video-cor-2', cores[1]);
+    const placarTexto = UI.temPlacar(jogo) ? `${jogo.golsMandante} – ${jogo.golsVisitante}` : 'x';
+    let inicioDoLink = 0;
+    try { inicioDoLink = DB.Util.tempoVideo(new URL(jogo.video).searchParams.get('t')) || 0; } catch (e) { /* link sem t= */ }
+
+    const golsNoVideo = gols.filter(g => tempoDoGol(g) != null);
+    const chipGol = g => {
+      const j = DB.Jogadores.get(g.jogadorId);
+      const time = DB.Times.get(g.timeId);
+      const extra = g.tipo === 'penalti' ? ' (pên.)' : g.tipo === 'contra' ? ' (contra)' : '';
+      return `<button type="button" class="video-chip" data-video-t="${tempoDoGol(g)}" style="--chip-cor:${DB.Util.coresTime(time).primaria}">
+        <span class="video-chip-min">${g.minuto ? `${esc(g.minuto)}'` : DB.Util.formatarTempoVideo(tempoDoGol(g))}</span>
+        ${UI.bandeira(time, 'sm')}<span class="video-chip-nome">${esc(j ? j.nome : 'Gol')}${extra}</span>
+        <span class="video-chip-play">${UI.icone('play')}</span>
+      </button>`;
+    };
+
+    painel.innerHTML = `
+      <div class="video-player" id="video-player">
+        <button type="button" class="video-capa" id="video-capa" aria-label="Assistir aos melhores momentos de ${esc(`${nome(mandante)} x ${nome(visitante)}`)}">
+          <img src="https://i.ytimg.com/vi/${idVideo}/maxresdefault.jpg" alt="" loading="lazy"
+            onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${idVideo}/hqdefault.jpg'">
+          <span class="video-sombra"></span>
+          <span class="video-info">
+            <span class="video-selo">${UI.icone('play')} Melhores momentos</span>
+            <span class="video-titulo">${esc(nome(mandante))} <b>${placarTexto}</b> ${esc(nome(visitante))}</span>
+            <span class="video-sub">${esc(rotuloFase)} · ${DB.Util.formatarData(jogo.data)}</span>
+          </span>
+          <span class="video-play" aria-hidden="true">${UI.icone('play')}</span>
+        </button>
+      </div>
+      ${golsNoVideo.length ? `
+      <div class="video-gols">
+        <span class="video-gols-titulo">${UI.icone('bola')} Ir direto para o gol</span>
+        <div class="video-gols-lista">${golsNoVideo.map(chipGol).join('')}</div>
+      </div>` : ''}
+      <div class="video-rodape">
+        <span>Vídeo do YouTube</span>
+        <a href="https://www.youtube.com/watch?v=${idVideo}${inicioDoLink ? `&t=${inicioDoLink}s` : ''}" target="_blank" rel="noopener">Abrir no YouTube ↗</a>
+      </div>`;
+    painel.hidden = false;
+
+    let iframe = null;
+    const tocar = (inicio = inicioDoLink) => {
+      if (iframe) {
+        // Player já aberto: pula para o lance pela API de mensagens do YouTube.
+        const comando = (func, args = []) => iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
+        comando('seekTo', [inicio, true]);
+        comando('playVideo');
+        return;
+      }
+      const params = new URLSearchParams({ autoplay: 1, rel: 0, playsinline: 1, enablejsapi: 1, origin: location.origin });
+      if (inicio) params.set('start', Math.floor(inicio));
+      iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${idVideo}?${params}`;
+      iframe.title = `Melhores momentos: ${nome(mandante)} x ${nome(visitante)}`;
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';   // o YouTube recusa embed sem referrer
+      iframe.allowFullscreen = true;
+      document.getElementById('video-player').replaceChildren(iframe);
+    };
+    document.getElementById('video-capa').addEventListener('click', () => tocar());
+
+    // Chips e botões "ver o gol" (inclusive os da linha do tempo, que o replay recria).
+    document.addEventListener('click', e => {
+      const alvo = e.target.closest('[data-video-t]');
+      if (!alvo) return;
+      painel.querySelectorAll('.video-chip.ativo').forEach(c => c.classList.remove('ativo'));
+      painel.querySelector(`.video-chip[data-video-t="${alvo.dataset.videoT}"]`)?.classList.add('ativo');
+      painel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      tocar(Number(alvo.dataset.videoT));
+    });
+
+    // Atalho no topo da página.
+    document.getElementById('compartilhar').insertAdjacentHTML('afterbegin',
+      `<a class="btn btn-primary" href="#painel-video" id="btn-video">${UI.icone('play')} Melhores momentos</a>`);
+    document.getElementById('btn-video').addEventListener('click', e => {
+      e.preventDefault();
+      painel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+
   // ---------- Reviver a partida: relógio, placar e lances minuto a minuto ----------
   if (mandante && visitante && jogo.status === 'encerrado' && UI.temPlacar(jogo)) {
-    document.getElementById('compartilhar').insertAdjacentHTML('afterbegin',
-      `<button type="button" class="btn btn-ghost" id="btn-reviver">${UI.icone('play')} Reviver ao vivo</button>`);
+    // Depois do botão de melhores momentos, se houver.
+    const ancora = document.getElementById('btn-video');
+    const botaoReviver = `<button type="button" class="btn btn-ghost" id="btn-reviver">${UI.icone('repetir')} Reviver ao vivo</button>`;
+    if (ancora) ancora.insertAdjacentHTML('afterend', botaoReviver);
+    else document.getElementById('compartilhar').insertAdjacentHTML('afterbegin', botaoReviver);
     document.getElementById('btn-reviver').addEventListener('click', reviverPartida);
   }
 

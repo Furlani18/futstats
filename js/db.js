@@ -1806,6 +1806,36 @@ const DB = (() => {
     },
     minutoNumero,
     escudoUrl,
+    // Id do vídeo de um link do YouTube (watch, youtu.be, shorts, embed, live) ou o próprio id.
+    youtubeId(url) {
+      const texto = String(url || '').trim();
+      if (/^[\w-]{11}$/.test(texto)) return texto;
+      let u;
+      try { u = new URL(/^https?:\/\//i.test(texto) ? texto : `https://${texto}`); } catch (e) { return null; }
+      const host = u.hostname.replace(/^(www|m|music)\./, '');
+      let id = null;
+      if (host === 'youtu.be') id = u.pathname.slice(1).split('/')[0];
+      else if (['youtube.com', 'youtube-nocookie.com'].includes(host)) {
+        id = u.searchParams.get('v') || (u.pathname.match(/^\/(?:embed|shorts|live|v)\/([^/?#]+)/) || [])[1];
+      }
+      return id && /^[\w-]{11}$/.test(id) ? id : null;
+    },
+    // Tempo no vídeo em segundos: "1:42", "1:02:03", "102", "1m42s" (o t= dos links do YouTube).
+    // Vazio → null; formato inválido → NaN.
+    tempoVideo(texto) {
+      const t = String(texto ?? '').trim().toLowerCase();
+      if (!t) return null;
+      if (/^\d+$/.test(t)) return Number(t);
+      if (/^\d+(:[0-5]?\d){1,2}$/.test(t)) return t.split(':').reduce((total, parte) => total * 60 + Number(parte), 0);
+      const hms = t.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/);
+      if (hms && hms[0]) return (Number(hms[1] || 0) * 3600) + (Number(hms[2] || 0) * 60) + Number(hms[3] || 0);
+      return NaN;
+    },
+    formatarTempoVideo(segundos) {
+      const s = Math.max(0, Math.floor(segundos));
+      const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = String(s % 60).padStart(2, '0');
+      return h ? `${h}:${String(m).padStart(2, '0')}:${r}` : `${m}:${r}`;
+    },
     escapar(texto) {
       return String(texto ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     },

@@ -705,12 +705,13 @@ const UI = (() => {
       </span>`;
     };
     return `
-      <a class="match-row" href="jogo.html?id=${jogo.id}">
+      <a class="match-row${DB.Util.youtubeId(jogo.video) ? ' com-video' : ''}" href="jogo.html?id=${jogo.id}">
         ${hora}
         ${lado(m, 'home')}
         ${placarHtml(jogo)}
         ${lado(v, 'away')}
-        <span class="match-tag">${jogo.fase === 'grupos' ? `Grupo ${jogo.grupo}${jogo.rodada ? ` · R${jogo.rodada}` : ''}` : rotuloJogo(jogo)}<span>${esc((jogo.local || '').split(',').pop().trim())}</span></span>
+        <span class="match-tag">${jogo.fase === 'grupos' ? `Grupo ${jogo.grupo}${jogo.rodada ? ` · R${jogo.rodada}` : ''}` : rotuloJogo(jogo)}<span>${esc((jogo.local || '').split(',').pop().trim())}</span>${
+          DB.Util.youtubeId(jogo.video) ? `<span class="tag-video" title="Tem melhores momentos">${icone('play')} Vídeo</span>` : ''}</span>
       </a>`;
   }
 
@@ -720,7 +721,7 @@ const UI = (() => {
     const placar = temPlacar(jogo)
       ? `<span class="placar">${jogo.golsMandante} – ${jogo.golsVisitante}</span>`
       : `<span class="placar vs">${DB.Util.formatarData(jogo.data).slice(0, 5)}</span>`;
-    return `<a href="jogo.html?id=${jogo.id}" class="mini-match">
+    return `<a href="jogo.html?id=${jogo.id}" class="mini-match${DB.Util.youtubeId(jogo.video) ? ' com-video' : ''}">
       <span class="team-inline home">${m ? esc(m.nome) : 'A definir'} ${bandeira(m, 'sm')}</span>
       ${placar}
       <span class="team-inline">${bandeira(v, 'sm')} ${v ? esc(v.nome) : 'A definir'}</span>
