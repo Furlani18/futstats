@@ -3170,3 +3170,97 @@ button.mt-vaga.vazio .lu-foto { color: rgba(255, 255, 255, .9); font-size: 22px;
   .video-play::after { animation: none; }
   .video-capa img, .video-chip { transition: none; }
 }
+
+/* ---------- Galeria "Gols da rodada" ---------- */
+.galeria-videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 18px; align-items: start; }
+.galeria-videos > .empty { grid-column: 1 / -1; }
+.galeria-item { overflow: hidden; }
+.galeria-item .video-titulo { font-size: clamp(20px, 2.4vw, 26px); }
+.galeria-item .video-play { width: 62px; height: 62px; margin: -31px 0 0 -31px; }
+.galeria-item .video-play .ico { width: 24px; height: 24px; }
+.galeria-item:has(.tocando) { box-shadow: 0 0 0 2px var(--danger), var(--shadow); }
+.galeria-resumo { margin: -4px 0 14px; font-size: 13px; color: var(--text-dim); font-weight: 600; }
+.galeria-resumo b { color: var(--text); }
+.chip .chip-qtd { display: inline-block; min-width: 18px; margin-left: 4px; padding: 0 5px; border-radius: 999px; background: var(--bg-alt); font-size: 11px; text-align: center; }
+.chip.active .chip-qtd { background: rgba(0, 0, 0, .18); }
+.chip .ico { width: 14px; height: 14px; vertical-align: -2px; }
+
+/* ---------- Voz da torcida (quem vence? / craque do jogo) ---------- */
+.torcida { padding: 14px 18px 16px; }
+.torcida-total { font-size: 12px; font-weight: 700; color: var(--text-dim); }
+.torcida-opcoes { display: flex; flex-direction: column; gap: 8px; }
+.torcida-opcao, .craque-ranking li {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--panel-2);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  text-align: left;
+}
+.torcida-opcao { cursor: pointer; transition: border-color .15s ease, transform .15s ease; }
+.torcida-opcao:not(:disabled):hover { border-color: var(--torcida-cor); transform: translateY(-1px); }
+.torcida-opcao:disabled { cursor: default; }
+.torcida-barra {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--torcida-pct, 0%);
+  background: color-mix(in srgb, var(--torcida-cor) 22%, transparent);
+  border-right: 2px solid color-mix(in srgb, var(--torcida-cor) 70%, transparent);
+  transition: width .7s cubic-bezier(.2, .8, .2, 1);
+}
+.torcida-opcoes:not(.com-resultado) .torcida-barra { border-right: 0; }
+.torcida-rotulo, .torcida-pct, .craque-pos, .craque-nome, .craque-ranking .avatar, .craque-ranking img { position: relative; }
+.torcida-rotulo { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.torcida-empate { display: grid; place-items: center; width: 22px; height: 16px; border-radius: 3px; background: var(--bg-alt); color: var(--text-dim); font-weight: 800; }
+.torcida-pct { font-family: var(--font-display); font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.torcida-meu { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; color: var(--accent); font-weight: 800; }
+.torcida-meu .ico { width: 12px; height: 12px; }
+.torcida-opcao.minha, .craque-ranking li.minha { border-color: var(--accent); }
+.torcida-opcao.certa::after {
+  content: 'Resultado';
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 1px 7px;
+  border-bottom-left-radius: 7px;
+  background: var(--accent);
+  color: #062014;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.torcida-aviso { margin: 10px 0 0; font-size: 12.5px; color: var(--text-dim); font-weight: 600; }
+.torcida-aviso.erro { color: var(--danger); }
+.torcida .btn-block { margin-top: 10px; }
+
+.craque-ranking { list-style: none; margin: 0 0 4px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.craque-ranking li { justify-content: flex-start; padding: 7px 12px; }
+.craque-pos { width: 18px; text-align: center; color: var(--text-dim); font-weight: 800; }
+.craque-pos .ico { width: 16px; height: 16px; color: var(--gold); fill: var(--gold); }
+.craque-nome { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.craque-nome:hover { color: var(--gold); }
+.craque-ranking li:first-child { border-color: color-mix(in srgb, var(--gold) 55%, var(--border)); }
+.craque-voto { display: flex; gap: 8px; margin-top: 12px; }
+.craque-voto select {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 13.5px;
+}
+@media (prefers-reduced-motion: reduce) { .torcida-barra { transition: none; } }
+.craque-ranking .lu-foto { position: relative; width: 28px; height: 28px; font-size: 10.5px; flex-shrink: 0; }

@@ -1060,7 +1060,13 @@ AdminUI.registrar('jogos', () => {
         video: (dados.get('video') || '').trim() || null,
         golsMandante: numero(dados.get('golsMandante')),
         golsVisitante: numero(dados.get('golsVisitante')),
-        gols: estado.gols.map(g => ({ ...g, assistenciaId: g.tipo === 'contra' ? null : g.assistenciaId })),
+        // autorNome/nomes: cópia dos nomes para o aviso de gol do servidor (que não tem os elencos).
+        gols: estado.gols.map(g => ({
+          ...g,
+          assistenciaId: g.tipo === 'contra' ? null : g.assistenciaId,
+          autorNome: (DB.Jogadores.get(g.jogadorId) || {}).nome || null,
+        })),
+        nomes: { [estado.mandanteId]: nomeTime(estado.mandanteId), [estado.visitanteId]: nomeTime(estado.visitanteId) },
         cartoes: estado.cartoes,
         // Guarda só as escalações preenchidas.
         escalacoes: Object.fromEntries(Object.entries(estado.escalacoes)

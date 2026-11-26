@@ -166,6 +166,8 @@ const Nuvem = (() => {
       if (JSON.stringify(juntos) !== JSON.stringify(remoto)) envios.push({ user_id: usuario.id, chave, valor: juntos });
     });
     if (envios.length) await cliente.from('dados_usuario').upsert(envios);
+    // Times seguidos vindos da conta: os avisos de gol do servidor passam a valer para eles.
+    if (mudouAqui && typeof UI !== 'undefined' && UI.Lembretes && UI.Lembretes.ativos()) UI.Lembretes.sincronizarPush();
     if (mudouAqui) ofereceRecarregar('Trouxemos da sua conta os favoritos, o quiz, o seu time e o bolão.');
   }
 
@@ -292,6 +294,41 @@ const Nuvem = (() => {
     if (error) throw new Error(traduzir(error.message));
     return linhas.length;
   }
+  // ---------- Avisos de gol (Web Push) ----------
+  // A inscrição não exige conta: o endpoint (secreto, gerado pelo navegador) é a chave.
+  async function inscreverPush(inscricao, times) {
+    await pronta;
+    if (!cliente) throw new Error('Sem conexão com o servidor.');
+    const json = inscricao.toJSON();
+    const { error } = await cliente.rpc('inscrever_push', {
+      p_endpoint: json.endpoint, p_p256dh: json.keys.p256dh, p_auth: json.keys.auth, p_times: times.slice(0, 200),
+    });
+    if (error) throw new Error(traduzir(error.message));
+  }
+  async function cancelarPush(endpoint) {
+    await pronta;
+    if (cliente) await cliente.rpc('cancelar_push', { p_endpoint: endpoint });
+  }
+
+  // ---------- Voz da torcida (quem vence? / craque do jogo) ----------
+  // Contagem de todos + o voto de quem está logado: { vencedor: {m: 3, …}, craque: {id: 2}, meus: {vencedor: 'm'} }.
+  async function votosDoJogo(jogoId) {
+    const [contagem, meus] = await Promise.all([
+      cliente.rpc('votos_do_jogo', { p_jogo: jogoId }),
+      usuario ? cliente.from('votos_jogo').select('tipo, escolha').eq('jogo_id', jogoId).eq('user_id', usuario.id) : { data: [] },
+    ]);
+    if (contagem.error) throw new Error(traduzir(contagem.error.message));
+    const res = { vencedor: {}, craque: {}, meus: {} };
+    (contagem.data || []).forEach(l => { res[l.tipo][l.escolha] = l.votos; });
+    (meus.data || []).forEach(l => { res.meus[l.tipo] = l.escolha; });
+    return res;
+  }
+  async function votar(jogoId, tipo, escolha) {
+    if (!cliente || !usuario) throw new Error('Entre na sua conta para votar.');
+    const { error } = await cliente.from('votos_jogo').upsert({ user_id: usuario.id, jogo_id: jogoId, tipo, escolha });
+    if (error) throw new Error(/row-level security/i.test(error.message) ? 'A votação deste jogo está fechada.' : traduzir(error.message));
+  }
+
   async function rankingBolao(compId) {
     const { data, error } = await cliente.rpc('ranking_bolao', { p_comp: compId });
     if (error) throw new Error(traduzir(error.message));
@@ -382,7 +419,10 @@ const Nuvem = (() => {
     // …e, enquanto a página estiver aberta, os placares em tempo real.
     cliente.channel('registros').on('postgres_changes', { event: '*', schema: 'public', table: 'registros' }, ({ new: linha }) => {
       if (!linha || !linha.id) return;
+      const antes = linha.colecao === 'jogos' ? DB.Jogos.todos().find(j => j.id === linha.id) : null;
+      const copiaAntes = antes ? { ...antes, gols: [...(antes.gols || [])] } : null;
       if (aplicarLinhas([linha])) {
+        if (linha.colecao === 'jogos' && typeof UI !== 'undefined' && UI.Lembretes) UI.Lembretes.avisarGols(copiaAntes, linha.dados);
         const jogo = linha.colecao === 'jogos' && linha.dados;
         const nome = id => ((DB.Times.get(id) || {}).nome || '');
         ofereceRecarregar(jogo ? `Atualização: ${nome(jogo.mandanteId)} ${jogo.golsMandante ?? ''} x ${jogo.golsVisitante ?? ''} ${nome(jogo.visitanteId)}` : 'Chegou uma atualização.');
@@ -503,7 +543,8 @@ const Nuvem = (() => {
   return {
     ativa, pronta, estado, aoMudar, montarConta, abrirConta,
     entrar, sair, ehAdmin, enviarFila, enviarTudo, baixar,
-    salvarPalpite, enviarPalpites, rankingBolao, quizEstado, quizTentar, prepararQuiz, quizPreparadoAte, rankingQuiz,
+    salvarPalpite, enviarPalpites, rankingBolao, votosDoJogo, votar, inscreverPush, cancelarPush,
+    chavePush: cfg.vapid || '', quizEstado, quizTentar, prepararQuiz, quizPreparadoAte, rankingQuiz,
     entrarComGoogle, google: !!cfg.google,
     get usuario() { return usuario; }, get admin() { return admin; }, nomeDoUsuario,
     mesclar,

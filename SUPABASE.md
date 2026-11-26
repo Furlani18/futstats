@@ -101,6 +101,36 @@ Sem conta, o quiz continua funcionando no navegador, só que não entra no ranki
 
 O bolão online só aceita palpites em jogos com data futura. Em **Jogos → Gerar rodadas**, o painel pergunta a data da 1ª rodada. Se a data oficial do campeonato já passou, ele sugere o próximo sábado, para os jogos já nascerem abertos ao bolão. As datas podem ser ajustadas depois, jogo a jogo, em **Editar**.
 
+## Voz da torcida (quem vence? e craque do jogo)
+
+Depois de rodar o `schema.sql` atualizado, a página de cada jogo mostra o **Quem vence?** (aberto até o horário de início) e, depois do apito final, o **Craque do jogo** (aberto por 7 dias). Votar exige conta; a porcentagem fica visível para todos. As regras de prazo ficam no banco (tabela `votos_jogo`), então não dá para burlar pelo navegador.
+
+## Avisos de gol (com o site fechado)
+
+Sem esta parte, quem liga os lembretes em **Favoritos** já recebe o aviso de gol dos times seguidos **com o site aberto**. Para o aviso chegar com tudo fechado (Web Push), configure uma vez:
+
+1. **Gere as chaves VAPID** (no terminal, na pasta do projeto):
+   ```
+   npx web-push generate-vapid-keys
+   ```
+   Copie a **Public Key** para `vapid:` em `js/config-nuvem.js`. A **Private Key** é secreta: ela só vai para o Supabase, nunca para o site.
+2. **Rode o `schema.sql` de novo** no SQL Editor (cria a tabela `push_inscricoes`).
+3. **Publique a função** (precisa da [Supabase CLI](https://supabase.com/docs/guides/cli)):
+   ```
+   supabase login
+   supabase link --project-ref SEU_PROJECT_REF
+   supabase secrets set VAPID_PUBLIC_KEY=... VAPID_PRIVATE_KEY=... VAPID_SUBJECT=mailto:seu@email.com WEBHOOK_SEGREDO=um-texto-longo-qualquer
+   supabase functions deploy avisar-gols --no-verify-jwt
+   ```
+   O `--no-verify-jwt` é porque quem chama é o webhook; a proteção é o `WEBHOOK_SEGREDO`.
+4. **Crie o webhook**: Database → Webhooks → *Create a new hook*:
+   - Table: `registros` · Events: **Insert** e **Update**
+   - Type: **Supabase Edge Functions** → `avisar-gols` · Method: POST
+   - HTTP Headers: adicione `x-webhook-segredo` com o mesmo texto do `WEBHOOK_SEGREDO`.
+5. Publique o site. Quem já tinha os lembretes ligados entra nos avisos na próxima visita.
+
+Como funciona: ao salvar um jogo com gol novo, o webhook chama a função, que manda o aviso para os navegadores que seguem um dos dois times. Só avisa jogos que começaram nas últimas 4 horas (lançar gols de um jogo antigo não dispara nada) e no máximo 3 gols por gravação. Para testar, veja os logs em Edge Functions → `avisar-gols` → Logs.
+
 ## Atualizações do `schema.sql`
 
 Quando o arquivo mudar (como na versão com o quiz no servidor), rode-o inteiro de novo no **SQL Editor**. Ele só cria o que falta e recria as regras e funções; os dados não são apagados. O aviso de "operações destrutivas" vem dos `drop policy if exists` e pode ser confirmado.

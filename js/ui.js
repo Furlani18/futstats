@@ -74,7 +74,7 @@ const UI = (() => {
 
   const SECOES = {
     'index.html': 'inicio',
-    'partidas.html': 'partidas', 'jogo.html': 'partidas',
+    'partidas.html': 'partidas', 'jogo.html': 'partidas', 'videos.html': 'partidas',
     'grupos.html': 'grupos',
     'chaveamento.html': 'chaveamento',
     'estatisticas.html': 'estatisticas', 'jogador.html': 'estatisticas', 'comparar.html': 'estatisticas',
@@ -249,6 +249,12 @@ const UI = (() => {
     if (principal && !principal.id) principal.id = 'conteudo';
     registrarPWA();
     agendarLembretes();
+    // Quem já tinha os lembretes ligados entra nos avisos de gol do servidor (uma vez por sessão).
+    try {
+      if (Lembretes.ativos() && Lembretes.pushDisponivel() && !sessionStorage.getItem('fs_push_ok')) {
+        Lembretes.sincronizarPush().then(ok => { if (ok) sessionStorage.setItem('fs_push_ok', '1'); });
+      }
+    } catch (e) { /* sem sessionStorage */ }
   }
 
   // ---------- Busca global (jogadores e seleções) ----------
@@ -257,6 +263,7 @@ const UI = (() => {
   // Atalhos para as páginas (com palavras que também as encontram).
   const PAGINAS_BUSCA = [
     ['Partidas', 'partidas.html', 'jogos calendario tabela de jogos', 'partidas'],
+    ['Melhores momentos', 'videos.html', 'videos gols da rodada highlights lances youtube', 'play'],
     ['Estatísticas', 'estatisticas.html', 'artilharia artilheiros assistencias numeros', 'estatisticas'],
     ['Recordes e curiosidades', 'recordes.html', 'maior goleada hat-trick virada sequencia mais jovem', 'trofeu'],
     ['Prêmios', 'premios.html', 'chuteira luva bola de ouro selecao da rodada melhor jovem', 'medalha'],
@@ -545,6 +552,7 @@ const UI = (() => {
           <span>© 2026 FUTSTATS · Copa do Mundo FIFA 2026 e campeonatos de clubes</span>
           <nav class="footer-links" aria-label="Links do rodapé">
             <a href="partidas.html">Partidas</a>
+            <a href="videos.html">Melhores momentos</a>
             <a href="estatisticas.html">Estatísticas</a>
             <a href="comparar.html">Comparar</a>
             <a href="recordes.html">Recordes</a>
@@ -726,6 +734,125 @@ const UI = (() => {
       ${placar}
       <span class="team-inline">${bandeira(v, 'sm')} ${v ? esc(v.nome) : 'A definir'}</span>
     </a>`;
+  }
+
+  // ---------- Melhores momentos (YouTube) ----------
+  // Bloco com a capa do vídeo + atalhos para os gols. O player do YouTube (pesado) só
+  // carrega no clique; tocar um vídeo para o que estiver tocando em outro bloco.
+  function tempoDoGolNoVideo(jogo, gol) {
+    if (!DB.Util.youtubeId(jogo.video)) return null;
+    const t = DB.Util.tempoVideo(gol.video);
+    return Number.isFinite(t) ? t : null;
+  }
+
+  function golsNoVideo(jogo) {
+    return (jogo.gols || []).filter(g => tempoDoGolNoVideo(jogo, g) != null)
+      .sort((a, b) => tempoDoGolNoVideo(jogo, a) - tempoDoGolNoVideo(jogo, b));
+  }
+
+  // Botão "▶ ver o gol" (linha do tempo, listas de gols): aponta para o bloco do jogo na página.
+  function botaoVerGol(jogo, gol, texto = 'ver o gol') {
+    const t = tempoDoGolNoVideo(jogo, gol);
+    return t == null ? '' : `<button type="button" class="tl-video" data-video-jogo="${esc(jogo.id)}" data-video-t="${t}" title="Ver o gol nos melhores momentos">${icone('play')} ${texto}</button>`;
+  }
+
+  function blocoVideo(jogo, { linkJogo = false } = {}) {
+    const id = DB.Util.youtubeId(jogo.video);
+    if (!id) return '';
+    const m = DB.Times.get(jogo.mandanteId), v = DB.Times.get(jogo.visitanteId);
+    const nome = t => (t ? t.nome : 'A definir');
+    let inicio = 0;
+    try { inicio = DB.Util.tempoVideo(new URL(jogo.video).searchParams.get('t')) || 0; } catch (e) { /* link sem t= */ }
+    const placar = temPlacar(jogo) ? `${jogo.golsMandante} – ${jogo.golsVisitante}` : 'x';
+    const chip = g => {
+      const j = DB.Jogadores.get(g.jogadorId);
+      const time = DB.Times.get(g.timeId);
+      const t = tempoDoGolNoVideo(jogo, g);
+      const extra = g.tipo === 'penalti' ? ' (pên.)' : g.tipo === 'contra' ? ' (contra)' : '';
+      return `<button type="button" class="video-chip" data-video-t="${t}" style="--chip-cor:${DB.Util.coresTime(time).primaria}">
+        <span class="video-chip-min">${g.minuto ? `${esc(g.minuto)}'` : DB.Util.formatarTempoVideo(t)}</span>
+        ${bandeira(time, 'sm')}<span class="video-chip-nome">${esc(j ? j.nome : 'Gol')}${extra}</span>
+        <span class="video-chip-play">${icone('play')}</span>
+      </button>`;
+    };
+    const gols = golsNoVideo(jogo);
+    const confronto = `${nome(m)} x ${nome(v)}`;
+    return `
+      <div class="video-bloco" data-jogo="${esc(jogo.id)}" data-video-id="${id}" data-video-inicio="${inicio}" data-video-titulo="${esc(confronto)}"
+        style="--video-cor-1:${DB.Util.coresTime(m).primaria};--video-cor-2:${DB.Util.coresTime(v).primaria}">
+        <div class="video-player">
+          <button type="button" class="video-capa" aria-label="Assistir aos melhores momentos de ${esc(confronto)}">
+            <img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" alt="" loading="lazy"
+              onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'">
+            <span class="video-sombra"></span>
+            <span class="video-info">
+              <span class="video-selo">${icone('play')} Melhores momentos</span>
+              <span class="video-titulo">${esc(nome(m))} <b>${placar}</b> ${esc(nome(v))}</span>
+              <span class="video-sub">${esc(rotuloJogo(jogo))} · ${DB.Util.formatarData(jogo.data)}</span>
+            </span>
+            <span class="video-play" aria-hidden="true">${icone('play')}</span>
+          </button>
+        </div>
+        ${gols.length ? `
+        <div class="video-gols">
+          <span class="video-gols-titulo">${icone('bola')} Ir direto para o gol</span>
+          <div class="video-gols-lista">${gols.map(chip).join('')}</div>
+        </div>` : ''}
+        <div class="video-rodape">
+          ${linkJogo ? `<a href="jogo.html?id=${esc(jogo.id)}">Ver detalhes do jogo →</a>` : '<span>Vídeo do YouTube</span>'}
+          <a href="https://www.youtube.com/watch?v=${id}${inicio ? `&t=${inicio}s` : ''}" target="_blank" rel="noopener">Abrir no YouTube ↗</a>
+        </div>
+      </div>`;
+  }
+
+  let videosAtivos = false;
+  function ativarVideos() {
+    if (videosAtivos) return;
+    videosAtivos = true;
+    let tocando = null;   // { bloco, capa, iframe }
+
+    const parar = () => {
+      if (!tocando) return;
+      tocando.bloco.querySelector('.video-player').replaceChildren(tocando.capa);
+      tocando.bloco.classList.remove('tocando');
+      tocando = null;
+    };
+    const tocar = (bloco, inicio) => {
+      if (tocando && tocando.bloco === bloco) {
+        // Player já aberto: pula para o lance pela API de mensagens do YouTube.
+        const comando = (func, args = []) => tocando.iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
+        comando('seekTo', [inicio, true]);
+        comando('playVideo');
+        return;
+      }
+      parar();
+      const player = bloco.querySelector('.video-player');
+      const params = new URLSearchParams({ autoplay: 1, rel: 0, playsinline: 1, enablejsapi: 1, origin: location.origin });
+      if (inicio) params.set('start', Math.floor(inicio));
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${bloco.dataset.videoId}?${params}`;
+      iframe.title = `Melhores momentos: ${bloco.dataset.videoTitulo}`;
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';   // o YouTube recusa embed sem referrer
+      iframe.allowFullscreen = true;
+      tocando = { bloco, capa: player.firstElementChild, iframe };
+      player.replaceChildren(iframe);
+      bloco.classList.add('tocando');
+    };
+
+    document.addEventListener('click', e => {
+      const capa = e.target.closest('.video-capa');
+      if (capa) { const bloco = capa.closest('.video-bloco'); tocar(bloco, Number(bloco.dataset.videoInicio) || 0); return; }
+      const atalho = e.target.closest('[data-video-t]');
+      if (!atalho) return;
+      const bloco = atalho.closest('.video-bloco')
+        || document.querySelector(`.video-bloco[data-jogo="${CSS.escape(atalho.dataset.videoJogo || '')}"]`);
+      if (!bloco) return;
+      bloco.querySelectorAll('.video-chip.ativo').forEach(c => c.classList.remove('ativo'));
+      bloco.querySelector(`.video-chip[data-video-t="${atalho.dataset.videoT}"]`)?.classList.add('ativo');
+      if (!atalho.closest('.video-bloco')) bloco.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      tocar(bloco, Number(atalho.dataset.videoT));
+    });
   }
 
   // Lista de jogos agrupada por dia.
@@ -945,6 +1072,8 @@ const UI = (() => {
         const atual = this.lista();
         const nova = atual.includes(id) ? atual.filter(x => x !== id) : [...atual, id];
         try { localStorage.setItem(chave, JSON.stringify(nova)); } catch (e) { /* sem armazenamento */ }
+        // Times seguidos mudaram: a inscrição dos avisos de gol no servidor acompanha.
+        if (chave === 'fs_favoritos' && typeof Lembretes !== 'undefined' && Lembretes.ativos()) Lembretes.sincronizarPush();
         return nova.includes(id);
       },
     };
@@ -1284,10 +1413,39 @@ const UI = (() => {
       if (permissao === 'granted') {
         try { localStorage.setItem('fs_lembretes', '1'); } catch (e) { /* sem armazenamento */ }
         agendarLembretes();
+        await this.sincronizarPush();
       }
       return permissao;
     },
-    desativar() { try { localStorage.removeItem('fs_lembretes'); } catch (e) { /* idem */ } },
+    async desativar() {
+      try { localStorage.removeItem('fs_lembretes'); } catch (e) { /* idem */ }
+      if (!this.pushDisponivel()) return;
+      try {
+        const inscricao = await inscricaoPush(false);
+        if (inscricao) { await Nuvem.cancelarPush(inscricao.endpoint); await inscricao.unsubscribe(); }
+      } catch (e) { /* sem push: nada a cancelar */ }
+    },
+    // Avisos de gol com o site fechado (Web Push): só com a nuvem e a chave VAPID configuradas.
+    pushDisponivel: () => typeof Nuvem !== 'undefined' && Nuvem.ativa && !!Nuvem.chavePush && 'serviceWorker' in navigator && 'PushManager' in window,
+    // Uma sincronização por vez; cliques seguidos em "seguir" viram uma só, sempre com a lista atual.
+    sincronizarPush() {
+      if (!this.pushDisponivel()) return Promise.resolve(false);
+      if (sincronizacao) { outraPendente = true; return sincronizacao; }
+      sincronizacao = (async () => {
+        let ok = false;
+        do {
+          outraPendente = false;
+          try {
+            const inscricao = await inscricaoPush(true);
+            if (inscricao) { await Nuvem.inscreverPush(inscricao, Favoritos.lista()); ok = true; } else ok = false;
+          } catch (e) { ok = false; }
+        } while (outraPendente);
+        sincronizacao = null;
+        return ok;
+      })();
+      return sincronizacao;
+    },
+    avisarGols,
     // Próximos jogos dos favoritos que ainda vão ser avisados.
     pendentes() {
       const favs = Favoritos.lista();
@@ -1309,7 +1467,56 @@ const UI = (() => {
     try { localStorage.setItem('fs_lembretes_avisados', JSON.stringify([...avisados, jogo.id].slice(-300))); } catch (e) { /* idem */ }
     const m = DB.Times.get(jogo.mandanteId), v = DB.Times.get(jogo.visitanteId);
     const titulo = `${m ? m.nome : '?'} x ${v ? v.nome : '?'}`;
-    const opcoes = { body: `Começa às ${DB.Util.formatarHora(jogo.data)}${jogo.local ? ` · ${jogo.local}` : ''}`, icon: 'apple-touch-icon.png', tag: jogo.id, data: { url: `jogo.html?id=${jogo.id}` } };
+    await notificar(titulo, { body: `Começa às ${DB.Util.formatarHora(jogo.data)}${jogo.local ? ` · ${jogo.local}` : ''}`, icon: 'apple-touch-icon.png', tag: jogo.id, data: { url: `jogo.html?id=${jogo.id}` } });
+  }
+
+  let sincronizacao = null, outraPendente = false;
+
+  // Inscrição Web Push deste navegador (criar = true pede uma nova se ainda não houver).
+  // getRegistration (e não .ready): sem service worker ativo devolve vazio em vez de esperar para sempre.
+  async function inscricaoPush(criar) {
+    if (!('serviceWorker' in navigator) || !('PushManager' in window)) return null;
+    const registro = await navigator.serviceWorker.getRegistration();
+    if (!registro) return null;
+    const atual = await registro.pushManager.getSubscription();
+    if (!criar) return atual;
+    const base64 = Nuvem.chavePush.replace(/-/g, '+').replace(/_/g, '/');
+    const chave = Uint8Array.from(atob(base64 + '='.repeat((4 - (base64.length % 4)) % 4)), c => c.charCodeAt(0));
+    if (atual) {
+      // Inscrição feita com outra chave VAPID (o par foi trocado): o servidor não consegue mais usar.
+      const usada = atual.options && atual.options.applicationServerKey;
+      const mesma = usada && new Uint8Array(usada).every((b, i) => b === chave[i]) && usada.byteLength === chave.length;
+      if (mesma) return atual;
+      try { await Nuvem.cancelarPush(atual.endpoint); } catch (e) { /* segue */ }
+      await atual.unsubscribe();
+    }
+    return registro.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: chave });
+  }
+
+  // Gol novo de time seguido chegando em tempo real (página aberta). A tag por gol evita
+  // aviso repetido entre abas e com o push do servidor (mesma tag lá).
+  // Só para jogos que começaram há pouco: lançar gols de um jogo antigo não avisa ninguém.
+  const JANELA_GOLS = 4 * 3600000;
+  function avisarGols(antes, depois) {
+    if (!Lembretes.ativos() || !depois || !depois.data || !Array.isArray(depois.gols)) return;
+    const favs = Favoritos.lista();
+    if (!favs.includes(depois.mandanteId) && !favs.includes(depois.visitanteId)) return;
+    const atraso = Date.now() - inicioDoJogo(depois);
+    if (atraso < -15 * 60000 || atraso > JANELA_GOLS) return;
+    const vistos = new Set(((antes && antes.gols) || []).map(g => g.id));
+    const m = DB.Times.get(depois.mandanteId), v = DB.Times.get(depois.visitanteId);
+    depois.gols.filter(g => !vistos.has(g.id)).slice(0, 3).forEach(g => {
+      const time = DB.Times.get(g.timeId);
+      const autor = DB.Jogadores.get(g.jogadorId);
+      const extra = g.tipo === 'contra' ? ' (contra)' : g.tipo === 'penalti' ? ' (pênalti)' : '';
+      notificar(time ? `⚽ GOL — ${time.nome}!` : '⚽ GOL!', {
+        body: `${m ? m.nome : '?'} ${depois.golsMandante ?? ''} x ${depois.golsVisitante ?? ''} ${v ? v.nome : '?'}${autor ? ` · ${autor.nome}${extra}${g.minuto ? ` ${g.minuto}'` : ''}` : ''}`,
+        icon: 'apple-touch-icon.png', tag: `gol-${g.id}`, data: { url: `jogo.html?id=${depois.id}` },
+      });
+    });
+  }
+
+  async function notificar(titulo, opcoes) {
     try {
       const registro = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
       if (registro) { await registro.showNotification(titulo, opcoes); return; }
@@ -1324,6 +1531,7 @@ const UI = (() => {
     montarTopbar, montarTicker, montarFooter,
     bandeira, bandeiraClube, bandeiraPais, nomePais, crestHtml, timeLink, avatar,
     badge, rotuloJogo, temPlacar, placarHtml, linhaJogo, linhaJogoCompacta, listaPorDia, formaRecente,
+    blocoVideo, ativarVideos, golsNoVideo, botaoVerGol,
     tabelaGrupo, tabelaLiga, cartaoConfronto, legendaZonas, listaLideres, vazio, campinho, nomeCurto, rotuloTimes, iconeCampeonato,
     autoresResumo, animarNumeros, estiloCores,
     notaHtml, fotoJogador, jogadorNoCampo, campoGoogle, Favoritos, FavoritosJogadores, ligarBotaoFavorito, graficoLinha,

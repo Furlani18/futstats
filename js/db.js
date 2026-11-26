@@ -253,10 +253,11 @@ const DB = (() => {
   const ESCUDO_LOCAL = Object.fromEntries(CLUBES_SEED
     .filter(t => t.escudo && t.escudo.startsWith('img/'))
     .map(t => [t.id, t.escudo]));
-  const ehWikimedia = url => /^https:\/\/[a-z.]*wikimedia\.org\//.test(url);
+  // Também os caminhos locais antigos (img/escudos/*.png, antes da troca para WebP).
+  const ehAntigo = url => /^https:\/\/[a-z.]*wikimedia\.org\//.test(url) || /^img\/escudos\/[\w-]+\.png$/.test(url);
   function escudoUrl(time) {
     if (!time || !time.escudo) return null;
-    return ehWikimedia(time.escudo) && ESCUDO_LOCAL[time.id] ? ESCUDO_LOCAL[time.id] : time.escudo;
+    return ehAntigo(time.escudo) && ESCUDO_LOCAL[time.id] ? ESCUDO_LOCAL[time.id] : time.escudo;
   }
 
   const JOGADORES_CLUBES_SEED =Object.entries(CLUBES).flatMap(([slug, c]) => c.jogadores.map((j, i) => ({

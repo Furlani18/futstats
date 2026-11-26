@@ -1,7 +1,7 @@
 // Clubes e elencos atuais (out/2026) das competições de clubes. Fonte: Wikipedia (inglês).
 // Campos do jogador: n = número, p = posição, nat = nacionalidade (ISO), cap = capitão.
 const CLUBES_2026 = {
-  "athletico-paranaense": {"nome":"Athletico Paranaense","sigla":"CAP","pais":"br","tecnico":"Odair Hellmann","estadio":"Arena da Baixada","cores":["#ffffff","#000000"],"escudo":"img/escudos/athletico-paranaense.png","jogadores":[
+  "athletico-paranaense": {"nome":"Athletico Paranaense","sigla":"CAP","pais":"br","tecnico":"Odair Hellmann","estadio":"Arena da Baixada","cores":["#ffffff","#000000"],"escudo":"img/escudos/athletico-paranaense.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Mycael","nat":"br"},
     {"n":2,"p":"Defensor","nome":"Gilberto dos Santos","nat":"br"},
     {"n":3,"p":"Defensor","nome":"Léo Pelé","nat":"br"},
@@ -34,7 +34,7 @@ const CLUBES_2026 = {
     {"n":63,"p":"Meio-campo","nome":"Riquelme","nat":"br"},
     {"n":70,"p":"Atacante","nome":"Renan Peixoto","nat":"br"},
   ]},
-  "atletico-mineiro": {"nome":"Atlético Mineiro","sigla":"CAM","pais":"br","tecnico":"Eduardo Domínguez","estadio":"Arena MRV","cores":["#ffffff","#000000"],"escudo":"img/escudos/atletico-mineiro.png","jogadores":[
+  "atletico-mineiro": {"nome":"Atlético Mineiro","sigla":"CAM","pais":"br","tecnico":"Eduardo Domínguez","estadio":"Arena MRV","cores":["#ffffff","#000000"],"escudo":"img/escudos/atletico-mineiro.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Gabriel Delfim","nat":"br"},
     {"n":2,"p":"Defensor","nome":"Natanael","nat":"br"},
     {"n":3,"p":"Defensor","nome":"Léo Duarte","nat":"br"},
@@ -68,7 +68,7 @@ const CLUBES_2026 = {
     {"n":46,"p":"Goleiro","nome":"Pedro Cobra","nat":"br"},
     {"n":92,"p":"Atacante","nome":"Dudu","nat":"br"},
   ]},
-  "bahia": {"nome":"Bahia","sigla":"BAH","pais":"br","tecnico":"Rogério Ceni","estadio":"Arena Fonte Nova","cores":["#ffffff","#0000bf"],"escudo":"img/escudos/bahia.png","jogadores":[
+  "bahia": {"nome":"Bahia","sigla":"BAH","pais":"br","tecnico":"Rogério Ceni","estadio":"Arena Fonte Nova","cores":["#ffffff","#0000bf"],"escudo":"img/escudos/bahia.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Ronaldo","nat":"br"},
     {"n":3,"p":"Defensor","nome":"Marco Moreno","nat":"es"},
     {"n":4,"p":"Defensor","nome":"Kanu","nat":"br"},
@@ -99,7 +99,7 @@ const CLUBES_2026 = {
     {"n":77,"p":"Atacante","nome":"Ruan Pablo","nat":"br"},
     {"n":99,"p":"Atacante","nome":"Kike Olivera","nat":"uy"},
   ]},
-  "botafogo": {"nome":"Botafogo","sigla":"BOT","pais":"br","tecnico":"Tite","estadio":"Estádio Olímpico Nilton Santos","cores":["#ffffff","#000000"],"escudo":"img/escudos/botafogo.png","jogadores":[
+  "botafogo": {"nome":"Botafogo","sigla":"BOT","pais":"br","tecnico":"Tite","estadio":"Estádio Olímpico Nilton Santos","cores":["#ffffff","#000000"],"escudo":"img/escudos/botafogo.webp","jogadores":[
     {"n":2,"p":"Defensor","nome":"Vitinho","nat":"br"},
     {"n":3,"p":"Defensor","nome":"Arthur Chaves","nat":"br"},
     {"n":4,"p":"Defensor","nome":"Mateo Ponte","nat":"uy"},
@@ -133,7 +133,7 @@ const CLUBES_2026 = {
     {"n":90,"p":"Atacante","nome":"Danilo Pereira","nat":"br"},
     {"n":91,"p":"Meio-campo","nome":"Domingos Andrade","nat":"ao"},
   ]},
-  "chapecoense": {"nome":"Chapecoense","sigla":"CHA","pais":"br","tecnico":"Rafael Lacerda","estadio":"Arena Condá","cores":["#007744","#ffffff"],"escudo":"img/escudos/chapecoense.png","jogadores":[
+  "chapecoense": {"nome":"Chapecoense","sigla":"CHA","pais":"br","tecnico":"Rafael Lacerda","estadio":"Arena Condá","cores":["#007744","#ffffff"],"escudo":"img/escudos/chapecoense.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Rafael Santos","nat":"br"},
     {"n":3,"p":"Defensor","nome":"Eduardo Doma","nat":"br","cap":1},
     {"n":4,"p":"Defensor","nome":"João Paulo","nat":"br"},
@@ -172,7 +172,7 @@ const CLUBES_2026 = {
     {"n":98,"p":"Goleiro","nome":"Anderson","nat":"br"},
     {"n":99,"p":"Meio-campo","nome":"Rafael Carvalheira","nat":"br"},
   ]},
-  "corinthians": {"nome":"Corinthians","sigla":"COR","pais":"br","tecnico":"Clarence Seedorf","estadio":"Neo Química Arena","cores":["#fcfaf5","#000000"],"escudo":"img/escudos/corinthians.png","jogadores":[
+  "corinthians": {"nome":"Corinthians","sigla":"COR","pais":"br","tecnico":"Clarence Seedorf","estadio":"Neo Química Arena","cores":["#fcfaf5","#000000"],"escudo":"img/escudos/corinthians.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Hugo Souza","nat":"br"},
     {"n":2,"p":"Defensor","nome":"Matheuzinho","nat":"br"},
     {"n":3,"p":"Defensor","nome":"Gabriel Paulista","nat":"br"},
@@ -207,7 +207,7 @@ const CLUBES_2026 = {
     {"n":77,"p":"Meio-campo","nome":"Jesse Lingard","nat":"gb-eng"},
     {"n":80,"p":"Meio-campo","nome":"Alex Santana","nat":"br"},
   ]},
-  "coritiba": {"nome":"Coritiba","sigla":"CTB","pais":"br","tecnico":"Fernando Seabra","estadio":"Couto Pereira","cores":["#00544d","#ffffff"],"escudo":"img/escudos/coritiba.png","jogadores":[
+  "coritiba": {"nome":"Coritiba","sigla":"CTB","pais":"br","tecnico":"Fernando Seabra","estadio":"Couto Pereira","cores":["#00544d","#ffffff"],"escudo":"img/escudos/coritiba.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Pedro Morisco","nat":"br"},
     {"n":2,"p":"Defensor","nome":"Tinga","nat":"br"},
     {"n":3,"p":"Defensor","nome":"Maicon","nat":"br"},
@@ -242,7 +242,7 @@ const CLUBES_2026 = {
     {"n":86,"p":"Defensor","nome":"Lucas Taverna","nat":"br"},
     {"n":99,"p":"Atacante","nome":"Rodrigo Rodrigues","nat":"br"},
   ]},
-  "cruzeiro": {"nome":"Cruzeiro","sigla":"CRU","pais":"br","tecnico":"Artur Jorge","estadio":"Mineirão","cores":["#0000ff","#ffffff"],"escudo":"img/escudos/cruzeiro.png","jogadores":[
+  "cruzeiro": {"nome":"Cruzeiro","sigla":"CRU","pais":"br","tecnico":"Artur Jorge","estadio":"Mineirão","cores":["#0000ff","#ffffff"],"escudo":"img/escudos/cruzeiro.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Cássio","nat":"br"},
     {"n":2,"p":"Defensor","nome":"Kauã Moraes","nat":"br"},
     {"n":5,"p":"Meio-campo","nome":"Zé Lucas","nat":"br"},
@@ -278,7 +278,7 @@ const CLUBES_2026 = {
     {"n":97,"p":"Atacante","nome":"Luciano Rodríguez","nat":"uy"},
     {"n":99,"p":"Atacante","nome":"Keny Arroyo","nat":"ec"},
   ]},
-  "flamengo": {"nome":"Flamengo","sigla":"FLA","pais":"br","tecnico":"Leonardo Jardim","estadio":"Maracanã","cores":["#ff0000","#ffffff"],"escudo":"img/escudos/flamengo.png","jogadores":[
+  "flamengo": {"nome":"Flamengo","sigla":"FLA","pais":"br","tecnico":"Leonardo Jardim","estadio":"Maracanã","cores":["#ff0000","#ffffff"],"escudo":"img/escudos/flamengo.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Agustín Rossi","nat":"ar"},
     {"n":2,"p":"Defensor","nome":"Guillermo Varela","nat":"uy"},
     {"n":3,"p":"Defensor","nome":"Léo Ortiz","nat":"br"},
@@ -307,7 +307,7 @@ const CLUBES_2026 = {
     {"n":52,"p":"Meio-campo","nome":"Evertton Araújo","nat":"br"},
     {"n":61,"p":"Defensor","nome":"João Victor","nat":"br"},
   ]},
-  "fluminense": {"nome":"Fluminense","sigla":"FLU","pais":"br","tecnico":"Marcão","estadio":"Maracanã","cores":["#800000","#ffffff"],"escudo":"img/escudos/fluminense.png","jogadores":[
+  "fluminense": {"nome":"Fluminense","sigla":"FLU","pais":"br","tecnico":"Marcão","estadio":"Maracanã","cores":["#800000","#ffffff"],"escudo":"img/escudos/fluminense.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Fábio","nat":"br"},
     {"n":2,"p":"Defensor","nome":"Samuel Xavier","nat":"br"},
     {"n":3,"p":"Defensor","nome":"Thiago Silva","nat":"br","cap":1},
@@ -339,7 +339,7 @@ const CLUBES_2026 = {
     {"n":94,"p":"Meio-campo","nome":"Otávio","nat":"br"},
     {"n":98,"p":"Goleiro","nome":"Vitor Eudes","nat":"br"},
   ]},
-  "gremio": {"nome":"Grêmio","sigla":"GRE","pais":"br","tecnico":"Renato Portaluppi","estadio":"Arena do Grêmio","cores":["#000000","#ffffff"],"escudo":"img/escudos/gremio.png","jogadores":[
+  "gremio": {"nome":"Grêmio","sigla":"GRE","pais":"br","tecnico":"Renato Portaluppi","estadio":"Arena do Grêmio","cores":["#000000","#ffffff"],"escudo":"img/escudos/gremio.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Weverton","nat":"br"},
     {"n":2,"p":"Defensor","nome":"Fabián Balbuena","nat":"py"},
     {"n":3,"p":"Defensor","nome":"Wagner Leonardo","nat":"br"},
@@ -375,7 +375,7 @@ const CLUBES_2026 = {
     {"n":95,"p":"Atacante","nome":"Carlos Vinícius","nat":"br"},
     {"n":99,"p":"Atacante","nome":"José Enamorado","nat":"co"},
   ]},
-  "internacional": {"nome":"Internacional","sigla":"SCI","pais":"br","tecnico":"Eduardo Baptista","estadio":"Beira-Rio","cores":["#ef0000","#ffffff"],"escudo":"img/escudos/internacional.png","jogadores":[
+  "internacional": {"nome":"Internacional","sigla":"SCI","pais":"br","tecnico":"Eduardo Baptista","estadio":"Beira-Rio","cores":["#ef0000","#ffffff"],"escudo":"img/escudos/internacional.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Sergio Rochet","nat":"uy"},
     {"n":3,"p":"Defensor","nome":"Guillermo Maripán","nat":"cl"},
     {"n":4,"p":"Defensor","nome":"Félix Torres","nat":"ec"},
@@ -403,7 +403,7 @@ const CLUBES_2026 = {
     {"n":35,"p":"Defensor","nome":"Braian Aguirre","nat":"ar"},
     {"n":41,"p":"Defensor","nome":"Victor Gabriel","nat":"br"},
   ]},
-  "mirassol": {"nome":"Mirassol","sigla":"MIR","pais":"br","tecnico":"Rafael Guanaes","estadio":"José Maria de Campos Maia","cores":["#fff200","#ffffff"],"escudo":"img/escudos/mirassol.png","jogadores":[
+  "mirassol": {"nome":"Mirassol","sigla":"MIR","pais":"br","tecnico":"Rafael Guanaes","estadio":"José Maria de Campos Maia","cores":["#fff200","#ffffff"],"escudo":"img/escudos/mirassol.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Georgemy","nat":"br"},
     {"n":2,"p":"Defensor","nome":"Lucas Oliveira","nat":"br"},
     {"n":3,"p":"Defensor","nome":"Willian Machado","nat":"br"},
@@ -437,7 +437,7 @@ const CLUBES_2026 = {
     {"n":96,"p":"Atacante","nome":"Carlos Eduardo","nat":"br"},
     {"n":99,"p":"Atacante","nome":"André Luis","nat":"br"},
   ]},
-  "palmeiras": {"nome":"Palmeiras","sigla":"PAL","pais":"br","tecnico":"Abel Ferreira","estadio":"Nubank Parque","cores":["#035f30","#ffffff"],"escudo":"img/escudos/palmeiras.png","jogadores":[
+  "palmeiras": {"nome":"Palmeiras","sigla":"PAL","pais":"br","tecnico":"Abel Ferreira","estadio":"Nubank Parque","cores":["#035f30","#ffffff"],"escudo":"img/escudos/palmeiras.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Carlos Miguel","nat":"br"},
     {"n":2,"p":"Defensor","nome":"Alexander Barboza","nat":"ar"},
     {"n":3,"p":"Defensor","nome":"Bruno Fuchs","nat":"br"},
@@ -464,7 +464,7 @@ const CLUBES_2026 = {
     {"n":48,"p":"Meio-campo","nome":"Larson","nat":"br"},
     {"n":56,"p":"Defensor","nome":"Arthur Gabriel","nat":"br"},
   ]},
-  "rb-bragantino": {"nome":"RB Bragantino","sigla":"RBB","pais":"br","tecnico":"Vagner Mancini","estadio":"Cícero de Souza Marques","cores":["#ffffff","#ff0000"],"escudo":"img/escudos/rb-bragantino.png","jogadores":[
+  "rb-bragantino": {"nome":"RB Bragantino","sigla":"RBB","pais":"br","tecnico":"Vagner Mancini","estadio":"Cícero de Souza Marques","cores":["#ffffff","#ff0000"],"escudo":"img/escudos/rb-bragantino.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Cleiton","nat":"br","cap":1},
     {"n":2,"p":"Defensor","nome":"Guzmán Rodríguez","nat":"uy"},
     {"n":3,"p":"Defensor","nome":"Eduardo Santos","nat":"br"},
@@ -498,7 +498,7 @@ const CLUBES_2026 = {
     {"n":56,"p":"Goleiro","nome":"Gustavo Reis","nat":"br"},
     {"n":57,"p":"Atacante","nome":"Marcelinho Braz","nat":"br"},
   ]},
-  "remo": {"nome":"Remo","sigla":"REM","pais":"br","tecnico":"Thiago Carpini","estadio":"Baenão","cores":["#111533","#ffffff"],"escudo":"img/escudos/remo.png","jogadores":[
+  "remo": {"nome":"Remo","sigla":"REM","pais":"br","tecnico":"Thiago Carpini","estadio":"Baenão","cores":["#111533","#ffffff"],"escudo":"img/escudos/remo.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Alexandre","nat":"br"},
     {"n":2,"p":"Defensor","nome":"Matheus Alexandre","nat":"br"},
     {"n":4,"p":"Defensor","nome":"Matheus Felipe","nat":"br"},
@@ -532,7 +532,7 @@ const CLUBES_2026 = {
     {"n":97,"p":"Goleiro","nome":"Ivan","nat":"br"},
     {"n":null,"p":"Defensor","nome":"João Lucas","nat":"br"},
   ]},
-  "santos": {"nome":"Santos","sigla":"SAN","pais":"br","tecnico":"Cuca","estadio":"Vila Belmiro","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/santos.png","jogadores":[
+  "santos": {"nome":"Santos","sigla":"SAN","pais":"br","tecnico":"Cuca","estadio":"Vila Belmiro","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/santos.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Diógenes","nat":"br"},
     {"n":3,"p":"Defensor","nome":"Vinicius Lira","nat":"br"},
     {"n":4,"p":"Defensor","nome":"Lucas Veríssimo","nat":"br"},
@@ -571,7 +571,7 @@ const CLUBES_2026 = {
     {"n":79,"p":"Goleiro","nome":"João Pedro","nat":"br"},
     {"n":81,"p":"Meio-campo","nome":"Samuel Pierri","nat":"br"},
   ]},
-  "sao-paulo": {"nome":"São Paulo","sigla":"SPA","pais":"br","tecnico":"Dorival Júnior","estadio":"| capacity = 72,039","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/sao-paulo.png","jogadores":[
+  "sao-paulo": {"nome":"São Paulo","sigla":"SPA","pais":"br","tecnico":"Dorival Júnior","estadio":"| capacity = 72,039","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/sao-paulo.webp","jogadores":[
     {"n":2,"p":"Defensor","nome":"Rafael Tolói","nat":"it"},
     {"n":5,"p":"Defensor","nome":"Robert Arboleda","nat":"ec"},
     {"n":7,"p":"Meio-campo","nome":"Lucas Moura","nat":"br"},
@@ -611,7 +611,7 @@ const CLUBES_2026 = {
     {"n":80,"p":"Meio-campo","nome":"Cauly","nat":"br"},
     {"n":94,"p":"Meio-campo","nome":"Danielzinho","nat":"br"},
   ]},
-  "vasco": {"nome":"Vasco","sigla":"VAS","pais":"br","tecnico":"Pedro Emanuel","estadio":"São Januário","cores":["#111111","#ffffff"],"escudo":"img/escudos/vasco.png","jogadores":[
+  "vasco": {"nome":"Vasco","sigla":"VAS","pais":"br","tecnico":"Pedro Emanuel","estadio":"São Januário","cores":["#111111","#ffffff"],"escudo":"img/escudos/vasco.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Léo Jardim","nat":"br"},
     {"n":2,"p":"Defensor","nome":"Puma Rodríguez","nat":"uy"},
     {"n":3,"p":"Meio-campo","nome":"Tchê Tchê","nat":"br"},
@@ -646,7 +646,7 @@ const CLUBES_2026 = {
     {"n":88,"p":"Meio-campo","nome":"Cauan Barros","nat":"br"},
     {"n":96,"p":"Defensor","nome":"Paulo Henrique","nat":"br"},
   ]},
-  "vitoria": {"nome":"Vitória","sigla":"VIT","pais":"br","tecnico":"Jair Ventura","estadio":"Barradão","cores":["#ff0000","#ffffff"],"escudo":"img/escudos/vitoria.png","jogadores":[
+  "vitoria": {"nome":"Vitória","sigla":"VIT","pais":"br","tecnico":"Jair Ventura","estadio":"Barradão","cores":["#ff0000","#ffffff"],"escudo":"img/escudos/vitoria.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Lucas Arcanjo","nat":"br"},
     {"n":2,"p":"Defensor","nome":"Emanuel Brítez","nat":"ar"},
     {"n":3,"p":"Defensor","nome":"Darlan","nat":"br"},
@@ -685,7 +685,7 @@ const CLUBES_2026 = {
     {"n":95,"p":"Meio-campo","nome":"Caíque Gonçalves","nat":"br"},
     {"n":98,"p":"Defensor","nome":"Mateus Silva","nat":"br"},
   ]},
-  "arsenal": {"nome":"Arsenal","sigla":"ARS","pais":"gb-eng","tecnico":"Mikel Arteta","estadio":"Emirates Stadium","cores":["#f00000","#ffffff"],"escudo":"img/escudos/arsenal.png","jogadores":[
+  "arsenal": {"nome":"Arsenal","sigla":"ARS","pais":"gb-eng","tecnico":"Mikel Arteta","estadio":"Emirates Stadium","cores":["#f00000","#ffffff"],"escudo":"img/escudos/arsenal.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"David Raya","nat":"es"},
     {"n":2,"p":"Defensor","nome":"William Saliba","nat":"fr"},
     {"n":3,"p":"Defensor","nome":"Cristhian Mosquera","nat":"es"},
@@ -710,7 +710,7 @@ const CLUBES_2026 = {
     {"n":41,"p":"Meio-campo","nome":"Declan Rice","nat":"gb-eng"},
     {"n":49,"p":"Defensor","nome":"Myles Lewis-Skelly","nat":"gb-eng"},
   ]},
-  "aston-villa": {"nome":"Aston Villa","sigla":"AVL","pais":"gb-eng","tecnico":"Unai Emery","estadio":"Villa Park","cores":["#69091c","#bbd5f2"],"escudo":"img/escudos/aston-villa.png","jogadores":[
+  "aston-villa": {"nome":"Aston Villa","sigla":"AVL","pais":"gb-eng","tecnico":"Unai Emery","estadio":"Villa Park","cores":["#69091c","#bbd5f2"],"escudo":"img/escudos/aston-villa.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Zion Suzuki","nat":"jp"},
     {"n":2,"p":"Defensor","nome":"Matty Cash","nat":"pl"},
     {"n":3,"p":"Defensor","nome":"Victor Lindelöf","nat":"se"},
@@ -740,7 +740,7 @@ const CLUBES_2026 = {
     {"n":48,"p":"Defensor","nome":"Modou Kéba Cissé","nat":"sn"},
     {"n":53,"p":"Meio-campo","nome":"George Hemmings","nat":"gb-eng"},
   ]},
-  "bournemouth": {"nome":"Bournemouth","sigla":"BOU","pais":"gb-eng","tecnico":"Marco Rose","estadio":"Dean Court","cores":["#000000","#ffffff"],"escudo":"img/escudos/bournemouth.png","jogadores":[
+  "bournemouth": {"nome":"Bournemouth","sigla":"BOU","pais":"gb-eng","tecnico":"Marco Rose","estadio":"Dean Court","cores":["#000000","#ffffff"],"escudo":"img/escudos/bournemouth.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Đorđe Petrović","nat":"rs"},
     {"n":2,"p":"Defensor","nome":"Julián Araujo","nat":"mx"},
     {"n":3,"p":"Defensor","nome":"Adrien Truffert","nat":"fr"},
@@ -770,7 +770,7 @@ const CLUBES_2026 = {
     {"n":37,"p":"Atacante","nome":"Rayan","nat":"br"},
     {"n":44,"p":"Defensor","nome":"Veljko Milosavljević","nat":"rs"},
   ]},
-  "brentford": {"nome":"Brentford","sigla":"BRE","pais":"gb-eng","tecnico":"Keith Andrews","estadio":"Brentford Community Stadium","cores":["#ffffff","#000000"],"escudo":"img/escudos/brentford.png","jogadores":[
+  "brentford": {"nome":"Brentford","sigla":"BRE","pais":"gb-eng","tecnico":"Keith Andrews","estadio":"Brentford Community Stadium","cores":["#ffffff","#000000"],"escudo":"img/escudos/brentford.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Caoimhín Kelleher","nat":"ie"},
     {"n":2,"p":"Defensor","nome":"Aaron Hickey","nat":"gb-sct"},
     {"n":3,"p":"Defensor","nome":"Rico Henry","nat":"jm"},
@@ -801,7 +801,7 @@ const CLUBES_2026 = {
     {"n":47,"p":"Atacante","nome":"Kaye Furo","nat":"be"},
     {"n":48,"p":"Defensor","nome":"Benjamin Fredrick","nat":"ng"},
   ]},
-  "brighton": {"nome":"Brighton","sigla":"BHA","pais":"gb-eng","tecnico":"Fabian Hürzeler","estadio":"Falmer Stadium","cores":["#1144dd","#ffffff"],"escudo":"img/escudos/brighton.png","jogadores":[
+  "brighton": {"nome":"Brighton","sigla":"BHA","pais":"gb-eng","tecnico":"Fabian Hürzeler","estadio":"Falmer Stadium","cores":["#1144dd","#ffffff"],"escudo":"img/escudos/brighton.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Bart Verbruggen","nat":"nl"},
     {"n":3,"p":"Defensor","nome":"Jaouen Hadjam","nat":"dz"},
     {"n":4,"p":"Defensor","nome":"Pascal Struijk","nat":"nl"},
@@ -833,7 +833,7 @@ const CLUBES_2026 = {
     {"n":39,"p":"Meio-campo","nome":"Femi Azeez","nat":"ng"},
     {"n":44,"p":"Defensor","nome":"Luka Vušković","nat":"hr"},
   ]},
-  "chelsea": {"nome":"Chelsea","sigla":"CHE","pais":"gb-eng","tecnico":"Xabi Alonso","estadio":"Stamford Bridge","cores":["#14349b","#ffffff"],"escudo":"img/escudos/chelsea.png","jogadores":[
+  "chelsea": {"nome":"Chelsea","sigla":"CHE","pais":"gb-eng","tecnico":"Xabi Alonso","estadio":"Stamford Bridge","cores":["#14349b","#ffffff"],"escudo":"img/escudos/chelsea.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Emiliano Martínez","nat":"ar"},
     {"n":2,"p":"Defensor","nome":"Marco Palestra","nat":"it"},
     {"n":3,"p":"Defensor","nome":"Wesley Fofana","nat":"fr"},
@@ -865,7 +865,7 @@ const CLUBES_2026 = {
     {"n":44,"p":"Goleiro","nome":"Gabriel Slonina","nat":"us"},
     {"n":45,"p":"Meio-campo","nome":"Roméo Lavia","nat":"be"},
   ]},
-  "coventry-city": {"nome":"Coventry City","sigla":"COV","pais":"gb-eng","tecnico":"Frank Lampard","estadio":"Coventry Building Society Arena","cores":["#62b5e5","#ffffff"],"escudo":"img/escudos/coventry-city.png","jogadores":[
+  "coventry-city": {"nome":"Coventry City","sigla":"COV","pais":"gb-eng","tecnico":"Frank Lampard","estadio":"Coventry Building Society Arena","cores":["#62b5e5","#ffffff"],"escudo":"img/escudos/coventry-city.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Oliver Dovin","nat":"se"},
     {"n":2,"p":"Defensor","nome":"Ethan Pinnock","nat":"jm"},
     {"n":3,"p":"Defensor","nome":"Jay Dasilva","nat":"gb-wls"},
@@ -897,7 +897,7 @@ const CLUBES_2026 = {
     {"n":38,"p":"Meio-campo","nome":"Gustavo Hamer","nat":"nl"},
     {"n":49,"p":"Atacante","nome":"Sidiki Cherif","nat":"gn"},
   ]},
-  "crystal-palace": {"nome":"Crystal Palace","sigla":"CRY","pais":"gb-eng","tecnico":"Pierre Sage","estadio":"Selhurst Park","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/crystal-palace.png","jogadores":[
+  "crystal-palace": {"nome":"Crystal Palace","sigla":"CRY","pais":"gb-eng","tecnico":"Pierre Sage","estadio":"Selhurst Park","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/crystal-palace.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Dean Henderson","nat":"gb-eng","cap":1},
     {"n":3,"p":"Defensor","nome":"Tyrick Mitchell","nat":"gb-eng"},
     {"n":4,"p":"Defensor","nome":"Chadi Riad","nat":"ma"},
@@ -927,7 +927,7 @@ const CLUBES_2026 = {
     {"n":33,"p":"Defensor","nome":"Ben Chilwell","nat":"gb-eng"},
     {"n":44,"p":"Goleiro","nome":"Walter Benítez","nat":"ar"},
   ]},
-  "everton": {"nome":"Everton","sigla":"EVE","pais":"gb-eng","tecnico":"David Moyes","estadio":"Hill Dickinson Stadium","cores":["#0000ff","#ffffff"],"escudo":"img/escudos/everton.png","jogadores":[
+  "everton": {"nome":"Everton","sigla":"EVE","pais":"gb-eng","tecnico":"David Moyes","estadio":"Hill Dickinson Stadium","cores":["#0000ff","#ffffff"],"escudo":"img/escudos/everton.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Jordan Pickford","nat":"gb-eng"},
     {"n":2,"p":"Defensor","nome":"Ainsley Maitland-Niles","nat":"gb-eng"},
     {"n":4,"p":"Defensor","nome":"Jarrad Branthwaite","nat":"gb-eng"},
@@ -950,7 +950,7 @@ const CLUBES_2026 = {
     {"n":37,"p":"Meio-campo","nome":"James Garner","nat":"gb-eng"},
     {"n":45,"p":"Meio-campo","nome":"Harrison Armstrong","nat":"gb-eng"},
   ]},
-  "fulham": {"nome":"Fulham","sigla":"FUL","pais":"gb-eng","tecnico":"Álvaro Arbeloa","estadio":"Craven Cottage","cores":["#ffffff","#000000"],"escudo":"img/escudos/fulham.png","jogadores":[
+  "fulham": {"nome":"Fulham","sigla":"FUL","pais":"gb-eng","tecnico":"Álvaro Arbeloa","estadio":"Craven Cottage","cores":["#ffffff","#000000"],"escudo":"img/escudos/fulham.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Bernd Leno","nat":"de"},
     {"n":2,"p":"Defensor","nome":"Kenny Tete","nat":"nl"},
     {"n":3,"p":"Defensor","nome":"Calvin Bassey","nat":"ng"},
@@ -978,7 +978,7 @@ const CLUBES_2026 = {
     {"n":33,"p":"Defensor","nome":"Antonee Robinson","nat":"us"},
     {"n":36,"p":"Goleiro","nome":"Alex Borto","nat":"us"},
   ]},
-  "hull-city": {"nome":"Hull City","sigla":"HUL","pais":"gb-eng","tecnico":"Sergej Jakirović","estadio":"MKM Stadium","cores":["#000000","#ffffff"],"escudo":"img/escudos/hull-city.png","jogadores":[
+  "hull-city": {"nome":"Hull City","sigla":"HUL","pais":"gb-eng","tecnico":"Sergej Jakirović","estadio":"MKM Stadium","cores":["#000000","#ffffff"],"escudo":"img/escudos/hull-city.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Jack Butland","nat":"gb-eng"},
     {"n":2,"p":"Defensor","nome":"Lewie Coyle","nat":"gb-eng","cap":1},
     {"n":3,"p":"Defensor","nome":"Ryan Giles","nat":"gb-eng"},
@@ -1013,7 +1013,7 @@ const CLUBES_2026 = {
     {"n":47,"p":"Atacante","nome":"Robinio Vaz","nat":"fr"},
     {"n":50,"p":"Atacante","nome":"Mohamed-Ali Cho","nat":"fr"},
   ]},
-  "ipswich-town": {"nome":"Ipswich Town","sigla":"IPS","pais":"gb-eng","tecnico":"Gary O'Neil","estadio":"Portman Road","cores":["#0333a0","#c10333"],"escudo":"img/escudos/ipswich-town.png","jogadores":[
+  "ipswich-town": {"nome":"Ipswich Town","sigla":"IPS","pais":"gb-eng","tecnico":"Gary O'Neil","estadio":"Portman Road","cores":["#0333a0","#c10333"],"escudo":"img/escudos/ipswich-town.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Alex Palmer","nat":"gb-eng"},
     {"n":2,"p":"Defensor","nome":"Darnell Furlong","nat":"gb-eng"},
     {"n":3,"p":"Defensor","nome":"Leif Davis","nat":"gb-eng"},
@@ -1043,7 +1043,7 @@ const CLUBES_2026 = {
     {"n":42,"p":"Defensor","nome":"Abdoul Ouattara","nat":"ci"},
     {"n":47,"p":"Atacante","nome":"Jack Clarke","nat":"gb-eng"},
   ]},
-  "leeds-united": {"nome":"Leeds United","sigla":"LEE","pais":"gb-eng","tecnico":"Daniel Farke","estadio":"Elland Road","cores":["#ffffff","#1d428a"],"escudo":"img/escudos/leeds-united.png","jogadores":[
+  "leeds-united": {"nome":"Leeds United","sigla":"LEE","pais":"gb-eng","tecnico":"Daniel Farke","estadio":"Elland Road","cores":["#ffffff","#1d428a"],"escudo":"img/escudos/leeds-united.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"James Trafford","nat":"gb-eng"},
     {"n":2,"p":"Defensor","nome":"Jayden Bogle","nat":"gb-eng"},
     {"n":3,"p":"Defensor","nome":"Gabriel Gudmundsson","nat":"se"},
@@ -1069,7 +1069,7 @@ const CLUBES_2026 = {
     {"n":44,"p":"Meio-campo","nome":"Ilia Gruev","nat":"bg"},
     {"n":65,"p":"Defensor","nome":"Jayden Lienou","nat":"gb-wls"},
   ]},
-  "liverpool": {"nome":"Liverpool","sigla":"LIV","pais":"gb-eng","tecnico":"Andoni Iraola","estadio":"Anfield","cores":["#8f1e32","#ffffff"],"escudo":"img/escudos/liverpool.png","jogadores":[
+  "liverpool": {"nome":"Liverpool","sigla":"LIV","pais":"gb-eng","tecnico":"Andoni Iraola","estadio":"Anfield","cores":["#8f1e32","#ffffff"],"escudo":"img/escudos/liverpool.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Alisson Becker","nat":"br"},
     {"n":2,"p":"Defensor","nome":"Joe Gomez","nat":"gb-eng"},
     {"n":3,"p":"Meio-campo","nome":"Wataru Endo","nat":"jp"},
@@ -1102,7 +1102,7 @@ const CLUBES_2026 = {
     {"n":76,"p":"Atacante","nome":"Jayden Danns","nat":"gb-eng"},
     {"n":95,"p":"Goleiro","nome":"Harvey Davies","nat":"gb-eng"},
   ]},
-  "manchester-city": {"nome":"Manchester City","sigla":"MCI","pais":"gb-eng","tecnico":"Enzo Maresca","estadio":"Etihad Stadium","cores":["#98c6eb","#ffffff"],"escudo":"img/escudos/manchester-city.png","jogadores":[
+  "manchester-city": {"nome":"Manchester City","sigla":"MCI","pais":"gb-eng","tecnico":"Enzo Maresca","estadio":"Etihad Stadium","cores":["#98c6eb","#ffffff"],"escudo":"img/escudos/manchester-city.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Gianluigi Donnarumma","nat":"it"},
     {"n":3,"p":"Defensor","nome":"Rúben Dias","nat":"pt","cap":1},
     {"n":5,"p":"Meio-campo","nome":"Elliot Anderson","nat":"gb-eng"},
@@ -1130,7 +1130,7 @@ const CLUBES_2026 = {
     {"n":75,"p":"Meio-campo","nome":"Floyd Samba","nat":"de"},
     {"n":82,"p":"Defensor","nome":"Rico Lewis","nat":"gb-eng"},
   ]},
-  "manchester-united": {"nome":"Manchester United","sigla":"MUN","pais":"gb-eng","tecnico":"Michael Carrick","estadio":"Old Trafford","cores":["#ff0000","#ffffff"],"escudo":"img/escudos/manchester-united.png","jogadores":[
+  "manchester-united": {"nome":"Manchester United","sigla":"MUN","pais":"gb-eng","tecnico":"Michael Carrick","estadio":"Old Trafford","cores":["#ff0000","#ffffff"],"escudo":"img/escudos/manchester-united.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Senne Lammens","nat":"be"},
     {"n":2,"p":"Defensor","nome":"Diogo Dalot","nat":"pt"},
     {"n":3,"p":"Defensor","nome":"Noussair Mazraoui","nat":"ma"},
@@ -1162,7 +1162,7 @@ const CLUBES_2026 = {
     {"n":41,"p":"Defensor","nome":"Harry Amass","nat":"gb-eng"},
     {"n":45,"p":"Goleiro","nome":"Dermot Mee","nat":"gb-nir"},
   ]},
-  "newcastle": {"nome":"Newcastle","sigla":"NEW","pais":"gb-eng","tecnico":"Matthias Jaissle","estadio":"St James' Park","cores":["#ffffff","#000000"],"escudo":"img/escudos/newcastle.png","jogadores":[
+  "newcastle": {"nome":"Newcastle","sigla":"NEW","pais":"gb-eng","tecnico":"Matthias Jaissle","estadio":"St James' Park","cores":["#ffffff","#000000"],"escudo":"img/escudos/newcastle.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Nick Pope","nat":"gb-eng"},
     {"n":2,"p":"Defensor","nome":"Tino Livramento","nat":"gb-eng"},
     {"n":3,"p":"Defensor","nome":"Lewis Hall","nat":"gb-eng"},
@@ -1190,7 +1190,7 @@ const CLUBES_2026 = {
     {"n":41,"p":"Meio-campo","nome":"Jacob Ramsey","nat":"gb-eng"},
     {"n":67,"p":"Meio-campo","nome":"Lewis Miley","nat":"gb-eng"},
   ]},
-  "nottingham-forest": {"nome":"Nottingham Forest","sigla":"NFO","pais":"gb-eng","tecnico":"Oliver Glasner","estadio":"City Ground","cores":["#d70926","#ffffff"],"escudo":"img/escudos/nottingham-forest.png","jogadores":[
+  "nottingham-forest": {"nome":"Nottingham Forest","sigla":"NFO","pais":"gb-eng","tecnico":"Oliver Glasner","estadio":"City Ground","cores":["#d70926","#ffffff"],"escudo":"img/escudos/nottingham-forest.webp","jogadores":[
     {"n":2,"p":"Defensor","nome":"Ousmane Diomande","nat":"ci"},
     {"n":3,"p":"Defensor","nome":"Neco Williams","nat":"gb-wls"},
     {"n":5,"p":"Defensor","nome":"Murillo","nat":"br"},
@@ -1216,7 +1216,7 @@ const CLUBES_2026 = {
     {"n":34,"p":"Defensor","nome":"Ola Aina","nat":"ng"},
     {"n":37,"p":"Defensor","nome":"Nicolò Savona","nat":"it"},
   ]},
-  "sunderland": {"nome":"Sunderland","sigla":"SUN","pais":"gb-eng","tecnico":"Régis Le Bris","estadio":"Stadium of Light","cores":["#ff0000","#000000"],"escudo":"img/escudos/sunderland.png","jogadores":[
+  "sunderland": {"nome":"Sunderland","sigla":"SUN","pais":"gb-eng","tecnico":"Régis Le Bris","estadio":"Stadium of Light","cores":["#ff0000","#000000"],"escudo":"img/escudos/sunderland.webp","jogadores":[
     {"n":4,"p":"Defensor","nome":"Kevin Danso","nat":"at"},
     {"n":5,"p":"Defensor","nome":"Daniel Ballard","nat":"gb-nir"},
     {"n":6,"p":"Defensor","nome":"Dayann Methalie","nat":"fr"},
@@ -1247,7 +1247,7 @@ const CLUBES_2026 = {
     {"n":50,"p":"Atacante","nome":"Juan Riquelme Angulo","nat":"ec"},
     {"n":57,"p":"Atacante","nome":"Timur Tutyerov","nat":"ua"},
   ]},
-  "tottenham": {"nome":"Tottenham","sigla":"TOT","pais":"gb-eng","tecnico":"Roberto De Zerbi","estadio":"Tottenham Hotspur Stadium","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/tottenham.png","jogadores":[
+  "tottenham": {"nome":"Tottenham","sigla":"TOT","pais":"gb-eng","tecnico":"Roberto De Zerbi","estadio":"Tottenham Hotspur Stadium","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/tottenham.webp","jogadores":[
     {"n":3,"p":"Defensor","nome":"Andy Robertson","nat":"gb-sct"},
     {"n":4,"p":"Defensor","nome":"Tosin Adarabioyo","nat":"gb-eng"},
     {"n":5,"p":"Defensor","nome":"Marcos Senesi","nat":"ar"},
@@ -1277,7 +1277,7 @@ const CLUBES_2026 = {
     {"n":39,"p":"Goleiro","nome":"Martin Dúbravka","nat":"sk"},
     {"n":40,"p":"Goleiro","nome":"Brandon Austin","nat":"us"},
   ]},
-  "alaves": {"nome":"Alavés","sigla":"ALA","pais":"es","tecnico":"Quique Sánchez Flores","estadio":"Mendizorroza","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/alaves.png","jogadores":[
+  "alaves": {"nome":"Alavés","sigla":"ALA","pais":"es","tecnico":"Quique Sánchez Flores","estadio":"Mendizorroza","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/alaves.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Antonio Sivera","nat":"es","cap":1},
     {"n":2,"p":"Defensor","nome":"Nicolás Valentini","nat":"ar"},
     {"n":3,"p":"Defensor","nome":"Youssef Enríquez","nat":"ma"},
@@ -1306,7 +1306,7 @@ const CLUBES_2026 = {
     {"n":29,"p":"Meio-campo","nome":"Izei Hernández","nat":"es"},
     {"n":31,"p":"Goleiro","nome":"Grégoire Świderski","nat":"ca"},
   ]},
-  "athletic-bilbao": {"nome":"Athletic Bilbao","sigla":"ATH","pais":"es","tecnico":"Edin Terzić","estadio":"Estadio San Mamés","cores":["#ffffff","#000000"],"escudo":"img/escudos/athletic-bilbao.png","jogadores":[
+  "athletic-bilbao": {"nome":"Athletic Bilbao","sigla":"ATH","pais":"es","tecnico":"Edin Terzić","estadio":"Estadio San Mamés","cores":["#ffffff","#000000"],"escudo":"img/escudos/athletic-bilbao.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Unai Simón","nat":"es"},
     {"n":3,"p":"Defensor","nome":"Dani Vivian","nat":"es"},
     {"n":4,"p":"Defensor","nome":"Aitor Paredes","nat":"es"},
@@ -1334,7 +1334,7 @@ const CLUBES_2026 = {
     {"n":31,"p":"Defensor","nome":"Johaneko Louis-Jean","nat":"fr"},
     {"n":null,"p":"Defensor","nome":"Unai Egiluz","nat":"es"},
   ]},
-  "atletico-de-madrid": {"nome":"Atlético de Madrid","sigla":"ATM","pais":"es","tecnico":"Diego Simeone","estadio":"Estadio Riyadh Air Metropolitano","cores":["#ff0000","#0000ff"],"escudo":"img/escudos/atletico-de-madrid.png","jogadores":[
+  "atletico-de-madrid": {"nome":"Atlético de Madrid","sigla":"ATM","pais":"es","tecnico":"Diego Simeone","estadio":"Estadio Riyadh Air Metropolitano","cores":["#ff0000","#0000ff"],"escudo":"img/escudos/atletico-de-madrid.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Juan Musso","nat":"ar"},
     {"n":3,"p":"Meio-campo","nome":"Obed Vargas","nat":"mx"},
     {"n":4,"p":"Meio-campo","nome":"Rodrigo Mendoza","nat":"es"},
@@ -1360,7 +1360,7 @@ const CLUBES_2026 = {
     {"n":25,"p":"Goleiro","nome":"Salvi Esquivel","nat":"es"},
     {"n":30,"p":"Defensor","nome":"Dani Martínez","nat":"es"},
   ]},
-  "barcelona": {"nome":"Barcelona","sigla":"BAR","pais":"es","tecnico":"Hansi Flick","estadio":"Camp Nou","cores":["#05003b","#ffffff"],"escudo":"img/escudos/barcelona.png","jogadores":[
+  "barcelona": {"nome":"Barcelona","sigla":"BAR","pais":"es","tecnico":"Hansi Flick","estadio":"Camp Nou","cores":["#05003b","#ffffff"],"escudo":"img/escudos/barcelona.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Joan Garcia","nat":"es"},
     {"n":2,"p":"Defensor","nome":"João Cancelo","nat":"pt"},
     {"n":3,"p":"Defensor","nome":"Alejandro Balde","nat":"es"},
@@ -1389,7 +1389,7 @@ const CLUBES_2026 = {
     {"n":27,"p":"Atacante","nome":"Jesse Bisiwu","nat":"be"},
     {"n":29,"p":"Atacante","nome":"Hamza Abdelkarim","nat":"eg"},
   ]},
-  "celta-vigo": {"nome":"Celta Vigo","sigla":"CEL","pais":"es","tecnico":"Claudio Giráldez","estadio":"Balaídos","cores":["#8ac3ee","#ffffff"],"escudo":"img/escudos/celta-vigo.png","jogadores":[
+  "celta-vigo": {"nome":"Celta Vigo","sigla":"CEL","pais":"es","tecnico":"Claudio Giráldez","estadio":"Balaídos","cores":["#8ac3ee","#ffffff"],"escudo":"img/escudos/celta-vigo.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Altay Bayındır","nat":"tr"},
     {"n":2,"p":"Defensor","nome":"Carl Starfelt","nat":"se"},
     {"n":3,"p":"Defensor","nome":"Marcos Alonso","nat":"es"},
@@ -1416,7 +1416,7 @@ const CLUBES_2026 = {
     {"n":25,"p":"Goleiro","nome":"Iván Villar","nat":"es"},
     {"n":39,"p":"Atacante","nome":"Jones El-Abdellaoui","nat":"ma"},
   ]},
-  "deportivo-a-coruna": {"nome":"Deportivo A Coruña","sigla":"DEP","pais":"es","tecnico":"Antonio Hidalgo","estadio":"Riazor","cores":["#0067b1","#ffffff"],"escudo":"img/escudos/deportivo-a-coruna.png","jogadores":[
+  "deportivo-a-coruna": {"nome":"Deportivo A Coruña","sigla":"DEP","pais":"es","tecnico":"Antonio Hidalgo","estadio":"Riazor","cores":["#0067b1","#ffffff"],"escudo":"img/escudos/deportivo-a-coruna.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Germán Parreño","nat":"es"},
     {"n":2,"p":"Defensor","nome":"Adrià Altimira","nat":"es"},
     {"n":3,"p":"Defensor","nome":"Arnau Comas","nat":"es"},
@@ -1444,7 +1444,7 @@ const CLUBES_2026 = {
     {"n":25,"p":"Goleiro","nome":"Álvaro Fernández","nat":"es"},
     {"n":32,"p":"Atacante","nome":"Bil Nsongo","nat":"cm"},
   ]},
-  "elche": {"nome":"Elche","sigla":"ELC","pais":"es","tecnico":"Martín Anselmi","estadio":"Estadio Martínez Valero","cores":["#ffffff","#05642c"],"escudo":"img/escudos/elche.png","jogadores":[
+  "elche": {"nome":"Elche","sigla":"ELC","pais":"es","tecnico":"Martín Anselmi","estadio":"Estadio Martínez Valero","cores":["#ffffff","#05642c"],"escudo":"img/escudos/elche.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Matías Dituro","nat":"ar"},
     {"n":2,"p":"Defensor","nome":"Buba Sangaré","nat":"es"},
     {"n":3,"p":"Defensor","nome":"Roy Revivo","nat":"il"},
@@ -1474,7 +1474,7 @@ const CLUBES_2026 = {
     {"n":32,"p":"Meio-campo","nome":"Adam Boayar","nat":"ma"},
     {"n":47,"p":"Meio-campo","nome":"Javi Morcillo","nat":"es"},
   ]},
-  "espanyol": {"nome":"Espanyol","sigla":"ESP","pais":"es","tecnico":"Manolo González","estadio":"RCDE Stadium","cores":["#007fc8","#ffffff"],"escudo":"img/escudos/espanyol.png","jogadores":[
+  "espanyol": {"nome":"Espanyol","sigla":"ESP","pais":"es","tecnico":"Manolo González","estadio":"RCDE Stadium","cores":["#007fc8","#ffffff"],"escudo":"img/escudos/espanyol.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Ángel Fortuño","nat":"es"},
     {"n":2,"p":"Defensor","nome":"Andoni Gorosabel","nat":"es"},
     {"n":3,"p":"Defensor","nome":"Quilindschy Hartman","nat":"nl"},
@@ -1501,7 +1501,7 @@ const CLUBES_2026 = {
     {"n":26,"p":"Meio-campo","nome":"Rafel Bauzà","nat":"es"},
     {"n":28,"p":"Atacante","nome":"Javi Hernández","nat":"es"},
   ]},
-  "getafe": {"nome":"Getafe","sigla":"GET","pais":"es","tecnico":"José Bordalás","estadio":"Estadio Coliseum","cores":["#0000ff","#ffffff"],"escudo":"img/escudos/getafe.png","jogadores":[
+  "getafe": {"nome":"Getafe","sigla":"GET","pais":"es","tecnico":"José Bordalás","estadio":"Estadio Coliseum","cores":["#0000ff","#ffffff"],"escudo":"img/escudos/getafe.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Jiří Letáček","nat":"cz"},
     {"n":2,"p":"Defensor","nome":"Dakonam Djené","nat":"tg","cap":1},
     {"n":3,"p":"Defensor","nome":"Davinchi","nat":"es"},
@@ -1527,7 +1527,7 @@ const CLUBES_2026 = {
     {"n":26,"p":"Defensor","nome":"Jean Ives Valou","nat":"ci"},
     {"n":null,"p":"Meio-campo","nome":"Christantus Uche","nat":"ng"},
   ]},
-  "levante": {"nome":"Levante","sigla":"LEV","pais":"es","tecnico":"Luís Castro","estadio":"Estadi Ciutat de València","cores":["#222730","#661424"],"escudo":"img/escudos/levante.png","jogadores":[
+  "levante": {"nome":"Levante","sigla":"LEV","pais":"es","tecnico":"Luís Castro","estadio":"Estadi Ciutat de València","cores":["#222730","#661424"],"escudo":"img/escudos/levante.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Pablo Campos","nat":"es"},
     {"n":2,"p":"Defensor","nome":"Aïssa Mandi","nat":"dz","cap":1},
     {"n":3,"p":"Defensor","nome":"Ifeanyi Ndukwe","nat":"at"},
@@ -1554,7 +1554,7 @@ const CLUBES_2026 = {
     {"n":32,"p":"Goleiro","nome":"Álex Primo","nat":"es"},
     {"n":33,"p":"Defensor","nome":"Marc Santos","nat":"es"},
   ]},
-  "malaga": {"nome":"Málaga","sigla":"MAL","pais":"es","tecnico":"Juan Francisco Funes","estadio":"La Rosaleda","cores":["#ffffff","#103e9e"],"escudo":"img/escudos/malaga.png","jogadores":[
+  "malaga": {"nome":"Málaga","sigla":"MAL","pais":"es","tecnico":"Juan Francisco Funes","estadio":"La Rosaleda","cores":["#ffffff","#103e9e"],"escudo":"img/escudos/malaga.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Alfonso Herrero","nat":"es"},
     {"n":2,"p":"Meio-campo","nome":"Jens Cajuste","nat":"se"},
     {"n":3,"p":"Defensor","nome":"Carlos Puga","nat":"es"},
@@ -1584,7 +1584,7 @@ const CLUBES_2026 = {
     {"n":35,"p":"Meio-campo","nome":"Aarón Ochoa","nat":"ie"},
     {"n":39,"p":"Defensor","nome":"Adam Aznou","nat":"ma"},
   ]},
-  "osasuna": {"nome":"Osasuna","sigla":"OSA","pais":"es","tecnico":"Jagoba Arrasate","estadio":"Estadio El Sadar","cores":["#d91a21","#0a346f"],"escudo":"img/escudos/osasuna.png","jogadores":[
+  "osasuna": {"nome":"Osasuna","sigla":"OSA","pais":"es","tecnico":"Jagoba Arrasate","estadio":"Estadio El Sadar","cores":["#d91a21","#0a346f"],"escudo":"img/escudos/osasuna.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Sergio Herrera","nat":"es","cap":1},
     {"n":5,"p":"Defensor","nome":"Jorge Herrando","nat":"es"},
     {"n":6,"p":"Meio-campo","nome":"Lucas Torró","nat":"es"},
@@ -1610,7 +1610,7 @@ const CLUBES_2026 = {
     {"n":29,"p":"Meio-campo","nome":"Asier Osambela","nat":"es"},
     {"n":48,"p":"Defensor","nome":"Rockson Yeboah","nat":"gh"},
   ]},
-  "racing-santander": {"nome":"Racing Santander","sigla":"RAC","pais":"es","tecnico":"José Alberto López","estadio":"El Sardinero","cores":["#ffffff","#000000"],"escudo":"img/escudos/racing-santander.png","jogadores":[
+  "racing-santander": {"nome":"Racing Santander","sigla":"RAC","pais":"es","tecnico":"José Alberto López","estadio":"El Sardinero","cores":["#ffffff","#000000"],"escudo":"img/escudos/racing-santander.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Simon Eriksson","nat":"se"},
     {"n":2,"p":"Defensor","nome":"Álvaro Mantilla","nat":"es"},
     {"n":3,"p":"Defensor","nome":"Aarón Martín","nat":"es"},
@@ -1636,7 +1636,7 @@ const CLUBES_2026 = {
     {"n":23,"p":"Meio-campo","nome":"Iván Martín","nat":"es"},
     {"n":24,"p":"Defensor","nome":"Jeanuël Belocian","nat":"fr"},
   ]},
-  "rayo-vallecano": {"nome":"Rayo Vallecano","sigla":"RAY","pais":"es","tecnico":"Beñat San José","estadio":"Vallecas Stadium","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/rayo-vallecano.png","jogadores":[
+  "rayo-vallecano": {"nome":"Rayo Vallecano","sigla":"RAY","pais":"es","tecnico":"Beñat San José","estadio":"Vallecas Stadium","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/rayo-vallecano.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Dani Cárdenas","nat":"es"},
     {"n":2,"p":"Defensor","nome":"Andrei Rațiu","nat":"ro"},
     {"n":3,"p":"Defensor","nome":"Marash Kumbulla","nat":"al"},
@@ -1664,7 +1664,7 @@ const CLUBES_2026 = {
     {"n":36,"p":"Meio-campo","nome":"Gnangoro Bouare","nat":"es"},
     {"n":37,"p":"Meio-campo","nome":"Rayane Belaid","nat":"es"},
   ]},
-  "real-betis": {"nome":"Real Betis","sigla":"BET","pais":"es","tecnico":"Manuel Pellegrini","estadio":"Estadio La Cartuja","cores":["#359b5c","#ffffff"],"escudo":"img/escudos/real-betis.png","jogadores":[
+  "real-betis": {"nome":"Real Betis","sigla":"BET","pais":"es","tecnico":"Manuel Pellegrini","estadio":"Estadio La Cartuja","cores":["#359b5c","#ffffff"],"escudo":"img/escudos/real-betis.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Álvaro Valles","nat":"es"},
     {"n":2,"p":"Defensor","nome":"Héctor Bellerín","nat":"es","cap":1},
     {"n":3,"p":"Defensor","nome":"Diego Llorente","nat":"es"},
@@ -1691,7 +1691,7 @@ const CLUBES_2026 = {
     {"n":24,"p":"Atacante","nome":"Aitor Ruibal","nat":"es","cap":1},
     {"n":25,"p":"Meio-campo","nome":"Dani Ceballos","nat":"es"},
   ]},
-  "real-madrid": {"nome":"Real Madrid","sigla":"RMA","pais":"es","tecnico":"José Mourinho","estadio":"Bernabéu","cores":["#ffffff","#febe10"],"escudo":"img/escudos/real-madrid.png","jogadores":[
+  "real-madrid": {"nome":"Real Madrid","sigla":"RMA","pais":"es","tecnico":"José Mourinho","estadio":"Bernabéu","cores":["#ffffff","#febe10"],"escudo":"img/escudos/real-madrid.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Thibaut Courtois","nat":"be"},
     {"n":2,"p":"Defensor","nome":"Raúl Asencio","nat":"es"},
     {"n":3,"p":"Defensor","nome":"Éder Militão","nat":"br"},
@@ -1719,7 +1719,7 @@ const CLUBES_2026 = {
     {"n":25,"p":"Atacante","nome":"Yan Diomande","nat":"ci"},
     {"n":27,"p":"Meio-campo","nome":"Thiago Pitarch","nat":"es"},
   ]},
-  "real-sociedad": {"nome":"Real Sociedad","sigla":"RSO","pais":"es","tecnico":"Pellegrino Matarazzo","estadio":"Reale Arena","cores":["#0042ff","#ffffff"],"escudo":"img/escudos/real-sociedad.png","jogadores":[
+  "real-sociedad": {"nome":"Real Sociedad","sigla":"RSO","pais":"es","tecnico":"Pellegrino Matarazzo","estadio":"Reale Arena","cores":["#0042ff","#ffffff"],"escudo":"img/escudos/real-sociedad.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Álex Remiro","nat":"es"},
     {"n":2,"p":"Defensor","nome":"Jon Aramburu","nat":"ve"},
     {"n":3,"p":"Defensor","nome":"Aihen Muñoz","nat":"es"},
@@ -1745,7 +1745,7 @@ const CLUBES_2026 = {
     {"n":23,"p":"Meio-campo","nome":"Arsen Zakharyan","nat":"ru"},
     {"n":24,"p":"Meio-campo","nome":"Luka Sučić","nat":"hr"},
   ]},
-  "sevilla": {"nome":"Sevilla","sigla":"SEV","pais":"es","tecnico":"Luis García Plaza","estadio":"Estadio Ramón Sánchez-Pizjuán","cores":["#ffffff","#e20001"],"escudo":"img/escudos/sevilla.png","jogadores":[
+  "sevilla": {"nome":"Sevilla","sigla":"SEV","pais":"es","tecnico":"Luis García Plaza","estadio":"Estadio Ramón Sánchez-Pizjuán","cores":["#ffffff","#e20001"],"escudo":"img/escudos/sevilla.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Odysseas Vlachodimos","nat":"gr"},
     {"n":2,"p":"Defensor","nome":"Juan Iglesias","nat":"es"},
     {"n":3,"p":"Defensor","nome":"Julio Díaz","nat":"es"},
@@ -1773,7 +1773,7 @@ const CLUBES_2026 = {
     {"n":30,"p":"Atacante","nome":"Miguel Sierra","nat":"es"},
     {"n":33,"p":"Goleiro","nome":"Rafa Romero","nat":"es"},
   ]},
-  "valencia": {"nome":"Valencia","sigla":"VAL","pais":"es","tecnico":"Javier Aguirre","estadio":"Mestalla","cores":["#ffffff","#000000"],"escudo":"img/escudos/valencia.png","jogadores":[
+  "valencia": {"nome":"Valencia","sigla":"VAL","pais":"es","tecnico":"Javier Aguirre","estadio":"Mestalla","cores":["#ffffff","#000000"],"escudo":"img/escudos/valencia.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Stole Dimitrievski","nat":"mk"},
     {"n":2,"p":"Meio-campo","nome":"Guido Rodríguez","nat":"ar"},
     {"n":3,"p":"Defensor","nome":"José Copete","nat":"es"},
@@ -1800,7 +1800,7 @@ const CLUBES_2026 = {
     {"n":25,"p":"Goleiro","nome":"Kayne van Oevelen","nat":"nl"},
     {"n":39,"p":"Meio-campo","nome":"Ryūnosuke Satō","nat":"jp"},
   ]},
-  "villarreal": {"nome":"Villarreal","sigla":"VIL","pais":"es","tecnico":"Iñigo Pérez","estadio":"Estadio de la Cerámica","cores":["#ffff00","#ffffff"],"escudo":"img/escudos/villarreal.png","jogadores":[
+  "villarreal": {"nome":"Villarreal","sigla":"VIL","pais":"es","tecnico":"Iñigo Pérez","estadio":"Estadio de la Cerámica","cores":["#ffff00","#ffffff"],"escudo":"img/escudos/villarreal.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Luiz Júnior","nat":"br"},
     {"n":2,"p":"Defensor","nome":"Logan Costa","nat":"cv"},
     {"n":3,"p":"Defensor","nome":"Alex Freeman","nat":"us"},
@@ -1826,7 +1826,7 @@ const CLUBES_2026 = {
     {"n":24,"p":"Meio-campo","nome":"Nathan Saliba","nat":"ca"},
     {"n":25,"p":"Goleiro","nome":"Péter Gulácsi","nat":"hu"},
   ]},
-  "atalanta": {"nome":"Atalanta","sigla":"ATA","pais":"it","tecnico":"Maurizio Sarri","estadio":"New Balance Arena","cores":["#1e71b8","#111111"],"escudo":"img/escudos/atalanta.png","jogadores":[
+  "atalanta": {"nome":"Atalanta","sigla":"ATA","pais":"it","tecnico":"Maurizio Sarri","estadio":"New Balance Arena","cores":["#1e71b8","#111111"],"escudo":"img/escudos/atalanta.webp","jogadores":[
     {"n":3,"p":"Defensor","nome":"Odilon Kossounou","nat":"ci"},
     {"n":4,"p":"Defensor","nome":"Isak Hien","nat":"se"},
     {"n":7,"p":"Atacante","nome":"Kamaldeen Sulemana","nat":"gh"},
@@ -1853,7 +1853,7 @@ const CLUBES_2026 = {
     {"n":90,"p":"Atacante","nome":"Nikola Krstović","nat":"me"},
     {"n":99,"p":"Meio-campo","nome":"Eljif Elmas","nat":"mk"},
   ]},
-  "bologna": {"nome":"Bologna","sigla":"BOL","pais":"it","tecnico":"Raffaele Palladino","estadio":"Stadio Renato Dall'Ara","cores":["#00003c","#ffffff"],"escudo":"img/escudos/bologna.png","jogadores":[
+  "bologna": {"nome":"Bologna","sigla":"BOL","pais":"it","tecnico":"Raffaele Palladino","estadio":"Stadio Renato Dall'Ara","cores":["#00003c","#ffffff"],"escudo":"img/escudos/bologna.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Łukasz Skorupski","nat":"pl"},
     {"n":2,"p":"Defensor","nome":"Emil Holm","nat":"se"},
     {"n":3,"p":"Defensor","nome":"Arthur Theate","nat":"be"},
@@ -1883,7 +1883,7 @@ const CLUBES_2026 = {
     {"n":77,"p":"Goleiro","nome":"Ukko Happonen","nat":"fi"},
     {"n":91,"p":"Atacante","nome":"Roberto Piccoli","nat":"it"},
   ]},
-  "cagliari": {"nome":"Cagliari","sigla":"CAG","pais":"it","tecnico":"Fabio Pisacane","estadio":"Unipol Domus","cores":["#022249","#ffffff"],"escudo":"img/escudos/cagliari.png","jogadores":[
+  "cagliari": {"nome":"Cagliari","sigla":"CAG","pais":"it","tecnico":"Fabio Pisacane","estadio":"Unipol Domus","cores":["#022249","#ffffff"],"escudo":"img/escudos/cagliari.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Elia Caprile","nat":"it"},
     {"n":2,"p":"Defensor","nome":"Zé Pedro","nat":"pt"},
     {"n":3,"p":"Defensor","nome":"Riyad Idrissi","nat":"it"},
@@ -1916,7 +1916,7 @@ const CLUBES_2026 = {
     {"n":70,"p":"Atacante","nome":"Daniel Maldini","nat":"it"},
     {"n":79,"p":"Meio-campo","nome":"Yanis Massolin","nat":"fr"},
   ]},
-  "como": {"nome":"Como","sigla":"COM","pais":"it","tecnico":"Cesc Fàbregas","estadio":"Stadio Giuseppe Sinigaglia","cores":["#215aae","#ffffff"],"escudo":"img/escudos/como.png","jogadores":[
+  "como": {"nome":"Como","sigla":"COM","pais":"it","tecnico":"Cesc Fàbregas","estadio":"Stadio Giuseppe Sinigaglia","cores":["#215aae","#ffffff"],"escudo":"img/escudos/como.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Jean Butez","nat":"fr"},
     {"n":2,"p":"Defensor","nome":"Marc-Oliver Kempf","nat":"de"},
     {"n":3,"p":"Defensor","nome":"Álex Valle","nat":"es"},
@@ -1945,7 +1945,7 @@ const CLUBES_2026 = {
     {"n":97,"p":"Goleiro","nome":"Robert Sánchez","nat":"es"},
     {"n":99,"p":"Defensor","nome":"Trevoh Chalobah","nat":"gb-eng"},
   ]},
-  "fiorentina": {"nome":"Fiorentina","sigla":"FIO","pais":"it","tecnico":"Paolo Vanoli","estadio":"Stadio Artemio Franchi","cores":["#552a79","#ffffff"],"escudo":"img/escudos/fiorentina.png","jogadores":[
+  "fiorentina": {"nome":"Fiorentina","sigla":"FIO","pais":"it","tecnico":"Paolo Vanoli","estadio":"Stadio Artemio Franchi","cores":["#552a79","#ffffff"],"escudo":"img/escudos/fiorentina.webp","jogadores":[
     {"n":2,"p":"Defensor","nome":"Dodô","nat":"br"},
     {"n":3,"p":"Defensor","nome":"Radu Drăgușin","nat":"ro"},
     {"n":4,"p":"Meio-campo","nome":"Marco Brescianini","nat":"it"},
@@ -1970,7 +1970,7 @@ const CLUBES_2026 = {
     {"n":53,"p":"Goleiro","nome":"Oliver Christensen","nat":"dk"},
     {"n":65,"p":"Defensor","nome":"Fabiano Parisi","nat":"it"},
   ]},
-  "frosinone": {"nome":"Frosinone","sigla":"FRO","pais":"it","tecnico":"Massimiliano Alvini","estadio":"Stadio Benito Stirpe","cores":["#f5d661","#ffffff"],"escudo":"img/escudos/frosinone.png","jogadores":[
+  "frosinone": {"nome":"Frosinone","sigla":"FRO","pais":"it","tecnico":"Massimiliano Alvini","estadio":"Stadio Benito Stirpe","cores":["#f5d661","#ffffff"],"escudo":"img/escudos/frosinone.webp","jogadores":[
     {"n":2,"p":"Defensor","nome":"Giorgio Cittadini","nat":"it"},
     {"n":3,"p":"Defensor","nome":"Gabriele Calvani","nat":"it"},
     {"n":4,"p":"Meio-campo","nome":"Ben Lhassine Kone","nat":"ci"},
@@ -2002,7 +2002,7 @@ const CLUBES_2026 = {
     {"n":96,"p":"Meio-campo","nome":"Francesco Gelli","nat":"it"},
     {"n":null,"p":"Goleiro","nome":"Eldin Lolić","nat":"ba"},
   ]},
-  "genoa": {"nome":"Genoa","sigla":"GEN","pais":"it","tecnico":"Daniele De Rossi","estadio":"Stadio Luigi Ferraris","cores":["#ffffff","#000040"],"escudo":"img/escudos/genoa.png","jogadores":[
+  "genoa": {"nome":"Genoa","sigla":"GEN","pais":"it","tecnico":"Daniele De Rossi","estadio":"Stadio Luigi Ferraris","cores":["#ffffff","#000040"],"escudo":"img/escudos/genoa.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Justin Bijlow","nat":"nl"},
     {"n":2,"p":"Defensor","nome":"Mario Mitaj","nat":"al"},
     {"n":3,"p":"Defensor","nome":"Kingsley Ehizibue","nat":"nl"},
@@ -2032,7 +2032,7 @@ const CLUBES_2026 = {
     {"n":97,"p":"Meio-campo","nome":"Djibril Sow","nat":"ch"},
     {"n":99,"p":"Goleiro","nome":"Franz Stolz","nat":"at"},
   ]},
-  "inter-de-milao": {"nome":"Inter de Milão","sigla":"INT","pais":"it","tecnico":"Cristian Chivu","estadio":"San Siro","cores":["#000000","#ffffff"],"escudo":"img/escudos/inter-de-milao.png","jogadores":[
+  "inter-de-milao": {"nome":"Inter de Milão","sigla":"INT","pais":"it","tecnico":"Cristian Chivu","estadio":"San Siro","cores":["#000000","#ffffff"],"escudo":"img/escudos/inter-de-milao.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Josep Martínez","nat":"es"},
     {"n":5,"p":"Meio-campo","nome":"Aleksandar Stanković","nat":"rs"},
     {"n":6,"p":"Defensor","nome":"John Stones","nat":"gb-eng"},
@@ -2058,7 +2058,7 @@ const CLUBES_2026 = {
     {"n":95,"p":"Defensor","nome":"Alessandro Bastoni","nat":"it"},
     {"n":99,"p":"Defensor","nome":"Djed Spence","nat":"gb-eng"},
   ]},
-  "juventus": {"nome":"Juventus","sigla":"JUV","pais":"it","tecnico":"Luciano Spalletti","estadio":"Juventus Stadium","cores":["#111111","#ffffff"],"escudo":"img/escudos/juventus.png","jogadores":[
+  "juventus": {"nome":"Juventus","sigla":"JUV","pais":"it","tecnico":"Luciano Spalletti","estadio":"Juventus Stadium","cores":["#111111","#ffffff"],"escudo":"img/escudos/juventus.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Kamil Grabara","nat":"pl"},
     {"n":2,"p":"Defensor","nome":"Zeki Çelik","nat":"tr"},
     {"n":3,"p":"Defensor","nome":"Bremer","nat":"br"},
@@ -2089,7 +2089,7 @@ const CLUBES_2026 = {
     {"n":32,"p":"Defensor","nome":"Juan Cabal","nat":"co"},
     {"n":33,"p":"Goleiro","nome":"Neto","nat":"br"},
   ]},
-  "lazio": {"nome":"Lazio","sigla":"LAZ","pais":"it","tecnico":"Gennaro Gattuso","estadio":"Stadio Olimpico","cores":["#88bff7","#ffffff"],"escudo":"img/escudos/lazio.png","jogadores":[
+  "lazio": {"nome":"Lazio","sigla":"LAZ","pais":"it","tecnico":"Gennaro Gattuso","estadio":"Stadio Olimpico","cores":["#88bff7","#ffffff"],"escudo":"img/escudos/lazio.webp","jogadores":[
     {"n":2,"p":"Defensor","nome":"Diogo Leite","nat":"pt"},
     {"n":3,"p":"Defensor","nome":"Luca Pellegrini","nat":"it"},
     {"n":5,"p":"Defensor","nome":"Danilho Doekhi","nat":"nl"},
@@ -2122,7 +2122,7 @@ const CLUBES_2026 = {
     {"n":77,"p":"Defensor","nome":"Adam Marušić","nat":"me"},
     {"n":80,"p":"Atacante","nome":"Albert Guðmundsson","nat":"is"},
   ]},
-  "lecce": {"nome":"Lecce","sigla":"LEC","pais":"it","tecnico":"Eusebio Di Francesco","estadio":"Stadio Via del mare","cores":["#ffff00","#000055"],"escudo":"img/escudos/lecce.png","jogadores":[
+  "lecce": {"nome":"Lecce","sigla":"LEC","pais":"it","tecnico":"Eusebio Di Francesco","estadio":"Stadio Via del mare","cores":["#ffff00","#000055"],"escudo":"img/escudos/lecce.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Marco Bleve","nat":"it"},
     {"n":2,"p":"Defensor","nome":"Ali Dembélé","nat":"fr"},
     {"n":3,"p":"Defensor","nome":"Corrie Ndaba","nat":"ie"},
@@ -2152,7 +2152,7 @@ const CLUBES_2026 = {
     {"n":80,"p":"Meio-campo","nome":"Niko Kovač","nat":"ba"},
     {"n":99,"p":"Atacante","nome":"Joël Monteiro","nat":"ch"},
   ]},
-  "milan": {"nome":"Milan","sigla":"MIL","pais":"it","tecnico":"Ruben Amorim","estadio":"San Siro","cores":["#000000","#ffffff"],"escudo":"img/escudos/milan.png","jogadores":[
+  "milan": {"nome":"Milan","sigla":"MIL","pais":"it","tecnico":"Ruben Amorim","estadio":"San Siro","cores":["#000000","#ffffff"],"escudo":"img/escudos/milan.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Pietro Terracciano","nat":"it"},
     {"n":2,"p":"Defensor","nome":"Pervis Estupiñán","nat":"ec"},
     {"n":5,"p":"Defensor","nome":"Koni De Winter","nat":"be"},
@@ -2181,7 +2181,7 @@ const CLUBES_2026 = {
     {"n":80,"p":"Meio-campo","nome":"Yunus Musah","nat":"us"},
     {"n":96,"p":"Goleiro","nome":"Lorenzo Torriani","nat":"it"},
   ]},
-  "monza": {"nome":"Monza","sigla":"MON","pais":"it","tecnico":"Ivan Jurić","estadio":"Stadio Brianteo","cores":["#ff0000","#ffffff"],"escudo":"img/escudos/monza.png","jogadores":[
+  "monza": {"nome":"Monza","sigla":"MON","pais":"it","tecnico":"Ivan Jurić","estadio":"Stadio Brianteo","cores":["#ff0000","#ffffff"],"escudo":"img/escudos/monza.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Noel Törnqvist","nat":"se"},
     {"n":2,"p":"Defensor","nome":"Saba Goglichidze","nat":"ge"},
     {"n":3,"p":"Defensor","nome":"Lorenzo Lucchesi","nat":"it"},
@@ -2214,7 +2214,7 @@ const CLUBES_2026 = {
     {"n":80,"p":"Meio-campo","nome":"Mathis Mout","nat":"it"},
     {"n":90,"p":"Meio-campo","nome":"Michael Folorunsho","nat":"it"},
   ]},
-  "napoli": {"nome":"Napoli","sigla":"NAP","pais":"it","tecnico":"Massimiliano Allegri","estadio":"Stadio Diego Armando Maradona","cores":["#a15f8e","#ffffff"],"escudo":"img/escudos/napoli.png","jogadores":[
+  "napoli": {"nome":"Napoli","sigla":"NAP","pais":"it","tecnico":"Massimiliano Allegri","estadio":"Stadio Diego Armando Maradona","cores":["#a15f8e","#ffffff"],"escudo":"img/escudos/napoli.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Alex Meret","nat":"it"},
     {"n":2,"p":"Defensor","nome":"Costantino Favasuli","nat":"it"},
     {"n":4,"p":"Defensor","nome":"Alessandro Buongiorno","nat":"it"},
@@ -2243,7 +2243,7 @@ const CLUBES_2026 = {
     {"n":70,"p":"Atacante","nome":"Noa Lang","nat":"nl"},
     {"n":99,"p":"Meio-campo","nome":"Frank Anguissa","nat":"cm"},
   ]},
-  "parma": {"nome":"Parma","sigla":"PAR","pais":"it","tecnico":"Alberto Gilardino","estadio":"Stadio Ennio Tardini","cores":["#ffffff","#000000"],"escudo":"img/escudos/parma.png","jogadores":[
+  "parma": {"nome":"Parma","sigla":"PAR","pais":"it","tecnico":"Alberto Gilardino","estadio":"Stadio Ennio Tardini","cores":["#ffffff","#000000"],"escudo":"img/escudos/parma.webp","jogadores":[
     {"n":3,"p":"Defensor","nome":"Abdoulaye Ndiaye","nat":"sn"},
     {"n":4,"p":"Meio-campo","nome":"Vincent Sierro","nat":"ch"},
     {"n":5,"p":"Defensor","nome":"Lautaro Valenti","nat":"ar"},
@@ -2273,7 +2273,7 @@ const CLUBES_2026 = {
     {"n":76,"p":"Meio-campo","nome":"Simone Lontani","nat":"it"},
     {"n":80,"p":"Meio-campo","nome":"Giovanni Fabbian","nat":"it"},
   ]},
-  "roma": {"nome":"Roma","sigla":"ROM","pais":"it","tecnico":"Gian Piero Gasperini","estadio":"Stadio Olimpico","cores":["#980729","#681f30"],"escudo":"img/escudos/roma.png","jogadores":[
+  "roma": {"nome":"Roma","sigla":"ROM","pais":"it","tecnico":"Gian Piero Gasperini","estadio":"Stadio Olimpico","cores":["#980729","#681f30"],"escudo":"img/escudos/roma.webp","jogadores":[
     {"n":2,"p":"Defensor","nome":"Devyne Rensch","nat":"nl"},
     {"n":3,"p":"Defensor","nome":"Konstantinos Koulierakis","nat":"gr"},
     {"n":4,"p":"Meio-campo","nome":"Bryan Cristante","nat":"it","cap":1},
@@ -2300,7 +2300,7 @@ const CLUBES_2026 = {
     {"n":95,"p":"Goleiro","nome":"Pierluigi Gollini","nat":"it"},
     {"n":99,"p":"Goleiro","nome":"Mile Svilar","nat":"rs"},
   ]},
-  "sassuolo": {"nome":"Sassuolo","sigla":"SAS","pais":"it","tecnico":"Alberto Aquilani","estadio":"Mapei Stadium – Città del Tricolore","cores":["#00a746","#000000"],"escudo":"img/escudos/sassuolo.png","jogadores":[
+  "sassuolo": {"nome":"Sassuolo","sigla":"SAS","pais":"it","tecnico":"Alberto Aquilani","estadio":"Mapei Stadium – Città del Tricolore","cores":["#00a746","#000000"],"escudo":"img/escudos/sassuolo.webp","jogadores":[
     {"n":3,"p":"Defensor","nome":"Josh Doig","nat":"gb-sct"},
     {"n":5,"p":"Defensor","nome":"Fali Candé","nat":"gw"},
     {"n":6,"p":"Defensor","nome":"Sebastian Walukiewicz","nat":"pl"},
@@ -2335,7 +2335,7 @@ const CLUBES_2026 = {
     {"n":90,"p":"Meio-campo","nome":"Ismaël Koné","nat":"ca"},
     {"n":94,"p":"Atacante","nome":"Sebastiano Esposito","nat":"it"},
   ]},
-  "torino": {"nome":"Torino","sigla":"TOR","pais":"it","tecnico":"Ignazio Abate","estadio":"Stadio Olimpico Grande Torino","cores":["#65001b","#c16500"],"escudo":"img/escudos/torino.png","jogadores":[
+  "torino": {"nome":"Torino","sigla":"TOR","pais":"it","tecnico":"Ignazio Abate","estadio":"Stadio Olimpico Grande Torino","cores":["#65001b","#c16500"],"escudo":"img/escudos/torino.webp","jogadores":[
     {"n":2,"p":"Defensor","nome":"Nathan Patterson","nat":"gb-sct"},
     {"n":3,"p":"Defensor","nome":"Cristiano Biraghi","nat":"it"},
     {"n":5,"p":"Defensor","nome":"Eray Cömert","nat":"ch"},
@@ -2366,7 +2366,7 @@ const CLUBES_2026 = {
     {"n":81,"p":"Goleiro","nome":"Franco Israel","nat":"uy"},
     {"n":91,"p":"Atacante","nome":"Duván Zapata","nat":"co","cap":1},
   ]},
-  "udinese": {"nome":"Udinese","sigla":"UDI","pais":"it","tecnico":"Kosta Runjaić","estadio":"Bluenergy Stadium - Stadio Friuli","cores":["#aea1de","#000000"],"escudo":"img/escudos/udinese.png","jogadores":[
+  "udinese": {"nome":"Udinese","sigla":"UDI","pais":"it","tecnico":"Kosta Runjaić","estadio":"Bluenergy Stadium - Stadio Friuli","cores":["#aea1de","#000000"],"escudo":"img/escudos/udinese.webp","jogadores":[
     {"n":4,"p":"Meio-campo","nome":"Sandi Lovrić","nat":"si"},
     {"n":5,"p":"Defensor","nome":"David Alaba","nat":"at"},
     {"n":6,"p":"Meio-campo","nome":"Oier Zarraga","nat":"es"},
@@ -2396,7 +2396,7 @@ const CLUBES_2026 = {
     {"n":91,"p":"Atacante","nome":"Lazar Jovanović","nat":"rs"},
     {"n":93,"p":"Goleiro","nome":"Daniele Padelli","nat":"it"},
   ]},
-  "venezia": {"nome":"Venezia","sigla":"VEN","pais":"it","tecnico":"Davide Nicola","estadio":"Stadio Pier Luigi Penzo","cores":["#000000","#ffffff"],"escudo":"img/escudos/venezia.png","jogadores":[
+  "venezia": {"nome":"Venezia","sigla":"VEN","pais":"it","tecnico":"Davide Nicola","estadio":"Stadio Pier Luigi Penzo","cores":["#000000","#ffffff"],"escudo":"img/escudos/venezia.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Filip Stanković","nat":"rs"},
     {"n":2,"p":"Defensor","nome":"Matías Moreno","nat":"ar"},
     {"n":3,"p":"Defensor","nome":"Joël Schingtienne","nat":"be"},
@@ -2433,7 +2433,7 @@ const CLUBES_2026 = {
     {"n":95,"p":"Defensor","nome":"Ale Gomes","nat":"es"},
     {"n":96,"p":"Goleiro","nome":"Lorenzo Montipò","nat":"it"},
   ]},
-  "fc-augsburg": {"nome":"FC Augsburg","sigla":"AUG","pais":"de","tecnico":"Manuel Baum","estadio":"WWK Arena","cores":["#ede6dc","#680f00"],"escudo":"img/escudos/fc-augsburg.png","jogadores":[
+  "fc-augsburg": {"nome":"FC Augsburg","sigla":"AUG","pais":"de","tecnico":"Manuel Baum","estadio":"WWK Arena","cores":["#ede6dc","#680f00"],"escudo":"img/escudos/fc-augsburg.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Finn Dahmen","nat":"de"},
     {"n":2,"p":"Defensor","nome":"Calvin Brackelmann","nat":"de"},
     {"n":4,"p":"Meio-campo","nome":"Han-Noah Massengo","nat":"fr"},
@@ -2463,7 +2463,7 @@ const CLUBES_2026 = {
     {"n":42,"p":"Meio-campo","nome":"Mahmut Küçükşahin","nat":"tr"},
     {"n":48,"p":"Goleiro","nome":"Tom Wisbereit","nat":"de"},
   ]},
-  "union-berlin": {"nome":"Union Berlin","sigla":"UNB","pais":"de","tecnico":"Mauro Lustrinelli","estadio":"Stadion An der Alten Försterei","cores":["#ff0000","#ffffff"],"escudo":"img/escudos/union-berlin.png","jogadores":[
+  "union-berlin": {"nome":"Union Berlin","sigla":"UNB","pais":"de","tecnico":"Mauro Lustrinelli","estadio":"Stadion An der Alten Försterei","cores":["#ff0000","#ffffff"],"escudo":"img/escudos/union-berlin.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Frederik Rønnow","nat":"dk"},
     {"n":2,"p":"Defensor","nome":"Felix Uduokhai","nat":"de"},
     {"n":3,"p":"Defensor","nome":"Andrik Markgraf","nat":"de"},
@@ -2495,7 +2495,7 @@ const CLUBES_2026 = {
     {"n":38,"p":"Atacante","nome":"Julien Friedrich","nat":"de"},
     {"n":49,"p":"Meio-campo","nome":"Linus Güther","nat":"de"},
   ]},
-  "werder-bremen": {"nome":"Werder Bremen","sigla":"SVW","pais":"de","tecnico":"Daniel Thioune","estadio":"Weserstadion","cores":["#ffffff","#009a59"],"escudo":"img/escudos/werder-bremen.png","jogadores":[
+  "werder-bremen": {"nome":"Werder Bremen","sigla":"SVW","pais":"de","tecnico":"Daniel Thioune","estadio":"Weserstadion","cores":["#ffffff","#009a59"],"escudo":"img/escudos/werder-bremen.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Karl Hein","nat":"ee"},
     {"n":2,"p":"Defensor","nome":"Olivier Deman","nat":"be"},
     {"n":3,"p":"Defensor","nome":"Oskar Wójcik","nat":"pl"},
@@ -2530,7 +2530,7 @@ const CLUBES_2026 = {
     {"n":38,"p":"Atacante","nome":"Paul Erevbenagie","nat":"de"},
     {"n":44,"p":"Meio-campo","nome":"Youri Regeer","nat":"nl"},
   ]},
-  "borussia-dortmund": {"nome":"Borussia Dortmund","sigla":"DOR","pais":"de","tecnico":"Niko Kovač","estadio":"Signal Iduna Park","cores":["#ffe300","#000000"],"escudo":"img/escudos/borussia-dortmund.png","jogadores":[
+  "borussia-dortmund": {"nome":"Borussia Dortmund","sigla":"DOR","pais":"de","tecnico":"Niko Kovač","estadio":"Signal Iduna Park","cores":["#ffe300","#000000"],"escudo":"img/escudos/borussia-dortmund.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Gregor Kobel","nat":"ch"},
     {"n":3,"p":"Defensor","nome":"Waldemar Anton","nat":"de"},
     {"n":4,"p":"Defensor","nome":"Nico Schlotterbeck","nat":"de"},
@@ -2562,7 +2562,7 @@ const CLUBES_2026 = {
     {"n":48,"p":"Meio-campo","nome":"Mussa Kaba","nat":"de"},
     {"n":49,"p":"Defensor","nome":"Luca Reggiani","nat":"it"},
   ]},
-  "sv-elversberg": {"nome":"SV Elversberg","sigla":"ELV","pais":"de","tecnico":"Vincent Wagner","estadio":"Ursapharm-Arena","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/sv-elversberg.png","jogadores":[
+  "sv-elversberg": {"nome":"SV Elversberg","sigla":"ELV","pais":"de","tecnico":"Vincent Wagner","estadio":"Ursapharm-Arena","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/sv-elversberg.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Frank Lehmann","nat":"de"},
     {"n":2,"p":"Defensor","nome":"Nicholas Mickelson","nat":"th"},
     {"n":3,"p":"Defensor","nome":"Florian Le Joncour","nat":"fr"},
@@ -2591,7 +2591,7 @@ const CLUBES_2026 = {
     {"n":42,"p":"Atacante","nome":"David Mokwa","nat":"fr"},
     {"n":43,"p":"Defensor","nome":"Felix Keidel","nat":"de"},
   ]},
-  "eintracht-frankfurt": {"nome":"Eintracht Frankfurt","sigla":"FRA","pais":"de","tecnico":"Adi Hütter","estadio":"Deutsche Bank Park","cores":["#000000","#ffffff"],"escudo":"img/escudos/eintracht-frankfurt.png","jogadores":[
+  "eintracht-frankfurt": {"nome":"Eintracht Frankfurt","sigla":"FRA","pais":"de","tecnico":"Adi Hütter","estadio":"Deutsche Bank Park","cores":["#000000","#ffffff"],"escudo":"img/escudos/eintracht-frankfurt.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Noah Atubolu","nat":"de"},
     {"n":2,"p":"Defensor","nome":"Elias Baum","nat":"de"},
     {"n":3,"p":"Defensor","nome":"Lilian Brassier","nat":"fr"},
@@ -2619,7 +2619,7 @@ const CLUBES_2026 = {
     {"n":42,"p":"Atacante","nome":"Can Uzun","nat":"tr"},
     {"n":44,"p":"Atacante","nome":"Jessic Ngankam","nat":"de"},
   ]},
-  "sc-freiburg": {"nome":"SC Freiburg","sigla":"FRE","pais":"de","tecnico":"Julian Schuster","estadio":"Europa-Park Stadion","cores":["#fe0000","#ffffff"],"escudo":"img/escudos/sc-freiburg.png","jogadores":[
+  "sc-freiburg": {"nome":"SC Freiburg","sigla":"FRE","pais":"de","tecnico":"Julian Schuster","estadio":"Europa-Park Stadion","cores":["#fe0000","#ffffff"],"escudo":"img/escudos/sc-freiburg.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Mio Backhaus","nat":"de"},
     {"n":3,"p":"Defensor","nome":"Philipp Lienhart","nat":"at"},
     {"n":5,"p":"Defensor","nome":"Anthony Jung","nat":"de"},
@@ -2648,7 +2648,7 @@ const CLUBES_2026 = {
     {"n":42,"p":"Atacante","nome":"Keisuke Gotō","nat":"jp"},
     {"n":43,"p":"Defensor","nome":"Bruno Ogbus","nat":"ch"},
   ]},
-  "hamburger-sv": {"nome":"Hamburger SV","sigla":"HAM","pais":"de","tecnico":"Merlin Polzin","estadio":"Volksparkstadion","cores":["#ffffff","#ff0000"],"escudo":"img/escudos/hamburger-sv.png","jogadores":[
+  "hamburger-sv": {"nome":"Hamburger SV","sigla":"HAM","pais":"de","tecnico":"Merlin Polzin","estadio":"Volksparkstadion","cores":["#ffffff","#ff0000"],"escudo":"img/escudos/hamburger-sv.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Daniel Heuer Fernandes","nat":"pt"},
     {"n":3,"p":"Defensor","nome":"David Møller Wolfe","nat":"no"},
     {"n":4,"p":"Meio-campo","nome":"Bilal Nadir","nat":"ma"},
@@ -2678,7 +2678,7 @@ const CLUBES_2026 = {
     {"n":41,"p":"Goleiro","nome":"Fernando Dickes","nat":"de"},
     {"n":43,"p":"Defensor","nome":"Shafiq Nandja","nat":"de"},
   ]},
-  "tsg-hoffenheim": {"nome":"TSG Hoffenheim","sigla":"HOF","pais":"de","tecnico":"Christian Ilzer","estadio":"SNP Arena","cores":["#0000ff","#ffffff"],"escudo":"img/escudos/tsg-hoffenheim.png","jogadores":[
+  "tsg-hoffenheim": {"nome":"TSG Hoffenheim","sigla":"HOF","pais":"de","tecnico":"Christian Ilzer","estadio":"SNP Arena","cores":["#0000ff","#ffffff"],"escudo":"img/escudos/tsg-hoffenheim.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Oliver Baumann","nat":"de","cap":1},
     {"n":2,"p":"Defensor","nome":"Robin Hranáč","nat":"cz"},
     {"n":4,"p":"Defensor","nome":"Sean Dulic","nat":"de"},
@@ -2707,7 +2707,7 @@ const CLUBES_2026 = {
     {"n":37,"p":"Goleiro","nome":"Luca Philipp","nat":"de"},
     {"n":39,"p":"Defensor","nome":"Mats Rots","nat":"nl"},
   ]},
-  "1-fc-koln": {"nome":"1. FC Köln","sigla":"KÖL","pais":"de","tecnico":"René Wagner","estadio":"RheinEnergieStadion","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/1-fc-koln.png","jogadores":[
+  "1-fc-koln": {"nome":"1. FC Köln","sigla":"KÖL","pais":"de","tecnico":"René Wagner","estadio":"RheinEnergieStadion","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/1-fc-koln.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Marvin Schwäbe","nat":"de","cap":1},
     {"n":2,"p":"Defensor","nome":"Joël Schmied","nat":"ch"},
     {"n":3,"p":"Defensor","nome":"Borna Sosa","nat":"hr"},
@@ -2740,7 +2740,7 @@ const CLUBES_2026 = {
     {"n":47,"p":"Atacante","nome":"Mikey Moore","nat":"gb-eng"},
     {"n":49,"p":"Meio-campo","nome":"David Fürst","nat":"de"},
   ]},
-  "rb-leipzig": {"nome":"RB Leipzig","sigla":"LEI","pais":"de","tecnico":"Martín Demichelis","estadio":"Red Bull Arena","cores":["#ffffff","#ff0000"],"escudo":"img/escudos/rb-leipzig.png","jogadores":[
+  "rb-leipzig": {"nome":"RB Leipzig","sigla":"LEI","pais":"de","tecnico":"Martín Demichelis","estadio":"Red Bull Arena","cores":["#ffffff","#ff0000"],"escudo":"img/escudos/rb-leipzig.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Ørjan Nyland","nat":"no"},
     {"n":2,"p":"Defensor","nome":"Abdoul Koné","nat":"fr"},
     {"n":3,"p":"Defensor","nome":"Maxime Estève","nat":"fr"},
@@ -2771,7 +2771,7 @@ const CLUBES_2026 = {
     {"n":45,"p":"Atacante","nome":"Samba Konaté","nat":"fr"},
     {"n":47,"p":"Meio-campo","nome":"Viggo Gebel","nat":"de"},
   ]},
-  "bayer-leverkusen": {"nome":"Bayer Leverkusen","sigla":"B04","pais":"de","tecnico":"Carles Martínez Novell","estadio":"BayArena","cores":["#000000","#ffffff"],"escudo":"img/escudos/bayer-leverkusen.png","jogadores":[
+  "bayer-leverkusen": {"nome":"Bayer Leverkusen","sigla":"B04","pais":"de","tecnico":"Carles Martínez Novell","estadio":"BayArena","cores":["#000000","#ffffff"],"escudo":"img/escudos/bayer-leverkusen.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Mark Flekken","nat":"nl"},
     {"n":2,"p":"Defensor","nome":"Facundo Medina","nat":"ar"},
     {"n":3,"p":"Defensor","nome":"Miguel Gutiérrez","nat":"es"},
@@ -2800,7 +2800,7 @@ const CLUBES_2026 = {
     {"n":36,"p":"Goleiro","nome":"Niklas Lomb","nat":"de"},
     {"n":42,"p":"Meio-campo","nome":"Montrell Culbreath","nat":"de"},
   ]},
-  "mainz-05": {"nome":"Mainz 05","sigla":"MAI","pais":"de","tecnico":"Urs Fischer","estadio":"MEWA Arena","cores":["#ff0000","#ffffff"],"escudo":"img/escudos/mainz-05.png","jogadores":[
+  "mainz-05": {"nome":"Mainz 05","sigla":"MAI","pais":"de","tecnico":"Urs Fischer","estadio":"MEWA Arena","cores":["#ff0000","#ffffff"],"escudo":"img/escudos/mainz-05.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Alexander Schwolow","nat":"de"},
     {"n":2,"p":"Defensor","nome":"Phillipp Mwene","nat":"at"},
     {"n":3,"p":"Defensor","nome":"Fabio Gruber","nat":"pe"},
@@ -2828,7 +2828,7 @@ const CLUBES_2026 = {
     {"n":40,"p":"Goleiro","nome":"Maximilian Kinzig","nat":"de"},
     {"n":48,"p":"Defensor","nome":"Kacper Potulski","nat":"pl"},
   ]},
-  "borussia-m-gladbach": {"nome":"Borussia M'gladbach","sigla":"MÖN","pais":"de","tecnico":"Alexander Blessin","estadio":"Borussia-Park","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/borussia-m-gladbach.png","jogadores":[
+  "borussia-m-gladbach": {"nome":"Borussia M'gladbach","sigla":"MÖN","pais":"de","tecnico":"Alexander Blessin","estadio":"Borussia-Park","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/borussia-m-gladbach.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Moritz Nicolas","nat":"de"},
     {"n":2,"p":"Defensor","nome":"Fabio Chiarodia","nat":"it"},
     {"n":3,"p":"Atacante","nome":"Isac Lidberg","nat":"se"},
@@ -2860,7 +2860,7 @@ const CLUBES_2026 = {
     {"n":39,"p":"Atacante","nome":"Iaia Manco Danfa","nat":"gw"},
     {"n":47,"p":"Meio-campo","nome":"Zento Uno","nat":"jp"},
   ]},
-  "bayern-de-munique": {"nome":"Bayern de Munique","sigla":"BAY","pais":"de","tecnico":"Vincent Kompany","estadio":"Allianz Arena","cores":["#ff0000","#ffffff"],"escudo":"img/escudos/bayern-de-munique.png","jogadores":[
+  "bayern-de-munique": {"nome":"Bayern de Munique","sigla":"BAY","pais":"de","tecnico":"Vincent Kompany","estadio":"Allianz Arena","cores":["#ff0000","#ffffff"],"escudo":"img/escudos/bayern-de-munique.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Manuel Neuer","nat":"de","cap":1},
     {"n":2,"p":"Defensor","nome":"Dayot Upamecano","nat":"fr"},
     {"n":3,"p":"Defensor","nome":"Kim Min-jae","nat":"kr"},
@@ -2886,7 +2886,7 @@ const CLUBES_2026 = {
     {"n":45,"p":"Meio-campo","nome":"Aleksandar Pavlović","nat":"de"},
     {"n":47,"p":"Meio-campo","nome":"David Santos Daiber","nat":"pt"},
   ]},
-  "sc-paderborn": {"nome":"SC Paderborn","sigla":"PAD","pais":"de","tecnico":"Ralf Kettemann","estadio":"Home Deluxe Arena","cores":["#000000","#ffffff"],"escudo":"img/escudos/sc-paderborn.png","jogadores":[
+  "sc-paderborn": {"nome":"SC Paderborn","sigla":"PAD","pais":"de","tecnico":"Ralf Kettemann","estadio":"Home Deluxe Arena","cores":["#000000","#ffffff"],"escudo":"img/escudos/sc-paderborn.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Markus Schubert","nat":"de"},
     {"n":2,"p":"Defensor","nome":"Ruben Müller","nat":"de"},
     {"n":3,"p":"Defensor","nome":"Jonah Sticker","nat":"de"},
@@ -2920,7 +2920,7 @@ const CLUBES_2026 = {
     {"n":44,"p":"Meio-campo","nome":"Timur Gayret","nat":"de"},
     {"n":46,"p":"Defensor","nome":"Tristan Zobel","nat":"de"},
   ]},
-  "schalke-04": {"nome":"Schalke 04","sigla":"SCH","pais":"de","tecnico":"Miron Muslić","estadio":"Veltins-Arena","cores":["#0000dd","#c10000"],"escudo":"img/escudos/schalke-04.png","jogadores":[
+  "schalke-04": {"nome":"Schalke 04","sigla":"SCH","pais":"de","tecnico":"Miron Muslić","estadio":"Veltins-Arena","cores":["#0000dd","#c10000"],"escudo":"img/escudos/schalke-04.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Loris Karius","nat":"de"},
     {"n":4,"p":"Defensor","nome":"Hasan Kuruçay","nat":"tr"},
     {"n":5,"p":"Defensor","nome":"Timo Becker","nat":"de"},
@@ -2949,7 +2949,7 @@ const CLUBES_2026 = {
     {"n":39,"p":"Defensor","nome":"Maximilian Wöber","nat":"at"},
     {"n":43,"p":"Defensor","nome":"Mertcan Ayhan","nat":"tr"},
   ]},
-  "vfb-stuttgart": {"nome":"VfB Stuttgart","sigla":"STU","pais":"de","tecnico":"Sebastian Hoeneß","estadio":"MHPArena","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/vfb-stuttgart.png","jogadores":[
+  "vfb-stuttgart": {"nome":"VfB Stuttgart","sigla":"STU","pais":"de","tecnico":"Sebastian Hoeneß","estadio":"MHPArena","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/vfb-stuttgart.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Fabian Bredlow","nat":"de"},
     {"n":2,"p":"Defensor","nome":"Ameen Al-Dakhil","nat":"be"},
     {"n":3,"p":"Defensor","nome":"Ramon Hendriks","nat":"nl"},
@@ -2981,7 +2981,7 @@ const CLUBES_2026 = {
     {"n":46,"p":"Goleiro","nome":"Stefan Drljača","nat":"de"},
     {"n":47,"p":"Meio-campo","nome":"Yanik Spalt","nat":"at"},
   ]},
-  "angers": {"nome":"Angers","sigla":"ANG","pais":"fr","tecnico":"Stéphane Gilli","estadio":"Stade Raymond Kopa","cores":["#000000","#ffffff"],"escudo":"img/escudos/angers.png","jogadores":[
+  "angers": {"nome":"Angers","sigla":"ANG","pais":"fr","tecnico":"Stéphane Gilli","estadio":"Stade Raymond Kopa","cores":["#000000","#ffffff"],"escudo":"img/escudos/angers.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Anthony Lopes","nat":"pt"},
     {"n":2,"p":"Defensor","nome":"Carlens Arcus","nat":"ht"},
     {"n":4,"p":"Defensor","nome":"Ousmane Camara","nat":"ml"},
@@ -3007,7 +3007,7 @@ const CLUBES_2026 = {
     {"n":40,"p":"Goleiro","nome":"Oumar Pona","nat":"ml"},
     {"n":93,"p":"Meio-campo","nome":"Haris Belkebla","nat":"dz","cap":1},
   ]},
-  "auxerre": {"nome":"Auxerre","sigla":"AUX","pais":"fr","tecnico":"Will Still","estadio":"Stade de l'Abbé-Deschamps","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/auxerre.png","jogadores":[
+  "auxerre": {"nome":"Auxerre","sigla":"AUX","pais":"fr","tecnico":"Will Still","estadio":"Stade de l'Abbé-Deschamps","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/auxerre.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Paul Nardi","nat":"fr"},
     {"n":3,"p":"Atacante","nome":"Rémy Labeau Lascary","nat":"gp"},
     {"n":4,"p":"Defensor","nome":"Axel Tuanzebe","nat":"cd"},
@@ -3040,7 +3040,7 @@ const CLUBES_2026 = {
     {"n":92,"p":"Defensor","nome":"Clément Akpa","nat":"ci"},
     {"n":93,"p":"Defensor","nome":"Sékou Fofana","nat":"ci"},
   ]},
-  "brest": {"nome":"Brest","sigla":"BRS","pais":"fr","tecnico":"Julien Lachuer","estadio":"Stade Francis-Le Blé","cores":["#ef0000","#ffffff"],"escudo":"img/escudos/brest.png","jogadores":[
+  "brest": {"nome":"Brest","sigla":"BRS","pais":"fr","tecnico":"Julien Lachuer","estadio":"Stade Francis-Le Blé","cores":["#ef0000","#ffffff"],"escudo":"img/escudos/brest.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Egil Selvik","nat":"no"},
     {"n":2,"p":"Defensor","nome":"Bradley Locko","nat":"fr"},
     {"n":4,"p":"Defensor","nome":"Gautier Lloris","nat":"fr"},
@@ -3066,7 +3066,7 @@ const CLUBES_2026 = {
     {"n":77,"p":"Defensor","nome":"Kenny Lala","nat":"mq"},
     {"n":99,"p":"Atacante","nome":"Pathé Mboup","nat":"sn"},
   ]},
-  "le-havre": {"nome":"Le Havre","sigla":"LEH","pais":"fr","tecnico":"Didier Digard","estadio":"Stade Océane","cores":["#8ed6f9","#0d2142"],"escudo":"img/escudos/le-havre.png","jogadores":[
+  "le-havre": {"nome":"Le Havre","sigla":"LEH","pais":"fr","tecnico":"Didier Digard","estadio":"Stade Océane","cores":["#8ed6f9","#0d2142"],"escudo":"img/escudos/le-havre.webp","jogadores":[
     {"n":5,"p":"Defensor","nome":"Ahmed Touba","nat":"dz"},
     {"n":6,"p":"Meio-campo","nome":"Junior Mwanga","nat":"fr"},
     {"n":7,"p":"Meio-campo","nome":"Amir Richardson","nat":"ma"},
@@ -3095,7 +3095,7 @@ const CLUBES_2026 = {
     {"n":93,"p":"Goleiro","nome":"Gauthier Gallon","nat":"fr"},
     {"n":null,"p":"Atacante","nome":"Élysée Logbo","nat":"fr"},
   ]},
-  "le-mans": {"nome":"Le Mans","sigla":"LMA","pais":"fr","tecnico":"Patrick Videira","estadio":"Stade Marie-Marvingt","cores":["#ff0000","#ffff00"],"escudo":"img/escudos/le-mans.png","jogadores":[
+  "le-mans": {"nome":"Le Mans","sigla":"LMA","pais":"fr","tecnico":"Patrick Videira","estadio":"Stade Marie-Marvingt","cores":["#ff0000","#ffff00"],"escudo":"img/escudos/le-mans.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Ewan Hatfout","nat":"fr"},
     {"n":5,"p":"Defensor","nome":"Harold Voyer","nat":"mq"},
     {"n":6,"p":"Meio-campo","nome":"Edwin Quarshie","nat":"cf","cap":1},
@@ -3126,7 +3126,7 @@ const CLUBES_2026 = {
     {"n":98,"p":"Goleiro","nome":"Nicolas Kocik","nat":"fr"},
     {"n":99,"p":"Atacante","nome":"Enzo Vagner","nat":"br"},
   ]},
-  "lens": {"nome":"Lens","sigla":"LEN","pais":"fr","tecnico":"Yannick Cahuzac","estadio":"Stade Bollaert-Delelis","cores":["#ffe600","#ec1c24"],"escudo":"img/escudos/lens.png","jogadores":[
+  "lens": {"nome":"Lens","sigla":"LEN","pais":"fr","tecnico":"Yannick Cahuzac","estadio":"Stade Bollaert-Delelis","cores":["#ffe600","#ec1c24"],"escudo":"img/escudos/lens.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Régis Gurtner","nat":"fr"},
     {"n":2,"p":"Defensor","nome":"Ruben Aguilar","nat":"fr"},
     {"n":3,"p":"Defensor","nome":"Maik Nawrocki","nat":"pl"},
@@ -3157,7 +3157,7 @@ const CLUBES_2026 = {
     {"n":40,"p":"Goleiro","nome":"Robin Risser","nat":"fr"},
     {"n":60,"p":"Goleiro","nome":"Ilan Jourdren","nat":"fr"},
   ]},
-  "lille": {"nome":"Lille","sigla":"LIL","pais":"fr","tecnico":"Davide Ancelotti","estadio":"Stade Pierre-Mauroy","cores":["#fe0000","#221f64"],"escudo":"img/escudos/lille.png","jogadores":[
+  "lille": {"nome":"Lille","sigla":"LIL","pais":"fr","tecnico":"Davide Ancelotti","estadio":"Stade Pierre-Mauroy","cores":["#fe0000","#221f64"],"escudo":"img/escudos/lille.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Berke Özer","nat":"tr"},
     {"n":2,"p":"Defensor","nome":"Loun Srdanovic","nat":"ch"},
     {"n":3,"p":"Defensor","nome":"Nathan Ngoy","nat":"be"},
@@ -3184,7 +3184,7 @@ const CLUBES_2026 = {
     {"n":35,"p":"Atacante","nome":"Soriba Diaoune","nat":"fr"},
     {"n":38,"p":"Defensor","nome":"Maxima Goffi","nat":"fr"},
   ]},
-  "lorient": {"nome":"Lorient","sigla":"LOR","pais":"fr","tecnico":"Alexandre Dujeux","estadio":"Stade du Moustoir","cores":["#f58113","#111111"],"escudo":"img/escudos/lorient.png","jogadores":[
+  "lorient": {"nome":"Lorient","sigla":"LOR","pais":"fr","tecnico":"Alexandre Dujeux","estadio":"Stade du Moustoir","cores":["#f58113","#111111"],"escudo":"img/escudos/lorient.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Benjamin Leroy","nat":"fr"},
     {"n":2,"p":"Defensor","nome":"Alec Georgen","nat":"fr"},
     {"n":3,"p":"Defensor","nome":"Montassar Talbi","nat":"tn"},
@@ -3213,7 +3213,7 @@ const CLUBES_2026 = {
     {"n":77,"p":"Meio-campo","nome":"Panos Katseris","nat":"gr"},
     {"n":95,"p":"Defensor","nome":"Isaak Touré","nat":"fr"},
   ]},
-  "lyon": {"nome":"Lyon","sigla":"LYO","pais":"fr","tecnico":"Paulo Fonseca","estadio":"Parc Olympique Lyonnais","cores":["#ffffff","#0000ff"],"escudo":"img/escudos/lyon.png","jogadores":[
+  "lyon": {"nome":"Lyon","sigla":"LYO","pais":"fr","tecnico":"Paulo Fonseca","estadio":"Parc Olympique Lyonnais","cores":["#ffffff","#0000ff"],"escudo":"img/escudos/lyon.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Dominik Greif","nat":"sk"},
     {"n":2,"p":"Meio-campo","nome":"Mads Bidstrup","nat":"dk"},
     {"n":3,"p":"Defensor","nome":"Nicolás Tagliafico","nat":"ar"},
@@ -3241,7 +3241,7 @@ const CLUBES_2026 = {
     {"n":85,"p":"Defensor","nome":"Noham Kamara","nat":"fr"},
     {"n":99,"p":"Meio-campo","nome":"Noah Nartey","nat":"dk"},
   ]},
-  "olympique-de-marseille": {"nome":"Olympique de Marseille","sigla":"OLY","pais":"fr","tecnico":"Bruno Génésio","estadio":"Stade Vélodrome","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/olympique-de-marseille.png","jogadores":[
+  "olympique-de-marseille": {"nome":"Olympique de Marseille","sigla":"OLY","pais":"fr","tecnico":"Bruno Génésio","estadio":"Stade Vélodrome","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/olympique-de-marseille.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Jeffrey de Lange","nat":"nl"},
     {"n":4,"p":"Defensor","nome":"CJ Egan-Riley","nat":"gb-eng"},
     {"n":6,"p":"Meio-campo","nome":"Tochukwu Nnadi","nat":"ng"},
@@ -3265,7 +3265,7 @@ const CLUBES_2026 = {
     {"n":77,"p":"Meio-campo","nome":"Amine Harit","nat":"ma"},
     {"n":92,"p":"Goleiro","nome":"Théo Vermot","nat":"fr"},
   ]},
-  "monaco": {"nome":"Monaco","sigla":"ASM","pais":"fr","tecnico":"Filipe Luís","estadio":"Stade Louis II","cores":["#fe0000","#ffffff"],"escudo":"img/escudos/monaco.png","jogadores":[
+  "monaco": {"nome":"Monaco","sigla":"ASM","pais":"fr","tecnico":"Filipe Luís","estadio":"Stade Louis II","cores":["#fe0000","#ffffff"],"escudo":"img/escudos/monaco.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Lukas Hradecky","nat":"fi"},
     {"n":2,"p":"Defensor","nome":"Vanderson","nat":"br"},
     {"n":4,"p":"Defensor","nome":"Jordan Teze","nat":"nl"},
@@ -3297,7 +3297,7 @@ const CLUBES_2026 = {
     {"n":49,"p":"Defensor","nome":"Ilane Touré","nat":"fr"},
     {"n":72,"p":"Defensor","nome":"Sadibou Sané","nat":"sn"},
   ]},
-  "nice": {"nome":"Nice","sigla":"NIC","pais":"fr","tecnico":"Olivier Pantaloni","estadio":"Allianz Riviera","cores":["#ff0000","#000000"],"escudo":"img/escudos/nice.png","jogadores":[
+  "nice": {"nome":"Nice","sigla":"NIC","pais":"fr","tecnico":"Olivier Pantaloni","estadio":"Allianz Riviera","cores":["#ff0000","#000000"],"escudo":"img/escudos/nice.webp","jogadores":[
     {"n":2,"p":"Defensor","nome":"Ali Abdi","nat":"tn"},
     {"n":5,"p":"Defensor","nome":"Mohamed Abdelmonem","nat":"eg"},
     {"n":6,"p":"Meio-campo","nome":"Hicham Boudaoui","nat":"dz"},
@@ -3328,7 +3328,7 @@ const CLUBES_2026 = {
     {"n":92,"p":"Defensor","nome":"Jonathan Clauss","nat":"fr"},
     {"n":99,"p":"Meio-campo","nome":"Salis Abdul Samed","nat":"gh"},
   ]},
-  "paris-fc": {"nome":"Paris FC","sigla":"PFC","pais":"fr","tecnico":"Liam Rosenior","estadio":"Stade Jean-Bouin","cores":["#000060","#ffffff"],"escudo":"img/escudos/paris-fc.png","jogadores":[
+  "paris-fc": {"nome":"Paris FC","sigla":"PFC","pais":"fr","tecnico":"Liam Rosenior","estadio":"Stade Jean-Bouin","cores":["#000060","#ffffff"],"escudo":"img/escudos/paris-fc.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Kevin Trapp","nat":"de"},
     {"n":3,"p":"Defensor","nome":"Emmanuel Mbemba","nat":"fr"},
     {"n":4,"p":"Meio-campo","nome":"Vincent Marchetti","nat":"fr"},
@@ -3355,7 +3355,7 @@ const CLUBES_2026 = {
     {"n":42,"p":"Defensor","nome":"Diego Coppola","nat":"it"},
     {"n":93,"p":"Atacante","nome":"Jonathan Ikoné","nat":"fr"},
   ]},
-  "paris-saint-germain": {"nome":"Paris Saint-Germain","sigla":"PSG","pais":"fr","tecnico":"Luis Enrique","estadio":"Parc des Princes","cores":["#0000cc","#ffffff"],"escudo":"img/escudos/paris-saint-germain.png","jogadores":[
+  "paris-saint-germain": {"nome":"Paris Saint-Germain","sigla":"PSG","pais":"fr","tecnico":"Luis Enrique","estadio":"Parc des Princes","cores":["#0000cc","#ffffff"],"escudo":"img/escudos/paris-saint-germain.webp","jogadores":[
     {"n":2,"p":"Defensor","nome":"Achraf Hakimi","nat":"ma"},
     {"n":4,"p":"Defensor","nome":"Lucas Beraldo","nat":"br"},
     {"n":5,"p":"Defensor","nome":"Marquinhos","nat":"br","cap":1},
@@ -3381,7 +3381,7 @@ const CLUBES_2026 = {
     {"n":51,"p":"Defensor","nome":"Willian Pacho","nat":"ec"},
     {"n":87,"p":"Meio-campo","nome":"João Neves","nat":"pt"},
   ]},
-  "rennes": {"nome":"Rennes","sigla":"REN","pais":"fr","tecnico":"Franck Haise","estadio":"Roazhon Park","cores":["#ff0000","#000000"],"escudo":"img/escudos/rennes.png","jogadores":[
+  "rennes": {"nome":"Rennes","sigla":"REN","pais":"fr","tecnico":"Franck Haise","estadio":"Roazhon Park","cores":["#ff0000","#000000"],"escudo":"img/escudos/rennes.webp","jogadores":[
     {"n":4,"p":"Defensor","nome":"Charlie Cresswell","nat":"gb-eng"},
     {"n":5,"p":"Defensor","nome":"Gonçalo Oliveira","nat":"pt"},
     {"n":6,"p":"Meio-campo","nome":"Djaoui Cissé","nat":"fr"},
@@ -3409,7 +3409,7 @@ const CLUBES_2026 = {
     {"n":95,"p":"Meio-campo","nome":"Przemysław Frankowski","nat":"pl"},
     {"n":null,"p":"Meio-campo","nome":"Ayanda Sishuba","nat":"be"},
   ]},
-  "strasbourg": {"nome":"Strasbourg","sigla":"STR","pais":"fr","tecnico":"Hugo Oliveira","estadio":"Stade de la Meinau","cores":["#0000dd","#ffffff"],"escudo":"img/escudos/strasbourg.png","jogadores":[
+  "strasbourg": {"nome":"Strasbourg","sigla":"STR","pais":"fr","tecnico":"Hugo Oliveira","estadio":"Stade de la Meinau","cores":["#0000dd","#ffffff"],"escudo":"img/escudos/strasbourg.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Filip Jörgensen","nat":"dk"},
     {"n":4,"p":"Defensor","nome":"Jeyland Mitchell","nat":"cr"},
     {"n":6,"p":"Defensor","nome":"Ismaël Doukouré","nat":"fr"},
@@ -3441,7 +3441,7 @@ const CLUBES_2026 = {
     {"n":null,"p":"Defensor","nome":"Hermann Malonga","nat":"fr"},
     {"n":null,"p":"Atacante","nome":"Sékou Mara","nat":"fr"},
   ]},
-  "toulouse": {"nome":"Toulouse","sigla":"TFC","pais":"fr","tecnico":"Jens Berthel Askou","estadio":"Stadium de Toulouse","cores":["#3c0082","#ffffff"],"escudo":"img/escudos/toulouse.png","jogadores":[
+  "toulouse": {"nome":"Toulouse","sigla":"TFC","pais":"fr","tecnico":"Jens Berthel Askou","estadio":"Stadium de Toulouse","cores":["#3c0082","#ffffff"],"escudo":"img/escudos/toulouse.webp","jogadores":[
     {"n":2,"p":"Defensor","nome":"Rasmus Nicolaisen","nat":"dk","cap":1},
     {"n":5,"p":"Defensor","nome":"Seny Koumbassa","nat":"fr"},
     {"n":6,"p":"Meio-campo","nome":"Alexis Vossah","nat":"fr"},
@@ -3467,7 +3467,7 @@ const CLUBES_2026 = {
     {"n":60,"p":"Goleiro","nome":"Mathys Niflore","nat":"fr"},
     {"n":94,"p":"Defensor","nome":"Ismaïl Diallo","nat":"fr"},
   ]},
-  "troyes": {"nome":"Troyes","sigla":"TRO","pais":"fr","tecnico":"Stéphane Dumont","estadio":"Stade de l'Aube","cores":["#005baa","#ffffff"],"escudo":"img/escudos/troyes.png","jogadores":[
+  "troyes": {"nome":"Troyes","sigla":"TRO","pais":"fr","tecnico":"Stéphane Dumont","estadio":"Stade de l'Aube","cores":["#005baa","#ffffff"],"escudo":"img/escudos/troyes.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Zacharie Boucher","nat":"fr"},
     {"n":2,"p":"Defensor","nome":"Lucas Maronnier","nat":"fr"},
     {"n":3,"p":"Defensor","nome":"Anis Ouzenadji","nat":"fr"},
@@ -3497,7 +3497,7 @@ const CLUBES_2026 = {
     {"n":41,"p":"Defensor","nome":"Enisio Carneiro","nat":"fr"},
     {"n":44,"p":"Defensor","nome":"Yvann Titi","nat":"fr"},
   ]},
-  "aek-athens": {"nome":"AEK Athens","sigla":"AEK","pais":"gr","tecnico":"Marko Nikolić","estadio":"Agia Sophia Stadium","cores":["#ffde00","#111111"],"escudo":"img/escudos/aek-athens.png","jogadores":[
+  "aek-athens": {"nome":"AEK Athens","sigla":"AEK","pais":"gr","tecnico":"Marko Nikolić","estadio":"Agia Sophia Stadium","cores":["#ffde00","#111111"],"escudo":"img/escudos/aek-athens.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Thomas Strakosha","nat":"al"},
     {"n":2,"p":"Defensor","nome":"Harold Moukoudi","nat":"cm","cap":1},
     {"n":3,"p":"Defensor","nome":"Stavros Pilios","nat":"al"},
@@ -3527,7 +3527,7 @@ const CLUBES_2026 = {
     {"n":90,"p":"Atacante","nome":"Zini","nat":"ao"},
     {"n":91,"p":"Goleiro","nome":"Alberto Brignoli","nat":"it"},
   ]},
-  "bod-glimt": {"nome":"Bodø/Glimt","sigla":"BOD","pais":"no","tecnico":"Kjetil Knutsen","estadio":"Aspmyra Stadion","cores":["#ffdd00","#ffffff"],"escudo":"img/escudos/bod-glimt.png","jogadores":[
+  "bod-glimt": {"nome":"Bodø/Glimt","sigla":"BOD","pais":"no","tecnico":"Kjetil Knutsen","estadio":"Aspmyra Stadion","cores":["#ffdd00","#ffffff"],"escudo":"img/escudos/bod-glimt.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Julian Faye Lund","nat":"no"},
     {"n":2,"p":"Defensor","nome":"Villads Nielsen","nat":"dk"},
     {"n":4,"p":"Defensor","nome":"Odin Bjørtuft","nat":"no"},
@@ -3554,7 +3554,7 @@ const CLUBES_2026 = {
     {"n":45,"p":"Goleiro","nome":"Isak Sjong","nat":"no"},
     {"n":94,"p":"Atacante","nome":"August Mikkelsen","nat":"no"},
   ]},
-  "club-brugge": {"nome":"Club Brugge","sigla":"BRU","pais":"be","tecnico":"Ivan Leko","estadio":"Jan Breydel Stadium","cores":["#000000","#ffffff"],"escudo":"img/escudos/club-brugge.png","jogadores":[
+  "club-brugge": {"nome":"Club Brugge","sigla":"BRU","pais":"be","tecnico":"Ivan Leko","estadio":"Jan Breydel Stadium","cores":["#000000","#ffffff"],"escudo":"img/escudos/club-brugge.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Yann Sommer","nat":"ch"},
     {"n":3,"p":"Defensor","nome":"Lee Han-beom","nat":"kr"},
     {"n":4,"p":"Defensor","nome":"Joel Ordóñez","nat":"ec"},
@@ -3584,7 +3584,7 @@ const CLUBES_2026 = {
     {"n":85,"p":"Meio-campo","nome":"Tian Nai Koren","nat":"si"},
     {"n":86,"p":"Meio-campo","nome":"Gianluca Okon","nat":"it"},
   ]},
-  "fenerbahce": {"nome":"Fenerbahçe","sigla":"FEN","pais":"tr","tecnico":"İsmail Kartal","estadio":"Şükrü Saracoğlu Stadium","cores":["#ffed00","#002d72"],"escudo":"img/escudos/fenerbahce.png","jogadores":[
+  "fenerbahce": {"nome":"Fenerbahçe","sigla":"FEN","pais":"tr","tecnico":"İsmail Kartal","estadio":"Şükrü Saracoğlu Stadium","cores":["#ffed00","#002d72"],"escudo":"img/escudos/fenerbahce.webp","jogadores":[
     {"n":3,"p":"Defensor","nome":"Archie Brown","nat":"gb-eng"},
     {"n":5,"p":"Meio-campo","nome":"İsmail Yüksek","nat":"tr"},
     {"n":6,"p":"Meio-campo","nome":"Mattéo Guendouzi","nat":"fr"},
@@ -3612,7 +3612,7 @@ const CLUBES_2026 = {
     {"n":77,"p":"Defensor","nome":"Ognjen Mimović","nat":"rs"},
     {"n":91,"p":"Meio-campo","nome":"N'Golo Kanté","nat":"fr"},
   ]},
-  "feyenoord": {"nome":"Feyenoord","sigla":"FEY","pais":"nl","tecnico":"Giovanni van Bronckhorst","estadio":"De Kuip","cores":["#a1ff00","#000000"],"escudo":"img/escudos/feyenoord.png","jogadores":[
+  "feyenoord": {"nome":"Feyenoord","sigla":"FEY","pais":"nl","tecnico":"Giovanni van Bronckhorst","estadio":"De Kuip","cores":["#a1ff00","#000000"],"escudo":"img/escudos/feyenoord.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Tjark Ernst","nat":"de"},
     {"n":2,"p":"Defensor","nome":"Bart Nieuwkoop","nat":"nl"},
     {"n":3,"p":"Defensor","nome":"Thomas Beelen","nat":"nl"},
@@ -3643,7 +3643,7 @@ const CLUBES_2026 = {
     {"n":39,"p":"Goleiro","nome":"Liam Bossin","nat":"ie"},
     {"n":49,"p":"Atacante","nome":"Shaqueel van Persie","nat":"nl"},
   ]},
-  "galatasaray": {"nome":"Galatasaray","sigla":"GAL","pais":"tr","tecnico":"Okan Buruk","estadio":"Rams Park","cores":["#270e8b","#ffffff"],"escudo":"img/escudos/galatasaray.png","jogadores":[
+  "galatasaray": {"nome":"Galatasaray","sigla":"GAL","pais":"tr","tecnico":"Okan Buruk","estadio":"Rams Park","cores":["#270e8b","#ffffff"],"escudo":"img/escudos/galatasaray.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Uğurcan Çakır","nat":"tr"},
     {"n":3,"p":"Defensor","nome":"Chadaille Bitshiabu","nat":"fr"},
     {"n":4,"p":"Defensor","nome":"Ismail Jakobs","nat":"sn"},
@@ -3677,7 +3677,7 @@ const CLUBES_2026 = {
     {"n":91,"p":"Defensor","nome":"Arda Ünyay","nat":"tr"},
     {"n":99,"p":"Meio-campo","nome":"Mario Lemina","nat":"ga"},
   ]},
-  "lask": {"nome":"LASK","sigla":"LAS","pais":"at","tecnico":"Dietmar Kühbauer","estadio":"Raiffeisen Arena","cores":["#ffffff","#ffdd00"],"escudo":"img/escudos/lask.png","jogadores":[
+  "lask": {"nome":"LASK","sigla":"LAS","pais":"at","tecnico":"Dietmar Kühbauer","estadio":"Raiffeisen Arena","cores":["#ffffff","#ffdd00"],"escudo":"img/escudos/lask.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Lukas Jungwirth","nat":"at"},
     {"n":2,"p":"Defensor","nome":"George Bello","nat":"us"},
     {"n":3,"p":"Defensor","nome":"Miguel Freckleton","nat":"jm"},
@@ -3707,7 +3707,7 @@ const CLUBES_2026 = {
     {"n":50,"p":"Goleiro","nome":"Fabian Schillinger","nat":"at"},
     {"n":52,"p":"Defensor","nome":"Cheikne Kébé","nat":"ml"},
   ]},
-  "porto": {"nome":"Porto","sigla":"POR","pais":"pt","tecnico":"Francesco Farioli","estadio":"Estádio do Dragão","cores":["#0122eb","#ffffff"],"escudo":"img/escudos/porto.png","jogadores":[
+  "porto": {"nome":"Porto","sigla":"POR","pais":"pt","tecnico":"Francesco Farioli","estadio":"Estádio do Dragão","cores":["#0122eb","#ffffff"],"escudo":"img/escudos/porto.webp","jogadores":[
     {"n":4,"p":"Defensor","nome":"Jakub Kiwior","nat":"pl"},
     {"n":5,"p":"Defensor","nome":"Jan Bednarek","nat":"pl"},
     {"n":6,"p":"Defensor","nome":"Chris Smalling","nat":"gb-eng"},
@@ -3738,7 +3738,7 @@ const CLUBES_2026 = {
     {"n":77,"p":"Atacante","nome":"Oskar Pietuszewski","nat":"pl"},
     {"n":99,"p":"Goleiro","nome":"Diogo Costa","nat":"pt","cap":1},
   ]},
-  "psv-eindhoven": {"nome":"PSV Eindhoven","sigla":"PSV","pais":"nl","tecnico":"Peter Bosz","estadio":"Philips Stadion","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/psv-eindhoven.png","jogadores":[
+  "psv-eindhoven": {"nome":"PSV Eindhoven","sigla":"PSV","pais":"nl","tecnico":"Peter Bosz","estadio":"Philips Stadion","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/psv-eindhoven.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Nick Olij","nat":"nl"},
     {"n":2,"p":"Defensor","nome":"Lutsharel Geertruida","nat":"nl"},
     {"n":3,"p":"Defensor","nome":"Yarek Gasiorowski","nat":"es"},
@@ -3771,7 +3771,7 @@ const CLUBES_2026 = {
     {"n":42,"p":"Meio-campo","nome":"Shuryjano Cornecion","nat":"cw"},
     {"n":51,"p":"Goleiro","nome":"Tijn Smolenaars","nat":"nl"},
   ]},
-  "sabah": {"nome":"Sabah","sigla":"SAB","pais":"az","tecnico":"Valdas Dambrauskas","estadio":"Bank Respublika Arena","cores":["#000000","#ffffff"],"escudo":"img/escudos/sabah.png","jogadores":[
+  "sabah": {"nome":"Sabah","sigla":"SAB","pais":"az","tecnico":"Valdas Dambrauskas","estadio":"Bank Respublika Arena","cores":["#000000","#ffffff"],"escudo":"img/escudos/sabah.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Amin Ramazanov","nat":"az"},
     {"n":3,"p":"Defensor","nome":"Steve Solvet","nat":"gp"},
     {"n":4,"p":"Defensor","nome":"Aden McCarthy","nat":"za"},
@@ -3803,7 +3803,7 @@ const CLUBES_2026 = {
     {"n":95,"p":"Meio-campo","nome":"Shahin Ibrahimov","nat":"az"},
     {"n":99,"p":"Atacante","nome":"Orphé Mbina","nat":"ga"},
   ]},
-  "shakhtar-donetsk": {"nome":"Shakhtar Donetsk","sigla":"SHK","pais":"ua","tecnico":"Arda Turan","estadio":"Arena Lviv","cores":["#fd7d28","#000000"],"escudo":"img/escudos/shakhtar-donetsk.png","jogadores":[
+  "shakhtar-donetsk": {"nome":"Shakhtar Donetsk","sigla":"SHK","pais":"ua","tecnico":"Arda Turan","estadio":"Arena Lviv","cores":["#fd7d28","#000000"],"escudo":"img/escudos/shakhtar-donetsk.webp","jogadores":[
     {"n":2,"p":"Atacante","nome":"Lassina Traoré","nat":"bf"},
     {"n":4,"p":"Defensor","nome":"Marlon Santos","nat":"br"},
     {"n":5,"p":"Defensor","nome":"Valeriy Bondar","nat":"ua"},
@@ -3836,7 +3836,7 @@ const CLUBES_2026 = {
     {"n":77,"p":"Meio-campo","nome":"Gleiker Mendoza","nat":"ve"},
     {"n":99,"p":"Atacante","nome":"Bruninho","nat":"br"},
   ]},
-  "slavia-prague": {"nome":"Slavia Prague","sigla":"SLP","pais":"cz","tecnico":"Jindřich Trpišovský","estadio":"Fortuna Arena","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/slavia-prague.png","jogadores":[
+  "slavia-prague": {"nome":"Slavia Prague","sigla":"SLP","pais":"cz","tecnico":"Jindřich Trpišovský","estadio":"Fortuna Arena","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/slavia-prague.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Ondřej Kolář","nat":"cz"},
     {"n":2,"p":"Defensor","nome":"Štěpán Chaloupek","nat":"cz"},
     {"n":3,"p":"Defensor","nome":"Tomáš Holeš","nat":"cz"},
@@ -3865,7 +3865,7 @@ const CLUBES_2026 = {
     {"n":42,"p":"Defensor","nome":"Mikuláš Konečný","nat":"cz"},
     {"n":43,"p":"Defensor","nome":"Eliáš Piták","nat":"cz"},
   ]},
-  "slovan-bratislava": {"nome":"Slovan Bratislava","sigla":"SLO","pais":"sk","tecnico":"Yaya Touré","estadio":"Tehelné pole","cores":["#80bfff","#000060"],"escudo":"img/escudos/slovan-bratislava.png","jogadores":[
+  "slovan-bratislava": {"nome":"Slovan Bratislava","sigla":"SLO","pais":"sk","tecnico":"Yaya Touré","estadio":"Tehelné pole","cores":["#80bfff","#000060"],"escudo":"img/escudos/slovan-bratislava.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Aleksandar Popović","nat":"rs"},
     {"n":2,"p":"Defensor","nome":"Samuel Kozlovský","nat":"sk"},
     {"n":3,"p":"Meio-campo","nome":"Peter Pokorný","nat":"sk"},
@@ -3897,7 +3897,7 @@ const CLUBES_2026 = {
     {"n":88,"p":"Meio-campo","nome":"Daiki Matsuoka","nat":"jp"},
     {"n":99,"p":"Atacante","nome":"Andraž Šporar","nat":"si","cap":1},
   ]},
-  "sporting": {"nome":"Sporting","sigla":"SPO","pais":"pt","tecnico":"Rui Borges","estadio":"Estádio José Alvalade","cores":["#ffffff","#000000"],"escudo":"img/escudos/sporting.png","jogadores":[
+  "sporting": {"nome":"Sporting","sigla":"SPO","pais":"pt","tecnico":"Rui Borges","estadio":"Estádio José Alvalade","cores":["#ffffff","#000000"],"escudo":"img/escudos/sporting.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Rui Silva","nat":"pt"},
     {"n":4,"p":"Meio-campo","nome":"Silas Andersen","nat":"dk"},
     {"n":5,"p":"Meio-campo","nome":"Sergi Altimira","nat":"es"},
@@ -3928,7 +3928,7 @@ const CLUBES_2026 = {
     {"n":97,"p":"Atacante","nome":"Luis Suárez","nat":"co"},
     {"n":99,"p":"Goleiro","nome":"Francisco Silva","nat":"pt"},
   ]},
-  "viking": {"nome":"Viking","sigla":"VIK","pais":"no","tecnico":"Bjarte Lunde Aarsheim","estadio":"Viking Stadion","cores":["#002f6c","#ffffff"],"escudo":"img/escudos/viking.png","jogadores":[
+  "viking": {"nome":"Viking","sigla":"VIK","pais":"no","tecnico":"Bjarte Lunde Aarsheim","estadio":"Viking Stadion","cores":["#002f6c","#ffffff"],"escudo":"img/escudos/viking.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Arild Østbø","nat":"no"},
     {"n":2,"p":"Defensor","nome":"Herman Haugen","nat":"no"},
     {"n":3,"p":"Defensor","nome":"Viljar Vevatne","nat":"no"},
@@ -3960,7 +3960,7 @@ const CLUBES_2026 = {
     {"n":33,"p":"Meio-campo","nome":"Jakob Segadal Hansen","nat":"no"},
     {"n":42,"p":"Atacante","nome":"Kelvin Frimpong","nat":"gh"},
   ]},
-  "estudiantes": {"nome":"Estudiantes","sigla":"EST","pais":"ar","tecnico":"Alexander Medina","estadio":"Estadio Jorge Luis Hirschi","cores":["#ff0000","#000000"],"escudo":"img/escudos/estudiantes.png","jogadores":[
+  "estudiantes": {"nome":"Estudiantes","sigla":"EST","pais":"ar","tecnico":"Alexander Medina","estadio":"Estadio Jorge Luis Hirschi","cores":["#ff0000","#000000"],"escudo":"img/escudos/estudiantes.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Fabricio Iacovich","nat":"ar"},
     {"n":4,"p":"Defensor","nome":"Santiago Núñez","nat":"ar"},
     {"n":7,"p":"Meio-campo","nome":"José Sosa","nat":"ar"},
@@ -3992,7 +3992,7 @@ const CLUBES_2026 = {
     {"n":40,"p":"Defensor","nome":"Eros Mancuso","nat":"ar"},
     {"n":52,"p":"Meio-campo","nome":"Bautista Kociubinski","nat":"ar"},
   ]},
-  "cusco": {"nome":"Cusco","sigla":"CUS","pais":"pe","tecnico":"Miguel Rondelli","estadio":"Estadio Garcilaso","cores":["#eacf75","#ffffff"],"escudo":"img/escudos/cusco.png","jogadores":[
+  "cusco": {"nome":"Cusco","sigla":"CUS","pais":"pe","tecnico":"Miguel Rondelli","estadio":"Estadio Garcilaso","cores":["#eacf75","#ffffff"],"escudo":"img/escudos/cusco.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Rodolfo Anderson","nat":"pe"},
     {"n":2,"p":"Defensor","nome":"Carlos Gamarra","nat":"pe"},
     {"n":4,"p":"Defensor","nome":"Álex Custodio","nat":"ve"},
@@ -4021,7 +4021,7 @@ const CLUBES_2026 = {
     {"n":77,"p":"Atacante","nome":"Joel Herrera","nat":"pe"},
     {"n":88,"p":"Meio-campo","nome":"Diego Soto","nat":"pe"},
   ]},
-  "independiente-medellin": {"nome":"Independiente Medellín","sigla":"DIM","pais":"co","tecnico":"Luis Amaranto Perea","estadio":"","cores":["#ff0000","#000049"],"escudo":"img/escudos/independiente-medellin.png","jogadores":[
+  "independiente-medellin": {"nome":"Independiente Medellín","sigla":"DIM","pais":"co","tecnico":"Luis Amaranto Perea","estadio":"","cores":["#ff0000","#000049"],"escudo":"img/escudos/independiente-medellin.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Salvador Ichazo","nat":"uy"},
     {"n":4,"p":"Defensor","nome":"Kevin Mantilla","nat":"co"},
     {"n":5,"p":"Defensor","nome":"Joaquín Varela","nat":"uy"},
@@ -4055,7 +4055,7 @@ const CLUBES_2026 = {
     {"n":null,"p":"Meio-campo","nome":"Alexis Serna","nat":"co"},
     {"n":null,"p":"Atacante","nome":"Luis Maturana","nat":"co"},
   ]},
-  "nacional": {"nome":"Nacional","sigla":"NAC","pais":"uy","tecnico":"Jorge Bava","estadio":"Gran Parque Central","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/nacional.png","jogadores":[
+  "nacional": {"nome":"Nacional","sigla":"NAC","pais":"uy","tecnico":"Jorge Bava","estadio":"Gran Parque Central","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/nacional.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Luis Mejía","nat":"pa"},
     {"n":2,"p":"Defensor","nome":"Agustín Rogel","nat":"uy"},
     {"n":4,"p":"Defensor","nome":"Sebastián Coates","nat":"uy","cap":1},
@@ -4085,7 +4085,7 @@ const CLUBES_2026 = {
     {"n":56,"p":"Meio-campo","nome":"Juan Ignacio García","nat":"uy"},
     {"n":77,"p":"Atacante","nome":"Nahuel Gelos","nat":"uy"},
   ]},
-  "universitario": {"nome":"Universitario","sigla":"UNI","pais":"pe","tecnico":"Héctor Cúper","estadio":"Estadio Monumental \"U\"","cores":["#fefaeb","#ffffff"],"escudo":"img/escudos/universitario.png","jogadores":[
+  "universitario": {"nome":"Universitario","sigla":"UNI","pais":"pe","tecnico":"Héctor Cúper","estadio":"Estadio Monumental \"U\"","cores":["#fefaeb","#ffffff"],"escudo":"img/escudos/universitario.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Diego Romero","nat":"pe"},
     {"n":2,"p":"Defensor","nome":"Cain Fara","nat":"ar"},
     {"n":3,"p":"Defensor","nome":"Williams Riveros","nat":"py"},
@@ -4116,14 +4116,14 @@ const CLUBES_2026 = {
     {"n":70,"p":"Defensor","nome":"Jorge Abdiel Gutiérrez","nat":"pa"},
     {"n":77,"p":"Atacante","nome":"Bryan Reyna","nat":"pe"},
   ]},
-  "coquimbo-unido": {"nome":"Coquimbo Unido","sigla":"COQ","pais":"cl","tecnico":"Hernán Caputto","estadio":"Francisco Sánchez Rumoroso","cores":["#ffde00","#000000"],"escudo":"img/escudos/coquimbo-unido.png","jogadores":[
+  "coquimbo-unido": {"nome":"Coquimbo Unido","sigla":"COQ","pais":"cl","tecnico":"Hernán Caputto","estadio":"Francisco Sánchez Rumoroso","cores":["#ffde00","#000000"],"escudo":"img/escudos/coquimbo-unido.webp","jogadores":[
     {"n":null,"p":"Defensor","nome":"Dylan Escobar","nat":"cl"},
     {"n":null,"p":"Meio-campo","nome":"Dylan Glaby","nat":"ar"},
     {"n":null,"p":"Meio-campo","nome":"Nicolás Julio","nat":"cl"},
     {"n":null,"p":"Meio-campo","nome":"Diego Ortiz","nat":"cl"},
     {"n":null,"p":"Meio-campo","nome":"Diego Plaza","nat":"cl"},
   ]},
-  "deportes-tolima": {"nome":"Deportes Tolima","sigla":"TOL","pais":"co","tecnico":"Luis Fernando Suárez","estadio":"","cores":["#971b27","#ffffff"],"escudo":"img/escudos/deportes-tolima.png","jogadores":[
+  "deportes-tolima": {"nome":"Deportes Tolima","sigla":"TOL","pais":"co","tecnico":"Luis Fernando Suárez","estadio":"","cores":["#971b27","#ffffff"],"escudo":"img/escudos/deportes-tolima.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Neto Volpi","nat":"br"},
     {"n":2,"p":"Defensor","nome":"Anderson Angulo","nat":"co","cap":1},
     {"n":3,"p":"Defensor","nome":"Jan Carlos Angulo","nat":"co"},
@@ -4158,7 +4158,7 @@ const CLUBES_2026 = {
     {"n":71,"p":"Defensor","nome":"Yordan Osorio","nat":"ve"},
     {"n":80,"p":"Meio-campo","nome":"Brayan Rovira","nat":"co"},
   ]},
-  "bolivar": {"nome":"Bolívar","sigla":"BLV","pais":"bo","tecnico":"Alejandro Restrepo","estadio":"Estadio Hernando Siles","cores":["#79c3ff","#80afff"],"escudo":"img/escudos/bolivar.png","jogadores":[
+  "bolivar": {"nome":"Bolívar","sigla":"BLV","pais":"bo","tecnico":"Alejandro Restrepo","estadio":"Estadio Hernando Siles","cores":["#79c3ff","#80afff"],"escudo":"img/escudos/bolivar.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Carlos Lampe","nat":"bo"},
     {"n":2,"p":"Defensor","nome":"Jesús Sagredo","nat":"bo"},
     {"n":3,"p":"Defensor","nome":"Xavier Arreaga","nat":"ec"},
@@ -4190,7 +4190,7 @@ const CLUBES_2026 = {
     {"n":80,"p":"Meio-campo","nome":"Carlos Melgar","nat":"bo"},
     {"n":99,"p":"Atacante","nome":"Damián Batallini","nat":"ar"},
   ]},
-  "deportivo-la-guaira": {"nome":"Deportivo La Guaira","sigla":"DLG","pais":"ve","tecnico":"Héctor Bidoglio","estadio":"Estadio Olímpico de la UCV","cores":["#ff7400","#ffffff"],"escudo":"img/escudos/deportivo-la-guaira.png","jogadores":[
+  "deportivo-la-guaira": {"nome":"Deportivo La Guaira","sigla":"DLG","pais":"ve","tecnico":"Héctor Bidoglio","estadio":"Estadio Olímpico de la UCV","cores":["#ff7400","#ffffff"],"escudo":"img/escudos/deportivo-la-guaira.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Cristopher Varela","nat":"ve"},
     {"n":2,"p":"Defensor","nome":"Martín Gianoli","nat":"uy"},
     {"n":3,"p":"Defensor","nome":"Brayan Morales","nat":"ve"},
@@ -4219,7 +4219,7 @@ const CLUBES_2026 = {
     {"n":77,"p":"Atacante","nome":"Rafael Arace","nat":"ve"},
     {"n":null,"p":"Defensor","nome":"Carlos Rojas","nat":"ve"},
   ]},
-  "independiente-rivadavia": {"nome":"Independiente Rivadavia","sigla":"IRI","pais":"ar","tecnico":"Alfredo Berti","estadio":"Estadio Bautista Gargantini","cores":["#00447c","#ffffff"],"escudo":"img/escudos/independiente-rivadavia.png","jogadores":[
+  "independiente-rivadavia": {"nome":"Independiente Rivadavia","sigla":"IRI","pais":"ar","tecnico":"Alfredo Berti","estadio":"Estadio Bautista Gargantini","cores":["#00447c","#ffffff"],"escudo":"img/escudos/independiente-rivadavia.webp","jogadores":[
     {"n":2,"p":"Defensor","nome":"Leonard Costa","nat":"uy"},
     {"n":3,"p":"Defensor","nome":"Juan Elordi","nat":"ar"},
     {"n":5,"p":"Meio-campo","nome":"Tomás Bottari","nat":"ar"},
@@ -4249,7 +4249,7 @@ const CLUBES_2026 = {
     {"n":43,"p":"Atacante","nome":"Fabrizio Sartori","nat":"ar"},
     {"n":77,"p":"Meio-campo","nome":"Luis Sequeira","nat":"ar"},
   ]},
-  "boca-juniors": {"nome":"Boca Juniors","sigla":"BOC","pais":"ar","tecnico":"Rodolfo Arruabarrena","estadio":"Estadio Alberto J. Armando","cores":["#103f79","#f3b229"],"escudo":"img/escudos/boca-juniors.png","jogadores":[
+  "boca-juniors": {"nome":"Boca Juniors","sigla":"BOC","pais":"ar","tecnico":"Rodolfo Arruabarrena","estadio":"Estadio Alberto J. Armando","cores":["#103f79","#f3b229"],"escudo":"img/escudos/boca-juniors.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Álvaro Montero","nat":"co"},
     {"n":2,"p":"Defensor","nome":"Lautaro Di Lollo","nat":"ar"},
     {"n":3,"p":"Defensor","nome":"Lautaro Blanco","nat":"ar"},
@@ -4279,7 +4279,7 @@ const CLUBES_2026 = {
     {"n":30,"p":"Atacante","nome":"Enner Valencia","nat":"ec"},
     {"n":32,"p":"Defensor","nome":"Ayrton Costa","nat":"ar"},
   ]},
-  "universidad-catolica": {"nome":"Universidad Católica","sigla":"UCA","pais":"cl","tecnico":"Daniel Garnero","estadio":"Claro Arena","cores":["#ffffff","#0033a0"],"escudo":"img/escudos/universidad-catolica.png","jogadores":[
+  "universidad-catolica": {"nome":"Universidad Católica","sigla":"UCA","pais":"cl","tecnico":"Daniel Garnero","estadio":"Claro Arena","cores":["#ffffff","#0033a0"],"escudo":"img/escudos/universidad-catolica.webp","jogadores":[
     {"n":12,"p":"Goleiro","nome":"Francisco Valdés","nat":"cl"},
     {"n":22,"p":"Meio-campo","nome":"Martín Gómez","nat":"ar"},
     {"n":34,"p":"Defensor","nome":"Francisco Daza","nat":"cl"},
@@ -4302,7 +4302,7 @@ const CLUBES_2026 = {
     {"n":null,"p":"Atacante","nome":"Amaro Riveros","nat":"cl"},
     {"n":null,"p":"Atacante","nome":"Danilo Saavedra","nat":"cl"},
   ]},
-  "barcelona-2": {"nome":"Barcelona de Guayaquil","sigla":"BSC","pais":"ec","tecnico":"Pablo Trobbiani","estadio":"Estadio Monumental Banco Pichincha","cores":["#fff200","#000000"],"escudo":"img/escudos/barcelona-2.png","jogadores":[
+  "barcelona-2": {"nome":"Barcelona de Guayaquil","sigla":"BSC","pais":"ec","tecnico":"Pablo Trobbiani","estadio":"Estadio Monumental Banco Pichincha","cores":["#fff200","#000000"],"escudo":"img/escudos/barcelona-2.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"José Contreras","nat":"ve"},
     {"n":4,"p":"Defensor","nome":"Gustavo Vallecilla","nat":"ec"},
     {"n":6,"p":"Defensor","nome":"Aníbal Chalá","nat":"ec"},
@@ -4335,7 +4335,7 @@ const CLUBES_2026 = {
     {"n":77,"p":"Atacante","nome":"Yordi Vernaza","nat":"ec"},
     {"n":93,"p":"Atacante","nome":"Eduardo Esterilla","nat":"ec"},
   ]},
-  "penarol": {"nome":"Peñarol","sigla":"PEÑ","pais":"uy","tecnico":"Diego Aguirre","estadio":"Estadio Campeón del Siglo","cores":["#ffe517","#000000"],"escudo":"img/escudos/penarol.png","jogadores":[
+  "penarol": {"nome":"Peñarol","sigla":"PEÑ","pais":"uy","tecnico":"Diego Aguirre","estadio":"Estadio Campeón del Siglo","cores":["#ffe517","#000000"],"escudo":"img/escudos/penarol.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Sebastián Britos","nat":"uy"},
     {"n":2,"p":"Defensor","nome":"Germán Pezzella","nat":"ar"},
     {"n":3,"p":"Defensor","nome":"Mauricio Lemos","nat":"uy"},
@@ -4377,7 +4377,7 @@ const CLUBES_2026 = {
     {"n":99,"p":"Atacante","nome":"Abel Hernández","nat":"uy"},
     {"n":null,"p":"Defensor","nome":"Andrés Madruga","nat":"uy"},
   ]},
-  "santa-fe": {"nome":"Santa Fe","sigla":"SFE","pais":"co","tecnico":"Pablo Repetto","estadio":"","cores":["#f91010","#ffffff"],"escudo":"img/escudos/santa-fe.png","jogadores":[
+  "santa-fe": {"nome":"Santa Fe","sigla":"SFE","pais":"co","tecnico":"Pablo Repetto","estadio":"","cores":["#f91010","#ffffff"],"escudo":"img/escudos/santa-fe.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Andrés Mosquera","nat":"co"},
     {"n":2,"p":"Defensor","nome":"Juan Sebastián Quintero","nat":"co"},
     {"n":3,"p":"Defensor","nome":"Víctor Moreno","nat":"co"},
@@ -4410,7 +4410,7 @@ const CLUBES_2026 = {
     {"n":77,"p":"Meio-campo","nome":"Jáder Obrian","nat":"co"},
     {"n":null,"p":"Meio-campo","nome":"Andrés Amaya","nat":"co"},
   ]},
-  "platense": {"nome":"Platense","sigla":"PLA","pais":"ar","tecnico":"Martín Palermo","estadio":"Estadio Ciudad de Vicente López","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/platense.png","jogadores":[
+  "platense": {"nome":"Platense","sigla":"PLA","pais":"ar","tecnico":"Martín Palermo","estadio":"Estadio Ciudad de Vicente López","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/platense.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Brian Bustos","nat":"ar"},
     {"n":3,"p":"Defensor","nome":"Tomás Silva","nat":"ar"},
     {"n":4,"p":"Defensor","nome":"Agustín Lagos","nat":"ar"},
@@ -4448,7 +4448,7 @@ const CLUBES_2026 = {
     {"n":99,"p":"Atacante","nome":"Gonzalo Lencina","nat":"ar"},
     {"n":null,"p":"Defensor","nome":"Fabricio López","nat":"ar"},
   ]},
-  "cerro-porteno": {"nome":"Cerro Porteño","sigla":"CCP","pais":"py","tecnico":"Gustavo Costas","estadio":"Estadio General Pablo Rojas","cores":["#c8102e","#003da5"],"escudo":"img/escudos/cerro-porteno.png","jogadores":[
+  "cerro-porteno": {"nome":"Cerro Porteño","sigla":"CCP","pais":"py","tecnico":"Gustavo Costas","estadio":"Estadio General Pablo Rojas","cores":["#c8102e","#003da5"],"escudo":"img/escudos/cerro-porteno.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Manuel Roffo","nat":"ar"},
     {"n":4,"p":"Defensor","nome":"Alexis Cañete","nat":"py"},
     {"n":5,"p":"Meio-campo","nome":"Jorge Morel","nat":"py"},
@@ -4478,7 +4478,7 @@ const CLUBES_2026 = {
     {"n":40,"p":"Meio-campo","nome":"Mateo Klimowicz","nat":"de"},
     {"n":null,"p":"Goleiro","nome":"Ángel Martínez","nat":"py"},
   ]},
-  "junior": {"nome":"Junior","sigla":"JUN","pais":"co","tecnico":"Sebastián Viera","estadio":"","cores":["#ffffff","#000066"],"escudo":"img/escudos/junior.png","jogadores":[
+  "junior": {"nome":"Junior","sigla":"JUN","pais":"co","tecnico":"Sebastián Viera","estadio":"","cores":["#ffffff","#000066"],"escudo":"img/escudos/junior.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Mauro Silveira","nat":"uy"},
     {"n":3,"p":"Defensor","nome":"Edwin Herrera","nat":"co"},
     {"n":5,"p":"Defensor","nome":"Daniel Rivera","nat":"co"},
@@ -4511,7 +4511,7 @@ const CLUBES_2026 = {
     {"n":99,"p":"Defensor","nome":"Fabián Correa","nat":"co"},
     {"n":null,"p":"Defensor","nome":"Daniel Socarrás","nat":"co"},
   ]},
-  "sporting-cristal": {"nome":"Sporting Cristal","sigla":"CRI","pais":"pe","tecnico":"Roberto Mosquera","estadio":"Estadio Alberto Gallardo","cores":["#6bc5fd","#ffffff"],"escudo":"img/escudos/sporting-cristal.png","jogadores":[
+  "sporting-cristal": {"nome":"Sporting Cristal","sigla":"CRI","pais":"pe","tecnico":"Roberto Mosquera","estadio":"Estadio Alberto Gallardo","cores":["#6bc5fd","#ffffff"],"escudo":"img/escudos/sporting-cristal.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Diego Enríquez","nat":"pe"},
     {"n":2,"p":"Defensor","nome":"Duham Ballumbrosio","nat":"pe"},
     {"n":4,"p":"Defensor","nome":"Anderson Villacorta","nat":"pe"},
@@ -4549,7 +4549,7 @@ const CLUBES_2026 = {
     {"n":96,"p":"Defensor","nome":"Luis Abram","nat":"pe"},
     {"n":null,"p":"Meio-campo","nome":"Agustín Álvarez","nat":"uy"},
   ]},
-  "ldu-quito": {"nome":"LDU Quito","sigla":"LDQ","pais":"ec","tecnico":"Gustavo Álvarez","estadio":"Estadio Rodrigo Paz Delgado","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/ldu-quito.png","jogadores":[
+  "ldu-quito": {"nome":"LDU Quito","sigla":"LDQ","pais":"ec","tecnico":"Gustavo Álvarez","estadio":"Estadio Rodrigo Paz Delgado","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/ldu-quito.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Gonzalo Valle","nat":"ec"},
     {"n":3,"p":"Defensor","nome":"Richard Mina","nat":"ec"},
     {"n":4,"p":"Defensor","nome":"Ricardo Adé","nat":"ht"},
@@ -4579,7 +4579,7 @@ const CLUBES_2026 = {
     {"n":99,"p":"Meio-campo","nome":"Cristian Tobar","nat":"ec"},
     {"n":57,"p":"Defensor","nome":"Marcelo Weigandt","nat":"ar"},
   ]},
-  "lanus": {"nome":"Lanús","sigla":"LAN","pais":"ar","tecnico":"Mauricio Pellegrino","estadio":"Estadio Lanús","cores":["#58151c","#800000"],"escudo":"img/escudos/lanus.png","jogadores":[
+  "lanus": {"nome":"Lanús","sigla":"LAN","pais":"ar","tecnico":"Mauricio Pellegrino","estadio":"Estadio Lanús","cores":["#58151c","#800000"],"escudo":"img/escudos/lanus.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Franco Petroli","nat":"ar"},
     {"n":2,"p":"Defensor","nome":"Luciano Romero","nat":"ar"},
     {"n":3,"p":"Defensor","nome":"Nicolás Morgantini","nat":"ar"},
@@ -4610,7 +4610,7 @@ const CLUBES_2026 = {
     {"n":39,"p":"Meio-campo","nome":"Thiago Laplace","nat":"ar"},
     {"n":77,"p":"Atacante","nome":"Lucas Besozzi","nat":"ar"},
   ]},
-  "always-ready": {"nome":"Always Ready","sigla":"CAR","pais":"bo","tecnico":"Julio César Baldivieso","estadio":"Estadio Municipal de El Alto","cores":["#ffffff","#000000"],"escudo":"img/escudos/always-ready.png","jogadores":[
+  "always-ready": {"nome":"Always Ready","sigla":"CAR","pais":"bo","tecnico":"Julio César Baldivieso","estadio":"Estadio Municipal de El Alto","cores":["#ffffff","#000000"],"escudo":"img/escudos/always-ready.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Alain Baroja","nat":"ve"},
     {"n":2,"p":"Defensor","nome":"José Herrera","nat":"bo"},
     {"n":4,"p":"Defensor","nome":"Nicolás Villarroel","nat":"bo"},
@@ -4636,7 +4636,7 @@ const CLUBES_2026 = {
     {"n":99,"p":"Goleiro","nome":"Enzo Rodriguez","nat":"bo"},
     {"n":null,"p":"Atacante","nome":"Carlos Florenciañez","nat":"py"},
   ]},
-  "independiente-del-valle": {"nome":"Independiente del Valle","sigla":"IDV","pais":"ec","tecnico":"Joaquín Papa","estadio":"Estadio Banco Guayaquil","cores":["#0040bf","#000000"],"escudo":"img/escudos/independiente-del-valle.png","jogadores":[
+  "independiente-del-valle": {"nome":"Independiente del Valle","sigla":"IDV","pais":"ec","tecnico":"Joaquín Papa","estadio":"Estadio Banco Guayaquil","cores":["#0040bf","#000000"],"escudo":"img/escudos/independiente-del-valle.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Aldair Quintana","nat":"co"},
     {"n":2,"p":"Defensor","nome":"Luis Zárate","nat":"py"},
     {"n":4,"p":"Defensor","nome":"Jhon Espinoza","nat":"ec"},
@@ -4666,7 +4666,7 @@ const CLUBES_2026 = {
     {"n":52,"p":"Atacante","nome":"Yandri Vásquez","nat":"ec"},
     {"n":99,"p":"Atacante","nome":"Djorkaeff Reasco","nat":"ec"},
   ]},
-  "libertad": {"nome":"Libertad","sigla":"LIB","pais":"py","tecnico":"Nelson Haedo Valdez","estadio":"Estadio Tigo La Huerta","cores":["#111111","#ffffff"],"escudo":"img/escudos/libertad.png","jogadores":[
+  "libertad": {"nome":"Libertad","sigla":"LIB","pais":"py","tecnico":"Nelson Haedo Valdez","estadio":"Estadio Tigo La Huerta","cores":["#111111","#ffffff"],"escudo":"img/escudos/libertad.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Ángel González","nat":"py"},
     {"n":2,"p":"Defensor","nome":"Alan Benítez","nat":"py"},
     {"n":3,"p":"Defensor","nome":"Robert Rojas","nat":"py"},
@@ -4698,7 +4698,7 @@ const CLUBES_2026 = {
     {"n":33,"p":"Meio-campo","nome":"Christian Martínez","nat":"py"},
     {"n":34,"p":"Defensor","nome":"Estiven Villalba","nat":"py"},
   ]},
-  "rosario-central": {"nome":"Rosario Central","sigla":"ROS","pais":"ar","tecnico":"Jorge Almirón","estadio":"Estadio Gigante de Arroyito","cores":["#0000ff","#ffffff"],"escudo":"img/escudos/rosario-central.png","jogadores":[
+  "rosario-central": {"nome":"Rosario Central","sigla":"ROS","pais":"ar","tecnico":"Jorge Almirón","estadio":"Estadio Gigante de Arroyito","cores":["#0000ff","#ffffff"],"escudo":"img/escudos/rosario-central.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Axel Werner","nat":"ar"},
     {"n":2,"p":"Defensor","nome":"Sebastián Zaracho","nat":"py"},
     {"n":3,"p":"Defensor","nome":"Agustín Sández","nat":"py"},
@@ -4731,7 +4731,7 @@ const CLUBES_2026 = {
     {"n":47,"p":"Defensor","nome":"Luca Raffin","nat":"ar"},
     {"n":88,"p":"Meio-campo","nome":"Alan Rodríguez","nat":"uy"},
   ]},
-  "universidad-central": {"nome":"Universidad Central","sigla":"UCV","pais":"ve","tecnico":"Daniel Sasso","estadio":"Estadio Olímpico de la UCV","cores":["#0000ff","#ffff01"],"escudo":"img/escudos/universidad-central.png","jogadores":[
+  "universidad-central": {"nome":"Universidad Central","sigla":"UCV","pais":"ve","tecnico":"Daniel Sasso","estadio":"Estadio Olímpico de la UCV","cores":["#0000ff","#ffff01"],"escudo":"img/escudos/universidad-central.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"Lautaro Morales","nat":"ar"},
     {"n":2,"p":"Defensor","nome":"Kendrys Silva","nat":"ve"},
     {"n":3,"p":"Defensor","nome":"Rubén Ramírez","nat":"ve"},
@@ -4764,7 +4764,7 @@ const CLUBES_2026 = {
     {"n":57,"p":"Meio-campo","nome":"Carlos Cermeño","nat":"ve"},
     {"n":null,"p":"Meio-campo","nome":"Williander Muñoz","nat":"ve"},
   ]},
-  "fortaleza": {"nome":"Fortaleza","sigla":"FOR","pais":"br","tecnico":"Paulo Autuori","estadio":"Castelão","cores":["#fd1220","#0e00ee"],"escudo":"img/escudos/fortaleza.png","jogadores":[
+  "fortaleza": {"nome":"Fortaleza","sigla":"FOR","pais":"br","tecnico":"Paulo Autuori","estadio":"Castelão","cores":["#fd1220","#0e00ee"],"escudo":"img/escudos/fortaleza.webp","jogadores":[
     {"n":1,"p":"Goleiro","nome":"João Ricardo","nat":"br","cap":1},
     {"n":4,"p":"Defensor","nome":"Luan Freitas","nat":"br"},
     {"n":5,"p":"Meio-campo","nome":"Pierre","nat":"br"},
@@ -4800,7 +4800,7 @@ const CLUBES_2026 = {
     {"n":88,"p":"Meio-campo","nome":"Lucas Sasha","nat":"br"},
     {"n":91,"p":"Atacante","nome":"Chico da Costa","nat":"br"},
   ]},
-  "juventude": {"nome":"Juventude","sigla":"JTD","pais":"br","tecnico":"Maurício Barbieri","estadio":"Alfredo Jaconi","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/juventude.png","jogadores":[
+  "juventude": {"nome":"Juventude","sigla":"JTD","pais":"br","tecnico":"Maurício Barbieri","estadio":"Alfredo Jaconi","cores":["#ffffff","#ffffff"],"escudo":"img/escudos/juventude.webp","jogadores":[
     {"n":2,"p":"Defensor","nome":"Raí Ramos","nat":"br"},
     {"n":3,"p":"Defensor","nome":"Titi","nat":"br"},
     {"n":4,"p":"Defensor","nome":"Messias","nat":"br"},

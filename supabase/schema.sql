@@ -345,3 +345,99 @@ end $$;
 
 grant execute on function public.quiz_estado(text, date) to anon, authenticated;
 grant execute on function public.quiz_tentar(text, date, text, jsonb) to authenticated;
+
+-- ---------------------------------------------------------------------
+-- Voz da torcida: "quem vence?" antes do jogo e craque da partida depois.
+--   vencedor: 'm' (mandante), 'e' (empate) ou 'v' (visitante); vale até o
+--             horário de início (mesma regra do bolão).
+--   craque:   id do jogador; vale depois do apito final, por 7 dias.
+-- Cada pessoa vê só o próprio voto; a contagem sai pela função votos_jogo.
+-- ---------------------------------------------------------------------
+create or replace function public.jogo_votavel_craque(p_jogo text) returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (
+    select 1 from public.registros r
+    where r.colecao = 'jogos' and r.id = p_jogo and r.dados is not null
+      and r.dados ->> 'status' = 'encerrado'
+      and (left(r.dados ->> 'data', 16) || ':00-03:00')::timestamptz > now() - interval '7 days'
+  );
+$$;
+
+create table if not exists public.votos_jogo (
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  jogo_id text not null,
+  tipo text not null check (tipo in ('vencedor', 'craque')),
+  escolha text not null check (escolha ~ '^[A-Za-z0-9_-]{1,80}$'),
+  atualizado_em timestamptz not null default now(),
+  primary key (user_id, jogo_id, tipo),
+  check (tipo <> 'vencedor' or escolha in ('m', 'e', 'v'))
+);
+create index if not exists votos_jogo_jogo on public.votos_jogo (jogo_id);
+alter table public.votos_jogo enable row level security;
+drop policy if exists "ve o proprio voto" on public.votos_jogo;
+create policy "ve o proprio voto" on public.votos_jogo for select using (user_id = auth.uid());
+drop policy if exists "vota no periodo" on public.votos_jogo;
+create policy "vota no periodo" on public.votos_jogo for insert with check (
+  user_id = auth.uid() and (
+    (tipo = 'vencedor' and public.jogo_aberto(jogo_id)) or
+    (tipo = 'craque' and public.jogo_votavel_craque(jogo_id))));
+drop policy if exists "muda o voto no periodo" on public.votos_jogo;
+create policy "muda o voto no periodo" on public.votos_jogo for update
+  using (user_id = auth.uid())
+  with check (
+    user_id = auth.uid() and (
+      (tipo = 'vencedor' and public.jogo_aberto(jogo_id)) or
+      (tipo = 'craque' and public.jogo_votavel_craque(jogo_id))));
+drop trigger if exists votos_jogo_carimbo on public.votos_jogo;
+create trigger votos_jogo_carimbo before insert or update on public.votos_jogo
+  for each row execute function public.carimbar();
+
+-- Contagem dos votos de um jogo (qualquer visitante pode ver).
+create or replace function public.votos_do_jogo(p_jogo text)
+returns table (tipo text, escolha text, votos int)
+language sql stable security definer set search_path = public as $$
+  select v.tipo, v.escolha, count(*)::int
+  from public.votos_jogo v where v.jogo_id = p_jogo
+  group by v.tipo, v.escolha;
+$$;
+grant execute on function public.votos_do_jogo(text) to anon, authenticated;
+
+-- ---------------------------------------------------------------------
+-- Avisos de gol (Web Push). Cada navegador que liga os avisos guarda aqui
+-- o endereço de entrega e os times que segue. Ninguém lê a tabela pelo
+-- site: só a Edge Function avisar-gols (com a chave de serviço).
+-- ---------------------------------------------------------------------
+create table if not exists public.push_inscricoes (
+  -- Só os serviços de push dos navegadores (Chrome/Edge/Opera, Firefox, Safari, Windows):
+  -- o servidor manda POST para este endereço, então nada de URL qualquer.
+  endpoint text primary key check (
+    endpoint ~ '^https://(fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|web\.push\.apple\.com|[a-z0-9-]+\.notify\.windows\.com)/'
+    and char_length(endpoint) <= 1000),
+  p256dh text not null check (char_length(p256dh) <= 200),
+  auth text not null check (char_length(auth) <= 100),
+  times text[] not null default '{}' check (cardinality(times) <= 200),
+  atualizado_em timestamptz not null default now()
+);
+create index if not exists push_inscricoes_times on public.push_inscricoes using gin (times);
+alter table public.push_inscricoes enable row level security;
+-- (sem políticas: o site só entra pelas funções abaixo)
+
+-- Teto de inscrições: protege a tabela (e o envio a cada gol) de cadastro em massa.
+create or replace function public.inscrever_push(p_endpoint text, p_p256dh text, p_auth text, p_times text[])
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if not exists (select 1 from public.push_inscricoes where endpoint = p_endpoint)
+     and (select count(*) from public.push_inscricoes) >= 20000 then
+    raise exception 'Limite de inscrições para avisos atingido.';
+  end if;
+  insert into public.push_inscricoes (endpoint, p256dh, auth, times)
+  values (p_endpoint, p_p256dh, p_auth, coalesce(p_times, '{}'))
+  on conflict (endpoint) do update
+    set p256dh = excluded.p256dh, auth = excluded.auth, times = excluded.times, atualizado_em = now();
+end $$;
+create or replace function public.cancelar_push(p_endpoint text)
+returns void language sql security definer set search_path = public as $$
+  delete from public.push_inscricoes where endpoint = p_endpoint;
+$$;
+grant execute on function public.inscrever_push(text, text, text, text[]) to anon, authenticated;
+grant execute on function public.cancelar_push(text) to anon, authenticated;

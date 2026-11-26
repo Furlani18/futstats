@@ -2,12 +2,13 @@
 // Páginas e dados publicados: rede primeiro (sempre a versão mais nova quando há conexão).
 // CSS, scripts e imagens: cache primeiro, atualizado em segundo plano.
 // Ao mudar arquivos do site, aumente VERSAO para descartar o cache antigo.
-const VERSAO = 'futstats-v6';
+const VERSAO = 'futstats-v7';
 
 const PAGINAS = [
   './', 'index.html', 'partidas.html', 'jogo.html', 'grupos.html', 'chaveamento.html', 'estatisticas.html',
   'recordes.html', 'premios.html', 'simulador.html', 'bolao.html', 'quiz.html', 'meu-time.html',
   'selecoes.html', 'time.html', 'jogador.html', 'comparar.html', 'favoritos.html', 'sedes.html', 'sobre.html',
+  'videos.html',
 ];
 const ARQUIVOS = [
   'css/styles.css', 'favicon.svg', 'manifest.webmanifest', 'icons/icone-192.png', 'img/logos/padrao.svg',
@@ -15,7 +16,7 @@ const ARQUIVOS = [
   'js/elencos.js', 'js/clubes.js', 'js/calendario.js', 'js/main.js', 'js/partidas.js', 'js/jogo.js', 'js/grupos.js',
   'js/chaveamento.js', 'js/estatisticas.js', 'js/recordes.js', 'js/premios.js', 'js/simulador.js', 'js/probabilidades.js',
   'js/bolao.js', 'js/quiz.js', 'js/meu-time.js', 'js/selecoes.js', 'js/time.js', 'js/jogador.js', 'js/comparar.js',
-  'js/favoritos.js', 'js/sedes.js', 'js/sobre.js', 'js/compartilhar.js',
+  'js/favoritos.js', 'js/sedes.js', 'js/sobre.js', 'js/compartilhar.js', 'js/videos.js',
 ];
 
 self.addEventListener('install', evento => {
@@ -66,6 +67,18 @@ self.addEventListener('fetch', evento => {
   }
   const dinamico = pedido.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/js/dados.js') || url.pathname.endsWith('/js/config-nuvem.js');
   evento.respondWith(dinamico ? redePrimeiro(pedido) : cachePrimeiro(evento, pedido));
+});
+
+// Aviso de gol enviado pelo servidor (Edge Function avisar-gols) com o site fechado.
+self.addEventListener('push', evento => {
+  let dados = {};
+  try { dados = evento.data ? evento.data.json() : {}; } catch (e) { dados = { corpo: evento.data ? evento.data.text() : '' }; }
+  evento.waitUntil(self.registration.showNotification(dados.titulo || 'FUTSTATS', {
+    body: dados.corpo || '',
+    icon: 'apple-touch-icon.png',
+    tag: dados.tag,
+    data: { url: dados.url || 'index.html' },
+  }));
 });
 
 // Toque no aviso de jogo: abre (ou foca) a página da partida.

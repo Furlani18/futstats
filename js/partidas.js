@@ -72,6 +72,9 @@ document.addEventListener('DOMContentLoaded', () => {
       : UI.vazio('Nenhuma partida encontrada', DB.Jogos.all().length ? 'Tente outro filtro.' : 'As partidas aparecem aqui assim que forem cadastradas no painel.');
   }
 
+  // Atalho para a galeria de vídeos, se algum jogo tiver melhores momentos.
+  if (DB.Jogos.all().some(j => DB.Util.youtubeId(j.video))) document.getElementById('link-videos').hidden = false;
+
   document.querySelector('.page-hero .lead').textContent = `Todos os jogos de ${comp.nome} por data, em horário de Brasília.`;
   render();
   UI.montarFooter();
