@@ -1,5 +1,5 @@
 const DB = (() => {
-  const SEED_VERSION = 'multi-2';
+  const SEED_VERSION = 'multi-3';
 
   // Cache em memória do que foi lido do localStorage: com milhares de jogadores,
   // reler e reconverter o JSON a cada consulta deixaria o site lento.
@@ -61,6 +61,16 @@ const DB = (() => {
         const indice = itens.findIndex(item => item.id === id);
         if (indice === -1) return null;
         itens[indice] = { ...itens[indice], ...patch };
+        gravar(chave, itens);
+        avisarGravacao(chave, itens[indice]);
+        return itens[indice];
+      },
+      // Troca o item inteiro (ao contrário de update, campos ausentes deixam de existir).
+      substituir(id, item) {
+        const itens = this.todos();
+        const indice = itens.findIndex(x => x.id === id);
+        if (indice === -1) return null;
+        itens[indice] = { ...item, id };
         gravar(chave, itens);
         avisarGravacao(chave, itens[indice]);
         return itens[indice];
@@ -260,10 +270,36 @@ const DB = (() => {
     return ehAntigo(time.escudo) && ESCUDO_LOCAL[time.id] ? ESCUDO_LOCAL[time.id] : time.escudo;
   }
 
-  const JOGADORES_CLUBES_SEED =Object.entries(CLUBES).flatMap(([slug, c]) => c.jogadores.map((j, i) => ({
+  // `desde` e `ate` (AAAA-MM-DD) marcam quando o jogador chegou ao clube e quando deixou de estar nele
+  // (o dia da saída já não conta). Sem eles, esteve no elenco a temporada toda. `numero` é o do início
+  // da passagem; `nums` ([[data, número], …]) guarda as trocas de número depois disso.
+  const JOGADORES_CLUBES_SEED = Object.entries(CLUBES).flatMap(([slug, c]) => c.jogadores.map((j, i) => ({
     id: `p_${idClube(slug)}_${i + 1}`, timeId: idClube(slug), numero: j.n, nome: j.nome, posicao: j.p,
     nacionalidade: j.nat || null, capitao: !!j.cap, status: 'ativo', idade: null,
+    ...(j.desde ? { desde: j.desde } : {}), ...(j.ate ? { ate: j.ate } : {}), ...(j.nums ? { nums: j.nums } : {}),
   })));
+
+  // multi-3: elencos do início da temporada. Entram os jogadores que tinham saído e cada um ganha
+  // as datas de chegada e saída; o número volta ao do início da temporada, a não ser que tenha sido
+  // editado (o número guardado já não é o que vinha no arquivo antigo).
+  function migrarElencosTemporada() {
+    const seed = new Map(JOGADORES_CLUBES_SEED.map(j => [j.id, j]));
+    const antes = typeof NUMEROS_ANTES_TEMPORADA !== 'undefined' ? NUMEROS_ANTES_TEMPORADA : {};
+    const jogadores = (ler('fs_jogadores') || []).map(j => {
+      const s = seed.get(j.id);
+      if (!s) return j;
+      const novo = { ...j };
+      if (s.desde && !j.desde) novo.desde = s.desde;
+      if (s.ate && !j.ate) novo.ate = s.ate;
+      if (s.nums && !j.nums) novo.nums = s.nums;
+      if (j.id in antes && j.numero === antes[j.id]) novo.numero = s.numero;
+      return novo;
+    });
+    const ids = new Set(jogadores.map(j => j.id));
+    const comElenco = new Set(jogadores.map(j => j.timeId));
+    const novos = JOGADORES_CLUBES_SEED.filter(j => !ids.has(j.id) && comElenco.has(j.timeId));
+    gravar('fs_jogadores', [...jogadores, ...novos]);
+  }
 
   // Garante que todos os clubes e elencos existam (sem mexer no que já foi editado).
   function garantirClubes() {
@@ -284,10 +320,13 @@ const DB = (() => {
     const versao = localStorage.getItem('fs_seed_version');
     if (versao === SEED_VERSION) return;
     if (!JOGADORES_SEED.length || !CLUBES_SEED.length) return; // elencos.js/clubes.js não carregados nesta página
-    if (versao === 'multi-1') {
-      // multi-2: os clubes ganham o escudo (sem mexer em nada que foi editado).
-      const escudos = Object.fromEntries(CLUBES_SEED.map(t => [t.id, t.escudo]));
-      gravar('fs_times', (ler('fs_times') || []).map(t => (t.tipo === 'clube' && !t.escudo && escudos[t.id] ? { ...t, escudo: escudos[t.id] } : t)));
+    if (versao === 'multi-1' || versao === 'multi-2') {
+      if (versao === 'multi-1') {
+        // multi-2: os clubes ganham o escudo (sem mexer em nada que foi editado).
+        const escudos = Object.fromEntries(CLUBES_SEED.map(t => [t.id, t.escudo]));
+        gravar('fs_times', (ler('fs_times') || []).map(t => (t.tipo === 'clube' && !t.escudo && escudos[t.id] ? { ...t, escudo: escudos[t.id] } : t)));
+      }
+      migrarElencosTemporada();
     } else if (versao === 'wc2026-2') {
       garantirClubes();
       gravar('fs_jogos', (ler('fs_jogos') || []).map(j => (j.competicaoId ? j : { ...j, competicaoId: 'copa2026' })));
@@ -380,6 +419,28 @@ const DB = (() => {
 
   const Times = makeStore('fs_times', 't', noEscopoTimes);
   const Jogadores = makeStore('fs_jogadores', 'p', noEscopoJogadores);
+  // Estava no elenco nesse dia? (data em ISO; sem data, vale qualquer um.)
+  Jogadores.naData = (jogador, data) => {
+    const dia = data ? String(data).slice(0, 10) : null;
+    return !dia || ((!jogador.desde || jogador.desde <= dia) && (!jogador.ate || dia < jogador.ate));
+  };
+  // Número que o jogador usava nesse dia (o cadastro guarda o do início e as trocas em `nums`).
+  Jogadores.numeroNaData = (jogador, data) => {
+    if (!jogador || !jogador.nums || !data) return jogador ? jogador.numero : null;
+    const dia = String(data).slice(0, 10);
+    let n = jogador.numero;
+    jogador.nums.forEach(([desde, num]) => { if (desde <= dia) n = num; });
+    return n;
+  };
+  // Cópia do jogador com o número daquele dia (para telas de um jogo específico).
+  Jogadores.naDataComNumero = (jogador, data) => {
+    if (!jogador || !jogador.nums) return jogador;
+    return { ...jogador, numero: Jogadores.numeroNaData(jogador, data) };
+  };
+  // Número de hoje (elenco atual).
+  Jogadores.numeroAtual = jogador => Jogadores.numeroNaData(jogador, new Date().toISOString());
+  // Saiu do clube antes de hoje: fica no histórico, mas fora do elenco atual.
+  Jogadores.saiu = jogador => !!jogador.ate && jogador.ate <= new Date().toISOString().slice(0, 10);
 
   const Jogos = {
     ...makeStore('fs_jogos', 'j', noEscopoJogos, () => ({ competicaoId: compAtual })),

@@ -15,10 +15,11 @@ class ArmazenamentoMemoria {
 }
 
 // `comp`: campeonato aberto (como o ?c= da URL). `extras`: scripts carregados depois do db.js.
-function novoAmbiente({ comp = 'copa2026', extras = [] } = {}) {
+// `armazenamento`: um localStorage já preenchido (para simular quem volta ao site com dados antigos).
+function novoAmbiente({ comp = 'copa2026', extras = [], armazenamento = null } = {}) {
   const contexto = {
     console, Math, Date, JSON, Map, Set, URL, URLSearchParams, btoa, atob, TextEncoder, TextDecoder, crypto: globalThis.crypto,
-    localStorage: new ArmazenamentoMemoria(),
+    localStorage: armazenamento || new ArmazenamentoMemoria(),
     location: { search: `?c=${comp}`, pathname: '/index.html' },
     addEventListener() {},
   };

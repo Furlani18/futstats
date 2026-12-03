@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('page-title').textContent = `${jogador.nome} — ${comp.curto} ${comp.temporada} — FUTSTATS`;
   document.getElementById('breadcrumb').innerHTML = `<a href="index.html">Início</a> / <a href="time.html?id=${time.id}">${esc(time.nome)}</a> / <span>${esc(jogador.nome)}</span>`;
   document.getElementById('avatar-mount').innerHTML = `<span class="avatar" style="width:96px;height:96px;font-size:38px;${UI.estiloCores(jogador.timeId)}">${esc(DB.Util.iniciais(jogador.nome))}
-    <span class="shirt-num" style="min-width:30px;height:30px;font-size:14px;border-radius:15px;">${jogador.numero ?? '–'}</span></span>`;
+    <span class="shirt-num" style="min-width:30px;height:30px;font-size:14px;border-radius:15px;">${DB.Jogadores.numeroAtual(jogador) ?? '–'}</span></span>`;
   document.getElementById('eyebrow-jogador').textContent = `${jogador.posicao}${jogador.capitao ? ' · Capitão' : ''}`;
   document.getElementById('nome-jogador').textContent = jogador.nome;
   document.getElementById('fatos-jogador').innerHTML = `
@@ -109,7 +109,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const linha = (rotulo, valor) => `<li><span>${rotulo}</span><span>${valor}</span></li>`;
   document.getElementById('info-jogador').innerHTML = [
-    linha('Número', jogador.numero ?? '—'),
+    linha('Número', jogador.nums
+      ? [jogador.numero, ...jogador.nums.map(([, n]) => n)].filter((n, i, a) => n != null && a.indexOf(n) === i).join(' → ')
+      : jogador.numero ?? '—'),
+    jogador.desde ? linha('No clube desde', DB.Util.formatarData(`${jogador.desde}T12:00`)) : '',
+    jogador.ate ? linha('Saiu do clube em', DB.Util.formatarData(`${jogador.ate}T12:00`)) : '',
+    jogador.origemId && DB.Jogadores.get(jogador.origemId) ? linha('Veio de', `<a href="jogador.html?id=${jogador.origemId}">${esc((DB.Times.get(DB.Jogadores.get(jogador.origemId).timeId) || {}).nome || 'outro clube')}</a>`) : '',
     linha('Posição', esc(jogador.posicao)),
     jogador.nascimento ? linha('Nascimento', DB.Util.formatarData(`${jogador.nascimento}T12:00`)) : '',
     jogador.nacionalidade ? linha('Nacionalidade', `${UI.bandeiraPais(jogador.nacionalidade)} ${esc(UI.nomePais(jogador.nacionalidade))}`) : '',

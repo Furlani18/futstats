@@ -1,6 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
   const esc = DB.Util.escapar;
   const jogo = DB.Jogos.get(new URLSearchParams(window.location.search).get('id'));
+  // Jogadores com o número que usavam no dia do jogo (houve trocas de número na temporada).
+  const jogadorDoJogo = id => DB.Jogadores.naDataComNumero(DB.Jogadores.get(id), jogo && jogo.data);
   if (jogo) DB.Contexto.ajustarPara({ jogo });
   UI.montarTopbar();
   DB.MataMata.sincronizar();
@@ -44,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const resumoAutores = timeId => {
     const porAutor = {};
     gols.filter(g => g.timeId === timeId).forEach(g => {
-      const j = DB.Jogadores.get(g.jogadorId);
+      const j = jogadorDoJogo(g.jogadorId);
       const chave = g.jogadorId || 'x';
       const sufixo = g.tipo === 'penalti' ? ' (pên.)' : g.tipo === 'contra' ? ' (contra)' : '';
       (porAutor[chave] = porAutor[chave] || { nome: j ? j.nome : 'Gol', minutos: [] }).minutos.push(`${g.minuto ? `${g.minuto}'` : ''}${sufixo}`.trim() || '–');
@@ -67,12 +69,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const linkJogador = j => (j ? `<a href="jogador.html?id=${j.id}">${esc(j.nome)}</a>` : 'Jogador não informado');
 
   function itemLinha(e) {
-    const jogador = DB.Jogadores.get(e.jogadorId);
+    const jogador = jogadorDoJogo(e.jogadorId);
     let icone, titulo, detalhe;
     if (e.evento === 'gol') {
       icone = UI.icone('bola', e.tipo === 'contra' ? 'ico-contra' : '');
       titulo = linkJogador(jogador);
-      const assist = e.assistenciaId ? DB.Jogadores.get(e.assistenciaId) : null;
+      const assist = e.assistenciaId ? jogadorDoJogo(e.assistenciaId) : null;
       detalhe = e.tipo === 'contra' ? 'Gol contra'
         : e.tipo === 'penalti' ? 'Gol de pênalti'
         : assist ? `Assistência: ${linkJogador(assist)}` : 'Gol';
@@ -123,7 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     fechar(duracao);
 
-    const nomeJ = id => { const j = DB.Jogadores.get(id); return j ? j.nome : ''; };
+    const nomeJ = id => { const j = jogadorDoJogo(id); return j ? j.nome : ''; };
     const marca = l => {
       const titulo = l.evento === 'gol' ? `${nomeJ(l.jogadorId) || 'Gol'} ${l.minuto}'${l.tipo === 'contra' ? ' (contra)' : l.tipo === 'penalti' ? ' (pênalti)' : ''}`
         : l.evento === 'cartao' ? `${NOME_CARTAO[l.tipo] || 'Cartão'}: ${nomeJ(l.jogadorId)} ${l.minuto}'`
@@ -191,7 +193,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function campinhoTime(time, escTime) {
-    const titulares = escTime.titulares.map(id => DB.Jogadores.get(id)).filter(Boolean);
+    const titulares = escTime.titulares.map(id => jogadorDoJogo(id)).filter(Boolean);
     // Posição em que jogou nesta partida (definida no painel) ou a do cadastro.
     const posicaoNoJogo = j => (escTime.posicoes || {})[j.id] || j.posicao;
     const porLinha = pos => titulares.filter(j => posicaoNoJogo(j) === pos);
@@ -202,7 +204,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let linhasJogadores;
     if (linhasSalvas) {
       let i0 = 0;
-      linhasJogadores = linhasSalvas.map(([, n]) => { const ids = escTime.ordem.slice(i0, i0 + n); i0 += n; return ids.map(id => id && DB.Jogadores.get(id)).filter(Boolean); });
+      linhasJogadores = linhasSalvas.map(([, n]) => { const ids = escTime.ordem.slice(i0, i0 + n); i0 += n; return ids.map(id => id && jogadorDoJogo(id)).filter(Boolean); });
     } else linhasJogadores = ORDEM_LINHAS.map(porLinha);
     const formacao = linhasSalvas && escTime.formacao ? String(escTime.formacao).split('|')[0]
       : ['Defensor', 'Meio-campo', 'Meia ofensivo', 'Atacante'].map(pos => porLinha(pos).length).filter(Boolean).join('-');
@@ -219,14 +221,15 @@ document.addEventListener('DOMContentLoaded', () => {
   // Banco: quem entrou (com o minuto) e depois quem não saiu do banco.
   function bancoTime(time, escTime) {
     const subs = [...(escTime.substituicoes || [])].sort((a, b) => DB.Util.minutoNumero(a.minuto) - DB.Util.minutoNumero(b.minuto));
-    const entraram = subs.map(s => ({ jogador: DB.Jogadores.get(s.entraId), sub: s })).filter(x => x.jogador);
+    const entraram = subs.map(s => ({ jogador: jogadorDoJogo(s.entraId), sub: s })).filter(x => x.jogador);
     const idsEntraram = new Set(entraram.map(x => x.jogador.id));
     const naoUsados = DB.Jogadores.all()
-      .filter(j => j.timeId === time.id && !escTime.titulares.includes(j.id) && !idsEntraram.has(j.id))
+      .filter(j => j.timeId === time.id && !escTime.titulares.includes(j.id) && !idsEntraram.has(j.id) && DB.Jogadores.naData(j, jogo.data))
+      .map(j => DB.Jogadores.naDataComNumero(j, jogo.data))
       .sort((a, b) => (a.numero ?? 99) - (b.numero ?? 99))
       .map(j => ({ jogador: j }));
     return [...entraram, ...naoUsados].map(({ jogador: j, sub }) => {
-      const saiu = sub && DB.Jogadores.get(sub.saiId);
+      const saiu = sub && jogadorDoJogo(sub.saiId);
       const detalhe = sub
         ? `<span class="lu-entrou" title="${saiu ? `Entrou no lugar de ${esc_(saiu.nome)}` : 'Entrou'}"><span class="lu-seta">↑</span>${sub.minuto ? `${esc_(sub.minuto)}'` : ''}${saiu ? `<span class="lu-lugar"> · ${esc_(UI.nomeCurto(saiu.nome))}</span>` : ''}</span>`
         : `<span class="lu-pos">${POS_CURTA[j.posicao] || esc_(j.posicao || '')}${j.numero != null ? ` nº${j.numero}` : ''}</span>`;
@@ -413,9 +416,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!ids.size) {
         (jogo.gols || []).forEach(g => { if (g.jogadorId) ids.add(g.jogadorId); if (g.assistenciaId) ids.add(g.assistenciaId); });
       }
-      if (ids.size < 6) DB.Jogadores.all().filter(j => j.timeId === mandante.id || j.timeId === visitante.id).forEach(j => ids.add(j.id));
+      if (ids.size < 6) DB.Jogadores.all().filter(j => (j.timeId === mandante.id || j.timeId === visitante.id) && DB.Jogadores.naData(j, jogo.data)).forEach(j => ids.add(j.id));
       const notas = DB.Estatisticas.notasDoJogo(jogo);
-      return [...ids].map(id => DB.Jogadores.get(id)).filter(j => j && (j.timeId === mandante.id || j.timeId === visitante.id))
+      return [...ids].map(id => jogadorDoJogo(id)).filter(j => j && (j.timeId === mandante.id || j.timeId === visitante.id))
         .sort((a, b) => (notas[b.id] ?? -1) - (notas[a.id] ?? -1) || a.nome.localeCompare(b.nome));
     };
 
@@ -455,7 +458,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const meu = v.meus.craque;
       const aberto = votoCraqueAberto();
       const ranking = Object.entries(v.craque).sort((a, b) => b[1] - a[1]).slice(0, 5)
-        .map(([id, n]) => ({ j: DB.Jogadores.get(id), n })).filter(x => x.j);
+        .map(([id, n]) => ({ j: jogadorDoJogo(id), n })).filter(x => x.j);
       document.getElementById('titulo-torcida').textContent = 'Craque do jogo';
       const lista = candidatos();
       const porTime = t => lista.filter(j => j.timeId === t.id)
@@ -531,7 +534,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const botao = document.getElementById('btn-reviver');
     const original = { placar: placarEl.innerHTML, badge: badgeEl.outerHTML, timeline: timeline.innerHTML, autores: document.getElementById('autores').innerHTML };
     const duracao = jogo.prorrogacao ? 120 : 90;
-    const nomeJ = id => { const j = DB.Jogadores.get(id); return j ? esc(j.nome) : 'Jogador'; };
+    const nomeJ = id => { const j = jogadorDoJogo(id); return j ? esc(j.nome) : 'Jogador'; };
 
     // Lances com o minuto em número (acréscimo vira fração: 45+2 → 45,02); sem minuto, no apito final.
     const lances = [

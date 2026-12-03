@@ -131,8 +131,21 @@ AdminUI.registrar('jogos', () => {
 
   // ---------- Formulário (novo jogo / edição) ----------
 
-  function opcoesJogadores(timeId, selecionado, vazioLabel) {
-    const elenco = DB.Jogadores.all().filter(j => j.timeId === timeId)
+  // Elenco do time na data do jogo (campo "Data e hora" do formulário). Quem já está no jogo
+  // (`manter`) aparece mesmo fora dessa data, para não sumir de uma escalação já salva.
+  function dataDoFormulario() {
+    return ((document.querySelector('input[name="data"]') || {}).value || '').slice(0, 10);
+  }
+  // (Cópias com o número que cada um usava naquele dia.)
+  function elencoNaData(timeId, manter = []) {
+    const dia = dataDoFormulario();
+    return DB.Jogadores.all().filter(j => j.timeId === timeId && (DB.Jogadores.naData(j, dia) || manter.includes(j.id)))
+      .map(j => DB.Jogadores.naDataComNumero(j, dia));
+  }
+  const jogadorNaData = id => DB.Jogadores.naDataComNumero(DB.Jogadores.get(id), dataDoFormulario());
+
+  function opcoesJogadores(timeId, selecionado, vazioLabel, manter = []) {
+    const elenco = elencoNaData(timeId, [selecionado, ...manter])
       .sort((a, b) => (a.numero ?? 99) - (b.numero ?? 99) || a.nome.localeCompare(b.nome));
     return `<option value="">${vazioLabel}</option>` + elenco.map(j =>
       `<option value="${j.id}" ${j.id === selecionado ? 'selected' : ''}>${j.numero != null ? `${j.numero} · ` : ''}${esc(j.nome)}</option>`).join('');
@@ -337,8 +350,8 @@ AdminUI.registrar('jogos', () => {
     function opcoesJogo(timeId, selecionado, vazioLabel) {
       const esc = estado.escalacoes[timeId];
       const emCampo = esc ? [...esc.titulares, ...esc.substituicoes.map(s => s.entraId).filter(Boolean)] : [];
-      if (!emCampo.length) return opcoesJogadores(timeId, selecionado, vazioLabel);
-      const elenco = DB.Jogadores.all().filter(j => j.timeId === timeId)
+      if (!emCampo.length) return opcoesJogadores(timeId, selecionado, vazioLabel, usadosNoJogo());
+      const elenco = elencoNaData(timeId, [selecionado, ...usadosNoJogo()])
         .sort((a, b) => (a.numero ?? 99) - (b.numero ?? 99) || a.nome.localeCompare(b.nome));
       const op = j => `<option value="${j.id}" ${j.id === selecionado ? 'selected' : ''}>${j.numero != null ? `${j.numero} · ` : ''}${esc_(j.nome)}</option>`;
       return `<option value="">${vazioLabel}</option><optgroup label="Em campo">${elenco.filter(j => emCampo.includes(j.id)).map(op).join('')}</optgroup>
@@ -410,6 +423,20 @@ AdminUI.registrar('jogos', () => {
       renderEscalacoes();
     }
 
+    // Todos os jogadores já citados neste jogo (escalação, gols e cartões).
+    function usadosNoJogo() {
+      const ids = [];
+      Object.values(estado.escalacoes).forEach(e => {
+        ids.push(...(e.titulares || []), ...(e.ordem || []));
+        (e.substituicoes || []).forEach(s => ids.push(s.saiId, s.entraId));
+      });
+      estado.gols.forEach(g => ids.push(g.jogadorId, g.assistenciaId));
+      estado.cartoes.forEach(c => ids.push(c.jogadorId));
+      return ids.filter(Boolean);
+    }
+    // Mudou a data: o elenco disponível pode ser outro (transferências).
+    document.querySelector('input[name="data"]').addEventListener('change', () => { if (estado.mandanteId && estado.visitanteId) renderLances(); });
+
     function renderListas() {
       ligarLista('lista-gols', estado.gols, linhaGol, (campo, g) => {
         if (campo === 'timeId' || campo === 'tipo') {
@@ -454,7 +481,7 @@ AdminUI.registrar('jogos', () => {
 
     function elencoOrdenado(timeId) {
       const ordem = { Goleiro: 0, Defensor: 1, 'Meio-campo': 2, 'Meia ofensivo': 2, Atacante: 3 };
-      return DB.Jogadores.all().filter(j => j.timeId === timeId)
+      return elencoNaData(timeId, usadosNoJogo())
         .sort((a, b) => (ordem[a.posicao] ?? 9) - (ordem[b.posicao] ?? 9) || (a.numero ?? 99) - (b.numero ?? 99));
     }
 
@@ -700,7 +727,7 @@ AdminUI.registrar('jogos', () => {
         return vagas;
       }).reverse();
       const vagaHtml = i => {
-        const id = ed.ordem[i], j = id && DB.Jogadores.get(id);
+        const id = ed.ordem[i], j = id && jogadorNaData(id);
         const sel = ui.vaga === i ? ' selecionada' : '';
         if (!j) return `<button type="button" class="vaga vazia${sel}" data-vaga="${i}" aria-label="Vaga livre de ${SIGLA[ed.vagas[i]]}"><span class="vaga-foto">+</span><span class="vaga-pos">${SIGLA[ed.vagas[i]]}</span></button>`;
         const c = DB.Util.coresTime(DB.Times.get(timeId));
@@ -993,7 +1020,7 @@ AdminUI.registrar('jogos', () => {
         const esc = estado.escalacoes[timeId] || { titulares: [], substituicoes: [] };
         const ids = [...esc.titulares, ...esc.substituicoes.map(s => s.entraId).filter(Boolean)];
         Object.keys(auto).forEach(id => { const j = DB.Jogadores.get(id); if (j && j.timeId === timeId && !ids.includes(id)) ids.push(id); });
-        const linhas = ids.map(id => DB.Jogadores.get(id)).filter(Boolean).map(j => `<label class="nota-linha"><span class="num">${j.numero ?? ''}</span><span class="nm">${esc_(j.nome)}</span>
+        const linhas = ids.map(jogadorNaData).filter(Boolean).map(j => `<label class="nota-linha"><span class="num">${j.numero ?? ''}</span><span class="nm">${esc_(j.nome)}</span>
           <input type="number" min="1" max="10" step="0.1" data-nota="${j.id}" value="${estado.notas[j.id] ?? ''}" placeholder="${auto[j.id] != null ? auto[j.id].toFixed(1) : '—'}"></label>`).join('');
         return `<div><div class="escalacao-titulo">${esc_(nomeTime(timeId))}</div>${linhas || '<div class="lances-vazio">Marque a escalação ou lance gols/cartões para listar os jogadores.</div>'}</div>`;
       });

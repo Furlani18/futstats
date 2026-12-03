@@ -28,7 +28,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const notas = DB.Estatisticas.notasTemporada();
   const linhas = Object.fromEntries(DB.Estatisticas.porJogador().map(l => [l.jogador.id, l]));
-  const jogadores = DB.Jogadores.all();
+  // Só o elenco atual: quem saiu do clube na temporada fica de fora (se foi para outro clube do
+  // campeonato, aparece pelo cadastro novo).
+  const jogadores = DB.Jogadores.all().filter(j => !DB.Jogadores.saiu(j));
   const normalizar = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   // Força para ordenar e completar: nota média (quem não jogou fica com 6) e participações em gol.
   const forca = j => (notas[j.id] ? notas[j.id].media : 6) + ((linhas[j.id] || {}).participacoes || 0) * 0.05 + (j.jogosSelecao || 0) * 0.001;

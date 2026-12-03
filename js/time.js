@@ -37,7 +37,11 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   pintarTopo(time);
 
-  const elenco = DB.Jogadores.all().filter(j => j.timeId === time.id);
+  // Elenco atual; quem deixou o clube durante a temporada vai para uma lista à parte.
+  const doTime = DB.Jogadores.all().filter(j => j.timeId === time.id);
+  const elenco = doTime.filter(j => !DB.Jogadores.saiu(j));
+  const sairam = doTime.filter(j => DB.Jogadores.saiu(j)).sort((a, b) => b.ate.localeCompare(a.ate));
+  const diaMes = d => d.slice(0, 10).split('-').reverse().slice(0, 2).join('/');
   const capitao = elenco.find(j => j.capitao);
   const comIdade = elenco.filter(j => j.idade != null);
   const mediaIdade = comIdade.length ? comIdade.reduce((s, j) => s + j.idade, 0) / comIdade.length : null;
@@ -159,30 +163,34 @@ document.addEventListener('DOMContentLoaded', () => {
   const outras = [...new Set(elenco.map(j => j.posicao))].filter(p => !POSICOES.includes(p));
   const celula = (v, destaque) => `<span class="c${v ? (destaque ? ' hl' : '') : ' zero'}">${v || 0}</span>`;
   document.getElementById('qtd-elenco').textContent = elenco.length;
-  document.getElementById('elenco').innerHTML = elenco.length ? [...POSICOES, ...outras].map(pos => {
-    const doSetor = elenco.filter(j => j.posicao === pos).sort((a, b) => (a.numero ?? 99) - (b.numero ?? 99));
+  const cabecalho = () => `<div class="squad-row head${ehClube ? ' clube' : ''}"><span>Nº</span><span>Jogador</span><span class="club">${ehClube ? 'Nacionalidade' : 'Clube'}</span>
+        ${ehClube ? '' : '<span class="c col-extra" title="Jogos pela seleção antes da Copa">Jogos</span><span class="c col-extra" title="Gols pela seleção antes da Copa">Gols sel.</span>'}
+        <span class="c" title="Jogos no campeonato">J</span>
+        <span class="c" title="Gols no campeonato">G</span><span class="c" title="Assistências no campeonato">A</span></div>`;
+  const linhaJogador = j => {
+    const s = stats[j.id] || {};
+    const quando = j.ate ? `saiu em ${diaMes(j.ate)}` : j.desde ? `chegou em ${diaMes(j.desde)}` : '';
+    return `<a class="squad-row${ehClube ? ' clube' : ''}" href="jogador.html?id=${j.id}">
+      <span class="n">${DB.Jogadores.numeroAtual(j) ?? '–'}</span>
+      <span class="player"><span class="nome">${esc(j.nome)}${j.capitao ? '<span class="captain" title="Capitão">C</span>' : ''}</span>
+        <span class="sub">${[j.idade != null ? `${j.idade} anos` : '', j.status && j.status !== 'ativo' ? j.status : '', quando].filter(Boolean).join(' · ')}</span></span>
+      ${ehClube
+        ? `<span class="club">${UI.bandeiraPais(j.nacionalidade)}<span>${esc(UI.nomePais(j.nacionalidade))}</span></span>`
+        : `<span class="club">${UI.bandeiraClube(j.clubePais)}<span>${esc(j.clube || '—')}</span></span>
+      <span class="c col-extra">${j.jogosSelecao ?? '–'}</span>
+      <span class="c col-extra">${j.golsSelecao ?? '–'}</span>`}
+      ${celula(s.jogos)}${celula(s.gols, true)}${celula(s.assistencias, true)}
+    </a>`;
+  };
+  document.getElementById('elenco').innerHTML = (elenco.length ? [...POSICOES, ...outras].map(pos => {
+    const doSetor = elenco.filter(j => j.posicao === pos).sort((a, b) => (DB.Jogadores.numeroAtual(a) ?? 99) - (DB.Jogadores.numeroAtual(b) ?? 99));
     if (!doSetor.length) return '';
     return `
       <div class="squad-pos">${ROTULOS[pos] || pos}</div>
-      <div class="squad-row head${ehClube ? ' clube' : ''}"><span>Nº</span><span>Jogador</span><span class="club">${ehClube ? 'Nacionalidade' : 'Clube'}</span>
-        ${ehClube ? '' : '<span class="c col-extra" title="Jogos pela seleção antes da Copa">Jogos</span><span class="c col-extra" title="Gols pela seleção antes da Copa">Gols sel.</span>'}
-        <span class="c" title="Jogos no campeonato">J</span>
-        <span class="c" title="Gols no campeonato">G</span><span class="c" title="Assistências no campeonato">A</span></div>
-      ${doSetor.map(j => {
-        const s = stats[j.id] || {};
-        return `<a class="squad-row${ehClube ? ' clube' : ''}" href="jogador.html?id=${j.id}">
-          <span class="n">${j.numero ?? '–'}</span>
-          <span class="player"><span class="nome">${esc(j.nome)}${j.capitao ? '<span class="captain" title="Capitão">C</span>' : ''}</span>
-            <span class="sub">${j.idade != null ? `${j.idade} anos` : ''}${j.status && j.status !== 'ativo' ? ` · ${j.status}` : ''}</span></span>
-          ${ehClube
-            ? `<span class="club">${UI.bandeiraPais(j.nacionalidade)}<span>${esc(UI.nomePais(j.nacionalidade))}</span></span>`
-            : `<span class="club">${UI.bandeiraClube(j.clubePais)}<span>${esc(j.clube || '—')}</span></span>
-          <span class="c col-extra">${j.jogosSelecao ?? '–'}</span>
-          <span class="c col-extra">${j.golsSelecao ?? '–'}</span>`}
-          ${celula(s.jogos)}${celula(s.gols, true)}${celula(s.assistencias, true)}
-        </a>`;
-      }).join('')}`;
-  }).join('') : UI.vazio('Elenco não cadastrado', '');
+      ${cabecalho()}
+      ${doSetor.map(linhaJogador).join('')}`;
+  }).join('') : UI.vazio('Elenco não cadastrado', ''))
+    + (sairam.length ? `<div class="squad-pos">Saíram durante a temporada</div>${cabecalho()}${sairam.map(linhaJogador).join('')}` : '');
 
   // ---------- Lateral ----------
   const grupo = DB.Grupos.deTime(time.id);
