@@ -186,6 +186,17 @@ AdminUI.registrar('jogos', () => {
         <div class="field"><label>Visitante</label><select name="visitanteId" id="f-visitante" required></select></div>
       </div>` : '';
 
+    const totalRodadasEdicao = !novo ? rodadasDaFase(existente.fase) : 0;
+    const camposEdicao = totalRodadasEdicao ? `
+      <div class="field-row">
+        <div class="field"><label>Rodada</label>
+          <select name="rodada" id="f-rodada-editar" required>
+            ${Array.from({ length: totalRodadasEdicao }, (_, i) => i + 1).map(r =>
+              `<option value="${r}" ${r === existente.rodada ? 'selected' : ''}>${r}ª rodada</option>`).join('')}
+          </select>
+        </div>
+      </div>` : '';
+
     const titulo = novo
       ? `Novo jogo — ${comp.curto}`
       : `${nomeTime(existente.mandanteId)} x ${nomeTime(existente.visitanteId)} — ${UI.rotuloJogo(existente)}`;
@@ -195,6 +206,7 @@ AdminUI.registrar('jogos', () => {
       largo: true,
       corpoHtml: `
         ${camposNovo}
+        ${camposEdicao}
         <div class="field-row">
           <div class="field"><label>Data e hora (Brasília)</label><input type="datetime-local" name="data" value="${existente ? existente.data.slice(0, 16) : `${comp.inicio || '2026-06-11'}T16:00`}" required></div>
           <div class="field"><label>Estádio / cidade</label><input type="text" name="local" value="${esc(existente ? existente.local : '')}" placeholder="Ex.: MetLife Stadium, Nova York/Nova Jersey" required></div>
@@ -1125,6 +1137,8 @@ AdminUI.registrar('jogos', () => {
         DB.Historico.registrar('criar', criado.id, null, descreverJogo(DB.Jogos.get(criado.id)));
       } else {
         const antes = DB.Jogos.get(existente.id);
+        const rodada = dados.get('rodada');
+        if (rodada != null && rodadasDaFase(existente.fase)) payload.rodada = Number(rodada);
         DB.Jogos.update(existente.id, payload);
         DB.Historico.registrar('editar', existente.id, antes, descreverMudanca(antes, DB.Jogos.get(existente.id)));
       }
