@@ -165,7 +165,7 @@ AdminUI.registrar('jogos', () => {
     };
     // Editor de escalação: vagas de cada time e o que está selecionado no painel.
     const editor = {};
-    const ui = { aba: null, vaga: null, sel: null, sub: null, msg: '', colar: false, filtro: '' };
+    const ui = { aba: null, vaga: null, sel: null, sub: null, msg: '', colar: false, filtro: '', ultimoMin: '' };
     const SIGLA = Object.fromEntries(POSICOES_JOGO);
 
     const opcoesStatus = Object.entries(LABELS_STATUS_JOGO).map(([v, l]) =>
@@ -718,6 +718,136 @@ AdminUI.registrar('jogos', () => {
       ].join('');
     }
 
+    // Quem está em campo depois das trocas já lançadas, e quem já jogou (não pode entrar).
+    function situacaoTrocas(esc) {
+      const emCampo = new Set(esc.titulares), jogou = new Set(esc.titulares);
+      [...esc.substituicoes].sort((a, b) => (minutoInt(a.minuto) ?? 999) - (minutoInt(b.minuto) ?? 999)).forEach(s => {
+        if (s.saiId) emCampo.delete(s.saiId);
+        if (s.entraId) { emCampo.add(s.entraId); jogou.add(s.entraId); }
+      });
+      return { emCampo, jogou };
+    }
+
+    const MINUTOS_RAPIDOS = ['46', '60', '65', '70', '75', '80', '85', '90'];
+
+    // Bloco de substituições: lista em ordem de minuto + "Nova troca" (sai → entra → minuto) sempre à vista.
+    function blocoTrocas(timeId, elenco, limite) {
+      const esc = escalacaoDe(timeId);
+      const nome = id => DB.Jogadores.get(id) || null;
+      const rotulo = j => (j ? `<b>${j.numero ?? ''}</b> ${esc_(UI.nomeCurto(j.nome))}` : '<i>?</i>');
+      const ordenadas = esc.substituicoes.map((s, i) => [s, i])
+        .sort(([a], [b]) => (minutoInt(a.minuto) ?? 999) - (minutoInt(b.minuto) ?? 999));
+      const titulares = new Set(esc.titulares), entrou = quemEntrou(esc);
+
+      const lista = ordenadas.map(([s, i]) => {
+        if (s.saiId && s.entraId) {
+          return `<div class="sub-linha" data-sub="${i}">
+            <button type="button" class="sub-corpo" data-editar-sub title="Editar esta troca">
+              <span class="sub-min">${s.minuto ? `${esc_(s.minuto)}'` : '—'}</span>
+              <span class="sub-sai">↓ ${rotulo(nome(s.saiId))}</span>
+              <span class="sub-entra">↑ ${rotulo(nome(s.entraId))}</span>
+            </button>
+            <button type="button" class="btn btn-icon btn-sm" data-remover-sub aria-label="Remover troca">${UI.icone('fechar')}</button>
+          </div>`;
+        }
+        // Troca incompleta (de versões antigas): edição pelos menus.
+        const opcoes = (l, sel, vazio) => `<option value="">${vazio}</option>` + l.map(j => `<option value="${j.id}" ${j.id === sel ? 'selected' : ''}>${j.numero ?? ''} · ${esc_(j.nome)}</option>`).join('');
+        return `<div class="lance sub" data-sub="${i}">
+          <select data-campo="saiId" title="Sai" aria-label="Sai">${opcoes(elenco.filter(j => titulares.has(j.id) || entrou[j.id]), s.saiId, 'Sai…')}</select>
+          <select data-campo="entraId" title="Entra" aria-label="Entra">${opcoes(elenco.filter(j => !titulares.has(j.id)), s.entraId, 'Entra…')}</select>
+          <input data-campo="minuto" value="${esc_(s.minuto || '')}" placeholder="Minuto" aria-label="Minuto">
+          <button type="button" class="btn btn-icon btn-sm" data-remover-sub aria-label="Remover troca">${UI.icone('fechar')}</button>
+        </div>`;
+      }).join('');
+
+      let nova;
+      if (!esc.titulares.length) nova = '<div class="lances-vazio">Escale os titulares para lançar as trocas.</div>';
+      else {
+        const sub = ui.sub || { saiId: null, entraId: null, minuto: ui.ultimoMin };
+        const { emCampo, jogou } = situacaoTrocas(esc);
+        const sai = nome(sub.saiId);
+        const posSai = sai && ((esc.posicoes || {})[sai.id] || sai.posicao);
+        const ordemPos = { Goleiro: 0, Defensor: 1, 'Meio-campo': 2, 'Meia ofensivo': 2, Atacante: 3 };
+        const podemSair = elenco.filter(j => emCampo.has(j.id) || j.id === sub.saiId)
+          .sort((a, b) => (ordemPos[a.posicao] ?? 9) - (ordemPos[b.posicao] ?? 9));
+        const podemEntrar = elenco.filter(j => !jogou.has(j.id) || j.id === sub.entraId)
+          .sort((a, b) => (posSai ? Number(!cabe(a, posSai)) - Number(!cabe(b, posSai)) : 0) || (ordemPos[a.posicao] ?? 9) - (ordemPos[b.posicao] ?? 9));
+        const chip = (j, attr, ativo, fraco) => `<button type="button" class="esc-chip${ativo ? ' ativa' : ''}${fraco ? ' outra-pos' : ''}" data-${attr}="${j.id}"><b>${j.numero ?? ''}</b> ${esc_(UI.nomeCurto(j.nome))} <small>${SIGLA[j.posicao] || ''}</small></button>`;
+        const pronto = sub.saiId && sub.entraId;
+        nova = `<div class="esc-sub${ui.sub ? ' ativa' : ''}" data-nova-troca>
+          <div class="esc-sub-passo"><span class="esc-sub-rot sai">↓ Sai</span>
+            <div class="esc-sub-lista">${podemSair.map(j => chip(j, 'sai', sub.saiId === j.id)).join('')}</div></div>
+          <div class="esc-sub-passo"><span class="esc-sub-rot entra">↑ Entra</span>
+            <div class="esc-sub-lista">${podemEntrar.map(j => chip(j, 'entra', sub.entraId === j.id, posSai && !cabe(j, posSai))).join('') || '<span class="lances-hint">Ninguém no banco.</span>'}</div></div>
+          <div class="esc-sub-passo"><span class="esc-sub-rot">Minuto</span>
+            <div class="esc-sub-min">${MINUTOS_RAPIDOS.map(m => `<button type="button" class="esc-chip${sub.minuto === m ? ' ativa' : ''}" data-minuto="${m}" ${m === '46' ? 'title="Intervalo"' : ''}>${m}'</button>`).join('')}
+              <input type="text" inputmode="numeric" data-minuto-livre value="${esc_(sub.minuto || '')}" placeholder="67 ou 90+2" aria-label="Minuto da troca"></div></div>
+          <div class="esc-sub-fim">
+            <button type="button" class="btn btn-primary btn-sm" data-acao="confirmar-sub" ${pronto ? '' : 'disabled'}>${UI.icone('check')} ${sub.original ? 'Salvar troca' : 'Registrar troca'}</button>
+            ${ui.sub ? '<button type="button" class="btn btn-ghost btn-sm" data-acao="cancelar-sub">Cancelar</button>' : ''}
+            <span class="lances-hint">${pronto ? `${esc_(UI.nomeCurto(sai.nome))} ↓ · ${esc_(UI.nomeCurto(nome(sub.entraId).nome))} ↑${sub.minuto ? ` aos ${esc_(sub.minuto)}'` : ''} — Enter confirma` : 'Também dá para tocar no jogador no campinho (sai) e no elenco (entra).'}</span>
+          </div>
+        </div>
+        <div class="esc-rapido">
+          <input type="text" data-subs-numeros value="${esc_(ui.subsTexto || '')}" placeholder="Atalho pela camisa: 9>19 60, 10>21 75" aria-label="Lançar trocas pelo número da camisa: sai>entra minuto">
+          <button type="button" class="btn btn-ghost btn-sm" data-acao="subs-numeros">Lançar</button>
+        </div>`;
+      }
+
+      return `<div class="esc-trocas" data-trocas>
+        <div class="escalacao-titulo">Substituições <span class="lances-hint ${esc.substituicoes.length > limite ? 'erro' : ''}">${esc.substituicoes.length}/${limite}</span></div>
+        ${lista ? `<div class="sub-lista">${lista}</div>` : ''}
+        ${nova}
+      </div>`;
+    }
+
+    // "9>19 60, 10>21 75'" → trocas. Aceita >, x, / ou "por" entre os números; o minuto pode vir antes ou depois.
+    function lancarTrocasPorNumero(timeId, texto) {
+      const esc = escalacaoDe(timeId);
+      const elenco = elencoOrdenado(timeId);
+      const porNumero = n => elenco.find(j => j.numero === n);
+      const feitas = [], erros = [];
+      let minutoAnterior = ui.ultimoMin || '';
+      texto.split(/[,;\n]+/).map(t => t.trim()).filter(Boolean).forEach(trecho => {
+        const par = trecho.match(/(\d+)\s*(?:>|x|\/|→|por|p\/)\s*(\d+)/i);
+        if (!par) { erros.push(`"${trecho}" (use sai>entra)`); return; }
+        const resto = trecho.replace(par[0], ' ');
+        const min = (resto.match(/\d{1,3}(?:\s*\+\s*\d{1,2})?/) || [])[0];
+        const minuto = min ? min.replace(/\s/g, '') : minutoAnterior;
+        const sai = porNumero(Number(par[1])), entra = porNumero(Number(par[2]));
+        if (!sai || !entra) { erros.push(`sem jogador com o número ${!sai ? par[1] : par[2]}`); return; }
+        const { emCampo, jogou } = situacaoTrocas(esc);
+        if (!emCampo.has(sai.id)) { erros.push(`${UI.nomeCurto(sai.nome)} não está em campo`); return; }
+        if (jogou.has(entra.id)) { erros.push(`${UI.nomeCurto(entra.nome)} já jogou`); return; }
+        esc.substituicoes.push({ saiId: sai.id, entraId: entra.id, minuto });
+        minutoAnterior = minuto;
+        feitas.push(`${sai.numero}>${entra.numero}`);
+      });
+      if (minutoAnterior) ui.ultimoMin = minutoAnterior;
+      ui.subsTexto = erros.length ? texto : '';
+      return [feitas.length ? `${feitas.length} troca(s) lançada(s).` : 'Nenhuma troca lançada.', erros.length ? `Não deu: ${erros.join('; ')}.` : ''].filter(Boolean).join(' ');
+    }
+
+    function confirmarTroca(esc) {
+      if (!ui.sub || !ui.sub.saiId || !ui.sub.entraId) return false;
+      const minuto = (ui.sub.minuto || '').trim();
+      esc.substituicoes.push({ saiId: ui.sub.saiId, entraId: ui.sub.entraId, minuto });
+      ui.ultimoMin = minuto;
+      ui.sub = ui.sel = ui.vaga = null;
+      return true;
+    }
+
+    // Fecha a troca em montagem; se era a edição de uma troca lançada, devolve a original à lista.
+    function descartarSub(esc) {
+      if (ui.sub && ui.sub.original) esc.substituicoes.push(ui.sub.original);
+      ui.sub = null;
+    }
+
+    function mostrarNovaTroca() {
+      const bloco = document.querySelector('#escalacoes [data-nova-troca]');
+      if (bloco) bloco.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+
     function painelTime(timeId) {
       const esc = escalacaoDe(timeId), ed = editor[timeId];
       const elenco = elencoOrdenado(timeId);
@@ -757,21 +887,6 @@ AdminUI.registrar('jogos', () => {
           <button type="button" class="btn btn-ghost btn-sm" data-acao="capitao">${esc.capitaoId === ui.sel ? 'Tirar a braçadeira' : 'Capitão'}</button>
           ${titulares.has(ui.sel) ? '<button type="button" class="btn btn-ghost btn-sm" data-acao="tirar">Tirar do time</button>' : ''}
           <button type="button" class="btn-icon btn-sm" data-acao="fechar-sel" aria-label="Fechar">${UI.icone('fechar')}</button></div>`;
-      }
-      // Substituição em um clique: quem entra (mesma posição primeiro) e o minuto.
-      if (ui.sub) {
-        const sai = DB.Jogadores.get(ui.sub.saiId);
-        const jogou = new Set([...esc.titulares, ...Object.keys(entrou)]);
-        const posSai = (esc.posicoes || {})[ui.sub.saiId] || (sai || {}).posicao;
-        const candidatos = elenco.filter(j => !jogou.has(j.id)).sort((a, b) => Number(!cabe(a, posSai)) - Number(!cabe(b, posSai)));
-        acoes = `<div class="esc-sub">
-          <div class="esc-sub-topo">${UI.icone('trocar')} Sai <b>${esc_(sai ? sai.nome : '')}</b> · entra:</div>
-          <div class="esc-sub-lista">${candidatos.map(j => `<button type="button" class="esc-chip${ui.sub.entraId === j.id ? ' ativa' : ''}${cabe(j, posSai) ? '' : ' outra-pos'}" data-entra="${j.id}">${j.numero ?? ''} ${esc_(UI.nomeCurto(j.nome))} <small>${SIGLA[j.posicao] || ''}</small></button>`).join('')}</div>
-          <div class="esc-sub-min">Minuto: ${['45', '60', '70', '80', '90'].map(m => `<button type="button" class="esc-chip${ui.sub.minuto === m ? ' ativa' : ''}" data-minuto="${m}">${m}'</button>`).join('')}
-            <input type="text" inputmode="numeric" data-minuto-livre value="${esc_(ui.sub.minuto || '')}" placeholder="ex.: 67 ou 90+2" aria-label="Minuto da troca"></div>
-          <div class="esc-sub-fim"><button type="button" class="btn btn-primary btn-sm" data-acao="confirmar-sub" ${ui.sub.entraId ? '' : 'disabled'}>Confirmar troca</button>
-            <button type="button" class="btn btn-ghost btn-sm" data-acao="cancelar-sub">Cancelar</button></div>
-        </div>`;
       }
 
       const filtro = normalizar(ui.filtro);
@@ -814,19 +929,7 @@ AdminUI.registrar('jogos', () => {
             </div>
           </div>
         </div>
-        <div class="esc-trocas">
-          <div class="escalacao-titulo">Substituições <span class="lances-hint ${esc.substituicoes.length > limite ? 'erro' : ''}">${esc.substituicoes.length}/${limite}</span>
-            <button type="button" class="btn btn-ghost btn-sm" data-add-sub>+ Troca manual</button></div>
-          ${esc.substituicoes.map((s, i) => {
-            const opcoes = (lista, sel, vazio) => `<option value="">${vazio}</option>` + lista.map(j => `<option value="${j.id}" ${j.id === sel ? 'selected' : ''}>${j.numero ?? ''} · ${esc_(j.nome)}</option>`).join('');
-            return `<div class="lance sub" data-sub="${i}">
-              <select data-campo="saiId" title="Sai" aria-label="Sai">${opcoes(elenco.filter(j => titulares.has(j.id) || entrou[j.id]), s.saiId, 'Sai…')}</select>
-              <select data-campo="entraId" title="Entra" aria-label="Entra">${opcoes(elenco.filter(j => !titulares.has(j.id)), s.entraId, 'Entra…')}</select>
-              <input data-campo="minuto" value="${esc_(s.minuto || '')}" placeholder="Minuto" aria-label="Minuto">
-              <button type="button" class="btn btn-icon btn-sm" data-remover-sub aria-label="Remover troca">${UI.icone('fechar')}</button>
-            </div>`;
-          }).join('') || '<div class="lances-vazio">Nenhuma troca. Toque num titular e em <b>Substituir</b>.</div>'}
-        </div>
+        ${blocoTrocas(timeId, elenco, limite)}
         ${erros.length || avisos.length || foraDoTime.length ? `<ul class="esc-avisos">
           ${erros.map(e => `<li class="erro">${UI.icone('aviso')} ${esc_(e)}</li>`).join('')}
           ${avisos.map(a => `<li>${UI.icone('aviso')} ${esc_(a)}</li>`).join('')}
@@ -869,9 +972,12 @@ AdminUI.registrar('jogos', () => {
       const el = e.target.closest('button, [data-aba]');
       if (!el || !boxEsc.contains(el)) return;
       const timeId = ui.aba, ed = editor[timeId], esc = escalacaoDe(timeId);
-      if (el.dataset.aba) { ui.aba = el.dataset.aba; ui.vaga = ui.sel = ui.sub = null; ui.msg = ''; renderEscalacoes(); return; }
+      if (el.dataset.aba) { descartarSub(esc); ui.aba = el.dataset.aba; ui.vaga = ui.sel = null; ui.msg = ''; renderEscalacoes(); return; }
+      const novaSub = () => (ui.sub || (ui.sub = { saiId: null, entraId: null, minuto: ui.ultimoMin }));
       if (el.dataset.vaga != null) {
         const i = Number(el.dataset.vaga), id = ed.ordem[i];
+        // Montando uma troca: tocar em quem está em campo marca quem sai.
+        if (ui.sub) { if (id && situacaoTrocas(esc).emCampo.has(id)) { ui.sub.saiId = id; renderEscalacoes(); } return; }
         if (ui.vaga != null && ui.vaga !== i && ed.ordem[ui.vaga] && !ui.sub) {
           // Segunda vaga clicada: troca os dois de lugar.
           [ed.ordem[i], ed.ordem[ui.vaga]] = [ed.ordem[ui.vaga], ed.ordem[i]];
@@ -887,7 +993,7 @@ AdminUI.registrar('jogos', () => {
       }
       if (el.dataset.jog) {
         const id = el.dataset.jog;
-        if (ui.sub) return;
+        if (ui.sub) { if (!situacaoTrocas(esc).jogou.has(id)) { ui.sub.entraId = id; renderEscalacoes(); } return; }
         if (ui.vaga != null) {
           const antigo = ed.ordem[ui.vaga];
           ed.ordem[ui.vaga] = id;
@@ -903,16 +1009,28 @@ AdminUI.registrar('jogos', () => {
         }
         return;
       }
-      if (el.dataset.entra) { ui.sub.entraId = el.dataset.entra; renderEscalacoes(); return; }
-      if (el.dataset.minuto) { ui.sub.minuto = el.dataset.minuto; renderEscalacoes(); return; }
+      if (el.dataset.sai) { const s = novaSub(); s.saiId = s.saiId === el.dataset.sai ? null : el.dataset.sai; renderEscalacoes(); return; }
+      if (el.dataset.entra) { const s = novaSub(); s.entraId = s.entraId === el.dataset.entra ? null : el.dataset.entra; renderEscalacoes(); return; }
+      if (el.dataset.minuto) { novaSub().minuto = el.dataset.minuto; renderEscalacoes(); return; }
       if (el.dataset.incluir) {
         const id = el.dataset.incluir;
-        if (el.dataset.como === 'titular') colocar(timeId, [id]);
-        else esc.substituicoes.push({ saiId: null, entraId: id, minuto: '' });
-        aposMudar(el.dataset.como === 'titular' ? '' : 'Escolha quem saiu para ele entrar (na lista de substituições).');
+        if (el.dataset.como === 'titular') { colocar(timeId, [id]); aposMudar(''); return; }
+        descartarSub(esc);
+        ui.sub = { saiId: null, entraId: id, minuto: ui.ultimoMin };
+        aposMudar('Escolha quem saiu para ele entrar.');
+        mostrarNovaTroca();
         return;
       }
-      if (el.hasAttribute('data-add-sub')) { esc.substituicoes.push({ saiId: null, entraId: null, minuto: '' }); aposMudar(); return; }
+      if (el.hasAttribute('data-editar-sub')) {
+        descartarSub(esc);
+        const i = Number(el.closest('[data-sub]').dataset.sub);
+        const [s] = esc.substituicoes.splice(i, 1);
+        ui.sub = { ...s, original: s };
+        ui.sel = ui.vaga = null;
+        aposMudar('');
+        mostrarNovaTroca();
+        return;
+      }
       if (el.hasAttribute('data-remover-sub')) {
         esc.substituicoes.splice(Number(el.closest('[data-sub]').dataset.sub), 1);
         aposMudar();
@@ -927,13 +1045,14 @@ AdminUI.registrar('jogos', () => {
         case 'numeros': aposMudar(marcarPorNumeros(timeId, boxEsc.querySelector('[data-numeros]').value)); break;
         case 'colar-abrir': ui.colar = !ui.colar; renderEscalacoes(); boxEsc.querySelector('[data-colar]')?.focus(); break;
         case 'colar': ui.colar = false; aposMudar(reconhecerTexto(timeId, boxEsc.querySelector('[data-colar]').value)); break;
-        case 'substituir': ui.sub = { saiId: ui.sel, entraId: null, minuto: '' }; renderEscalacoes(); break;
-        case 'cancelar-sub': ui.sub = null; renderEscalacoes(); break;
-        case 'confirmar-sub':
-          esc.substituicoes.push({ saiId: ui.sub.saiId, entraId: ui.sub.entraId, minuto: ui.sub.minuto || '' });
-          ui.sub = ui.sel = ui.vaga = null;
-          aposMudar('Troca registrada.');
+        case 'substituir': descartarSub(esc); ui.sub = { saiId: ui.sel, entraId: null, minuto: ui.ultimoMin }; ui.sel = ui.vaga = null; aposMudar(''); mostrarNovaTroca(); break;
+        case 'cancelar-sub': descartarSub(esc); aposMudar(''); break;
+        case 'confirmar-sub': if (confirmarTroca(esc)) aposMudar('Troca registrada.'); break;
+        case 'subs-numeros': {
+          const campo = boxEsc.querySelector('[data-subs-numeros]');
+          aposMudar(lancarTrocasPorNumero(timeId, campo.value));
           break;
+        }
         case 'capitao': esc.capitaoId = esc.capitaoId === ui.sel ? undefined : ui.sel; if (!esc.capitaoId) delete esc.capitaoId; aposMudar(); break;
         case 'tirar': {
           const i = ed.ordem.indexOf(ui.sel);
@@ -963,11 +1082,22 @@ AdminUI.registrar('jogos', () => {
     });
     boxEsc.addEventListener('input', e => {
       if (e.target.matches('[data-filtro]')) { ui.filtro = e.target.value; renderEscalacoes(); }
-      if (e.target.matches('[data-minuto-livre]') && ui.sub) { ui.sub.minuto = e.target.value.trim(); renderEscalacoes(); }
+      if (e.target.matches('[data-minuto-livre]')) {
+        if (!ui.sub) ui.sub = { saiId: null, entraId: null, minuto: '' };
+        ui.sub.minuto = e.target.value.trim();
+        renderEscalacoes();
+      }
     });
     boxEsc.addEventListener('keydown', e => {
-      if (e.key === 'Enter' && e.target.matches('[data-numeros]')) { e.preventDefault(); aposMudar(marcarPorNumeros(ui.aba, e.target.value)); }
-      if (e.key === 'Enter' && e.target.matches('[data-filtro], [data-minuto-livre]')) e.preventDefault();
+      if (e.key !== 'Enter') return;
+      if (e.target.matches('[data-numeros]')) { e.preventDefault(); aposMudar(marcarPorNumeros(ui.aba, e.target.value)); return; }
+      if (e.target.matches('[data-subs-numeros]')) { e.preventDefault(); aposMudar(lancarTrocasPorNumero(ui.aba, e.target.value)); return; }
+      if (e.target.matches('[data-minuto-livre]')) {
+        e.preventDefault();
+        if (confirmarTroca(escalacaoDe(ui.aba))) aposMudar('Troca registrada.');
+        return;
+      }
+      if (e.target.matches('[data-filtro]')) e.preventDefault();
     });
     // Arrastar e soltar: do elenco para uma vaga, de uma vaga para outra (troca) ou de volta ao elenco (tira).
     boxEsc.addEventListener('dragstart', e => {
@@ -1091,6 +1221,8 @@ AdminUI.registrar('jogos', () => {
     }
 
     function salvar(dados) {
+      // Troca aberta para edição e não confirmada: volta como estava.
+      if (ui.sub && ui.sub.original && ui.aba) descartarSub(escalacaoDe(ui.aba));
       const numero = v => (v === '' || v == null ? null : Number(v));
       const payload = {
         data: dados.get('data'),
