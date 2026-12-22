@@ -103,6 +103,11 @@
     </div>
     <div class="admin-panel-header" style="border-top:none;">
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <div class="filtro-rodada" id="filtro-rodada-box" hidden>
+          <button type="button" class="btn btn-ghost" id="rodada-ant" aria-label="Rodada anterior">‹</button>
+          <select class="search-input" id="filtro-rodada" aria-label="Rodada"></select>
+          <button type="button" class="btn btn-ghost" id="rodada-prox" aria-label="Próxima rodada">›</button>
+        </div>
         <select class="search-input" id="filtro-fase" style="min-width:170px;"></select>
         <select class="search-input" id="filtro-grupo" style="min-width:130px;"></select>
         <select class="search-input" id="filtro-status" style="min-width:150px;">

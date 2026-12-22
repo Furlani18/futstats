@@ -93,14 +93,60 @@ AdminUI.registrar('jogos', () => {
     return t ? t.nome : '—';
   }
 
+  // ---------- Filtro de rodada (liga e fase de grupos) ----------
+  const filtroRodada = document.getElementById('filtro-rodada');
+  const boxRodada = document.getElementById('filtro-rodada-box');
+  const temRodada = j => j.rodada && (j.fase === 'liga' || j.fase === 'grupos');
+  let rodadaEscolhida = null;   // null = ainda não escolhida: abre na rodada em andamento
+
+  function montarRodadas() {
+    const todos = DB.Jogos.all().filter(temRodada);
+    const rodadas = [...new Set(todos.map(j => j.rodada))].sort((a, b) => a - b);
+    boxRodada.hidden = !rodadas.length;
+    if (!rodadas.length) { rodadaEscolhida = ''; filtroRodada.innerHTML = ''; return; }
+    if (rodadaEscolhida === null) {
+      // Primeira rodada com jogo não encerrado; tudo encerrado (ou já no mata-mata): todas.
+      const pendente = todos.filter(j => j.status !== 'encerrado').sort((a, b) => a.rodada - b.rodada)[0];
+      rodadaEscolhida = pendente ? String(pendente.rodada) : '';
+    }
+    if (rodadaEscolhida && !rodadas.includes(Number(rodadaEscolhida))) rodadaEscolhida = '';
+    filtroRodada.innerHTML = '<option value="">Todas as rodadas</option>' + rodadas.map(r => {
+      const daRodada = todos.filter(j => j.rodada === r);
+      const feitos = daRodada.filter(j => j.status === 'encerrado').length;
+      return `<option value="${r}" ${String(r) === rodadaEscolhida ? 'selected' : ''}>${r}ª rodada · ${feitos}/${daRodada.length}${feitos === daRodada.length ? ' ✓' : ''}</option>`;
+    }).join('');
+    filtroRodada.value = rodadaEscolhida;
+    const i = filtroRodada.selectedIndex;
+    document.getElementById('rodada-ant').disabled = i <= 1;
+    document.getElementById('rodada-prox').disabled = i === 0 || i >= filtroRodada.options.length - 1;
+  }
+
+  function cabecalhoRodada(r, jogos) {
+    const feitos = jogos.filter(j => j.status === 'encerrado').length;
+    return `<tr class="linha-rodada"><td colspan="7">${r ? `${r}ª rodada` : 'Outros jogos'}<span>${feitos}/${jogos.length} encerrados</span></td></tr>`;
+  }
+
   function renderTabela() {
+    montarRodadas();
     let jogos = DB.Jogos.all();
     if (filtroFase.value) jogos = jogos.filter(j => j.fase === filtroFase.value);
     if (filtroGrupo.value) jogos = jogos.filter(j => j.grupo === filtroGrupo.value);
     if (filtroStatus.value) jogos = jogos.filter(j => j.status === filtroStatus.value);
-    jogos = jogos.sort((a, b) => new Date(a.data) - new Date(b.data));
+    if (rodadaEscolhida) jogos = jogos.filter(j => temRodada(j) && j.rodada === Number(rodadaEscolhida));
+    // Em ordem de rodada (jogos adiados ficam na sua rodada) e, dentro dela, de data.
+    const ordemRodada = j => (temRodada(j) ? j.rodada : 999);
+    jogos = jogos.sort((a, b) => ordemRodada(a) - ordemRodada(b) || new Date(a.data) - new Date(b.data));
 
-    document.getElementById('tbody-jogos').innerHTML = jogos.length ? jogos.map(linha).join('') : linhaVazia();
+    let html = '';
+    if (!jogos.length) html = linhaVazia();
+    else if (rodadaEscolhida || boxRodada.hidden) html = jogos.map(linha).join('');
+    else {
+      // "Todas as rodadas": separa a tabela com um cabeçalho por rodada.
+      const grupos = new Map();
+      jogos.forEach(j => { const r = temRodada(j) ? j.rodada : 0; if (!grupos.has(r)) grupos.set(r, []); grupos.get(r).push(j); });
+      grupos.forEach((lista, r) => { html += cabecalhoRodada(r, lista) + lista.map(linha).join(''); });
+    }
+    document.getElementById('tbody-jogos').innerHTML = html;
     document.querySelectorAll('[data-editar]').forEach(btn => btn.addEventListener('click', () => abrirFormulario(btn.dataset.editar)));
     document.querySelectorAll('[data-excluir]').forEach(btn => btn.addEventListener('click', () => excluir(btn.dataset.excluir)));
   }
@@ -1402,9 +1448,22 @@ A data oficial (${DB.Util.formatarData(`${padrao}T12:00`)}) já passou: sugerimo
     DB.MataMata.sincronizar();
     renderTabela();
   });
-  filtroFase.addEventListener('change', renderTabela);
+  filtroFase.addEventListener('change', () => {
+    // Fase sem rodadas (mata-mata): a rodada escolhida esconderia tudo.
+    if (filtroFase.value && !['liga', 'grupos'].includes(filtroFase.value)) rodadaEscolhida = '';
+    renderTabela();
+  });
   filtroGrupo.addEventListener('change', renderTabela);
   filtroStatus.addEventListener('change', renderTabela);
+  filtroRodada.addEventListener('change', () => { rodadaEscolhida = filtroRodada.value; renderTabela(); });
+  const passoRodada = d => {
+    const i = filtroRodada.selectedIndex + d;
+    if (i < 1 || i >= filtroRodada.options.length) return;
+    rodadaEscolhida = filtroRodada.options[i].value;
+    renderTabela();
+  };
+  document.getElementById('rodada-ant').addEventListener('click', () => passoRodada(-1));
+  document.getElementById('rodada-prox').addEventListener('click', () => passoRodada(1));
 
   renderTabela();
   renderDesfazer();
